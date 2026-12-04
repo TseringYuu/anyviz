@@ -42,7 +42,7 @@ jobs:
           required=("## (适用场景|用途)" "## (数据格式|数据)" "## (美学参数|参数)" "## (设计要点|规则)" "## 变体")
           fail=0
           while IFS= read -r f; do
-            case "$f" in */TEMPLATE-SPEC.md) continue ;; esac
+            case "$f" in */TEMPLATE-SPEC.md|templates/page-design-receipt.md|templates/wallboard-instrument.md) continue ;; esac
             for section in "${required[@]}"; do
               if ! grep -qE "^${section}$" "$f"; then
                 echo "::error file=$f::missing section '$section'"

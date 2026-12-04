@@ -3,8 +3,8 @@ Set-StrictMode -Version 2.0
 
 $Repository = "TseringYuu/anyviz"
 # Reviewed payload; update both pins using docs/installer-security.md.
-$SourceCommit = "3fda18871fe13123bc63715002595d10f7e1d60a"
-$ArchiveSha256 = "569e3afd6047151af8e01a0f1d4e5bd3f126fa6a833f7cb9b36549e8061bece9"
+$SourceCommit = "c12ff4a26a6fc54b4f32f1ec0f7d1aaca7b45fc9"
+$ArchiveSha256 = "774132184b6cfb594ab93c04fe4696312c6884cbd4469622bfa881606e6e7f9c"
 $ArchiveUrl = "https://codeload.github.com/$Repository/zip/$SourceCommit"
 $AnyvizUserHome = if ($env:ANYVIZ_HOME) { $env:ANYVIZ_HOME } else { $env:USERPROFILE }
 $SourceRoot = $env:ANYVIZ_SOURCE_DIR

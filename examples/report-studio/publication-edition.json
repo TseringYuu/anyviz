@@ -1,0 +1,27 @@
+{
+  "edition": "FY 2025 • authored publication reference",
+  "source_note": "Text CSV SHA-256 hashes normalize CRLF to LF. Artifact SHA-256 hashes are of raw bytes. These are regression checks, not installer trust anchors.",
+  "input_sha256_lf": {
+    "channels.csv": "1db1f6abf90bfce96246e1b582e994adf0038ce32383aabf8b16f0501dbdecdb",
+    "monthly.csv": "9253175ba3b84c21375590588fe23e27c04fc4575419936b886ba647839f316b",
+    "regions.csv": "15ad2943fc2f74168cfc5ed4802061ca67c7d22e7937e405025333ec644b26dc"
+  },
+  "artifacts_sha256": {
+    "charts/channels.svg": "8bb12ce8a2fcb7312ab625d7e4f33d1e8be9df270322f91e8030ba5fc663a6f6",
+    "charts/margin.svg": "0739eeadcc71b762c4bfed5ac3e161e3888ddddde253d3f5f49fef172de38371",
+    "charts/order-value.svg": "2086388b70109b7be63f4491335a4bd3953b385e77d430d8bf4747fd09f98e7b",
+    "charts/png/channels.png": "88ed8c944d1854ab9818e2db10d7b2ce54fe3cf89c4eefa5a39b460447d9e028",
+    "charts/png/margin.png": "7682daf246636b526b543349478850ccd52d87e3269b24398de1489aad0ce131",
+    "charts/png/order-value.png": "dba9d6be704bf8ca2f6c47f4f825e231da28a5b73d86b4ff58d91bdf98c565a2",
+    "charts/png/regions.png": "0f020606b55f8141a56184ad805d5748b12ba41a89e6f60849ab4a310f19aeb0",
+    "charts/png/returns.png": "8e92048f04f55a937f28f64c09af433128045595094fae5dd7113fdd858c1941",
+    "charts/png/revenue.png": "aa692bbb47a5faf4704d8767b866c523ae5cc3cf46c1a4f3cbc9bf245f3bab06",
+    "charts/regions.svg": "34312b85781764a1467ae59fbe2b5f3ec0e260479e7838431e446e1675cb3b69",
+    "charts/returns.svg": "2008ce00743e3bf42f258d41ecb502da17a81e9e8115c7e241c55de0030cfdf6",
+    "charts/revenue.svg": "9d0c0f1c41b4b7844114795b2cd231d2e1d4b470388b6d6c3841339a6e74e764",
+    "index.html": "35495f6cbc08c7774fafdeff5773654aeef413c8e5fc123596ebd6ff9ecbc69e",
+    "preview.png": "e80cf916526d9f197ad5a4a04518c16284ba84a260ac26e2546d778cc274a0a0",
+    "report.docx": "8efe1dc019259abdab88878511e5d23cd85438b322a0887923c3d4be38596e06",
+    "report.pdf": "0b0d40eb8ac1cf80ff01f17d11a6e37014d1c5355d827d95e32bf896b53d4666"
+  }
+}

@@ -3,6 +3,8 @@
 import os,pathlib,subprocess,tempfile,shutil
 from pypdf import PdfReader,PdfWriter
 P=pathlib.Path(__file__).resolve().parent
+from publication_edition import require_edition
+require_edition(P)
 chrome=os.environ.get('CHROME_BIN') or shutil.which('google-chrome') or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 if not pathlib.Path(chrome).exists():raise SystemExit('Set CHROME_BIN to your Chrome executable.')
 source=(P/'index.html').read_text(); writer=PdfWriter()

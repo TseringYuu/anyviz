@@ -49,12 +49,20 @@ local-source shell test also covers update and backup behavior.
 
 ## Dashboard CDN dependency
 
-The four dashboards pin ECharts 5.5.1 and use SHA-384 Subresource Integrity plus
+The three CDN-based reference dashboards (retail, finance, and city) pin ECharts 5.5.1 and use SHA-384 Subresource Integrity plus
 `crossorigin="anonymous"`. The hash was verified against `dist/echarts.min.js`
 in the npm package for that exact version. A changed CDN response is blocked
 by the browser; there is no insecure fallback. CDN availability is still needed.
 
 When changing ECharts, review the new version, compare the CDN bytes against
-the published package, update the URL and SRI value together in all four HTML
+the published package, update the URL and SRI value together in all three CDN-dependent HTML
 files and the showcase contract, and test rendering in a browser. SRI checks
 bytes, not whether a library version is free of vulnerabilities.
+
+The self-contained energy replay and operating review render without ECharts, a CDN, credentials, or a source connection.
+
+## Source previews before a release
+
+A repository checkout and a normal install are intentionally not always the same revision. For a **reviewed local candidate only**, use a throwaway `ANYVIZ_HOME`, `ANYVIZ_DETECT_COMMANDS=0`, and `ANYVIZ_SOURCE_DIR` set to that candidate, or point the agent directly to its SKILL.md. No real agent home is necessary. The normal network installer remains pinned to its existing published archive; do not call a local-source test a released install.
+
+Both platform installers copy SKILL.md plus `aesthetics/`, `adapters/`, `guides/`, `templates/`, `scripts/`, `examples/` and selected brand assets. The skill and all runnable references must work with this installed subset: do not require the repository root's npm package entry point, a missing external directory, or the live website to use these paths. When a new payload is authorized, publish the reviewed payload commit first, then follow the two-archive verification and separate installer-commit process above. Do not pre-pin a commit that only exists locally, publish an npm version, or change a trust anchor just to make a preview work.

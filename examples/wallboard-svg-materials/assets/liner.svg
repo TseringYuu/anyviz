@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 432">
+  <defs>
+    <pattern id="vent" width="29" height="29" patternUnits="userSpaceOnUse">
+      <path d="M8 20h13" stroke="#79bdbf" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <linearGradient id="falloff" x2="1" y2="0">
+      <stop stop-color="#102029"/>
+      <stop offset="1" stop-color="#102029" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="284" height="432" fill="url(#vent)" opacity=".32"/>
+  <rect x="0" y="0" width="284" height="432" fill="url(#falloff)"/>
+</svg>

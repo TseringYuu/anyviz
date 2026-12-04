@@ -1,0 +1,8 @@
+# Commerce ledger design contract
+
+This is the operating mode, separate from the unchanged print publication artifact one level up. Its job is to help an analyst answer what happened in a selected period and trace the result back to source-grain rows. It should work offline and look like a carefully kept ledger, not imply a real company, remote system or dashboards that do not exist.
+
+- **Get the amount right first:** a single dark-green period-close receipt is the signature element. A dotted edge and rules mark readout, not a separate card per KPI. Sidecar zero-based revenue line uses an invariant full-year axis; the regional columns compare like-for-like ranks for two genuinely different questions. The table gives exact values that a mouse-only tooltip cannot substitute.
+- **Tokens:** linen #f5f3e7, near-white #fbfaf3, ledger ink #1b302b, receipt green #173e33, muted green #4e6158, rust #a84c25 for notices and focus. Georgia for editorial headings, Segoe/Arial for prose and OS monospace for controlled numerical columns. Browser fonts only.
+- **Input and scope:** a native three-option radio group, period applied immediately and announced succinctly; the month chart and table follow together. Geographic H2–H1 changes explicitly cover both halves. Hide annual channels during half-year selections and explain why. Container error notices do not pretend that an unknowable dimension is zero.
+- **Verification:** keyboard traversal, meaning without colors or movement, no horizontal document overflow at mobile/narrow viewport, offline CSV and versioned assets, and a readable print selection label. Do not change the publication layout, benchmark an authored artifact as an agent run, or infer causality.

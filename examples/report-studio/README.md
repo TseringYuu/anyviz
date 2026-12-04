@@ -6,7 +6,31 @@
 
 ![The first page of the report](preview.png)
 
-## Reproduce
+## Two delivery modes
+
+- [**Operating review**](operating/index.html): offline FY/H1/H2 ledger with an exact weighted AOV, the selected monthly series, two explicitly different regional rankings, and a CSV that reconciles to the selected table. Annual-only channel totals are never reused as half-year facts.
+- [**Publication edition**](index.html): the original fixed-fixture, three-page print-oriented story. Its six SVGs, page layout, PDF and Word deliverables remain unchanged. Do not reuse its authored baseline narrative with other inputs; use the operating review to test new numbers.
+
+### Run the operating review
+
+Open `operating/index.html` directly in a current browser. Keep its sibling CSS and JavaScript files together. No network, install or server is needed to inspect or export this example.
+
+From the repository root:
+
+```sh
+python3 examples/report-studio/operating/build_data.py --check
+node --test examples/report-studio/operating/model.test.cjs
+```
+
+After editing the authoritative CSVs under `data/`, run the same Python command without `--check` to regenerate the offline `data.js`. A single computed period view supplies the visible KPI, prose, SVG/accessibility description, rows and CSV. The region facet must reconcile exactly to monthly totals by half, and the channel facet to FY. A failed dimension stays unavailable rather than showing a blended or estimated result. Missing or invalid monthly records prevent the ledger and export. A zero order denominator produces “Unavailable” and a blank CSV AOV, not zero or infinity. Rounded return-rate observations do not support an aggregate return rate.
+
+For optional Chromium-level verification, with Python Playwright and Chromium already installed:
+
+```sh
+python3 examples/report-studio/operating/browser.test.py --screenshots /tmp/anyviz-report-review
+```
+
+### Reproduce the publication edition
 
 From the repository root, with Python 3 (standard library only):
 
@@ -59,7 +83,7 @@ Rebuild with `python3 build.py`; inspect all three PDF pages after modifying lay
 
 ## Editable Word edition
 
-[Download the Word report](report.docx). Headings, narrative, captions and page layout are editable Word content. The six charts are embedded high-resolution PNGs, **not native editable Word charts**; edit the CSV and regenerate chart assets to change the data. SVG originals remain available for vector reuse.
+[Download the Word report](report.docx). Headings, narrative, captions and page layout are editable Word content. The six charts are embedded high-resolution PNGs, **not native editable Word charts**. This preserved edition and its authored prose belong to one identified input fixture. Use the operating review for changed data. SVG originals remain available for vector reuse.
 
 With `python-docx` installed:
 
@@ -67,7 +91,7 @@ With `python-docx` installed:
 python3 examples/report-studio/export_docx.py
 ```
 
-This uses the committed `charts/png/` images. After changing CSV data, run `build.py` and refresh those images with the optional `export_chart_png.cjs` helper (requires Playwright and Chrome), then regenerate Word:
+This uses the committed `charts/png/` images. To refresh the same baseline edition, run `build.py`, refresh its images with the optional `export_chart_png.cjs` helper (requires Playwright and Chrome), then regenerate Word. Publishing a new fixture as a different edition requires reauthoring captions, reviewing the narrative and rebaselining the proof; bypassing the fixture check is not a supported update:
 
 ```sh
 node examples/report-studio/export_chart_png.cjs

@@ -1,0 +1,22 @@
+{
+  "reader": {
+    "decision": "Choose which region needs a follow-up on late deliveries.",
+    "grain": "One row per region for the latest complete week.",
+    "limits": "No carrier attribution or incomplete-week comparisons."
+  },
+  "concepts": [
+    {"id":"ranked","principle":"Rank issues before showing detail","read_order":["Ranked late rates","Shipment counts"],"encoding":"Aligned bars compare late rates from zero"},
+    {"id":"directory","principle":"Use a stable alphabetical index for lookup","read_order":["Region index","Exception lookup"],"encoding":"Text cells compare counts and precise rates within a row"}
+  ],
+  "choice": {
+    "id":"ranked",
+    "why":"The reader arrives without a region in mind.",
+    "rejected":{"directory":"The lead would have to scan every row to identify a priority."},
+    "remove":"Omit a map that cannot support the priority decision at this grain."
+  },
+  "mappings":[{"field":"late_shipments / eligible_shipments","mark":"Horizontal bar length with number label","scale":"Linear domain 0 to 100, shared across regions","unit":"Percent of eligible shipments"}],
+  "locale":"en-US",
+  "viewports":[{"id":"desktop","width":1440,"height":900,"device_scale":1}],
+  "evidence":[{"viewport":"desktop","status":"not-run","reason":"Illustrative template only; no page rendered."}],
+  "revision":{"stop_reason":"Example stops before implementation; no visual recheck was performed."}
+}

@@ -17,6 +17,11 @@ module.exports = {
   skillPath: path.join(root, 'SKILL.md'),
   resolve: (subpath) => path.join(root, subpath),
   guides: {
+    pageDesignLoop: path.join(root, 'guides/page-design-loop.md'),
+    operatingReport: path.join(root, 'guides/operating-report.md'),
+    monitoringWallboard: path.join(root, 'guides/monitoring-wallboard.md'),
+    wallboardSvgMaterials: path.join(root, 'guides/wallboard-svg-materials.md'),
+    deliveryExamples: path.join(root, 'guides/delivery-examples.md'),
     chartSelection: path.join(root, 'guides/chart-selection.md'),
     colorGuide: path.join(root, 'guides/color-guide.md'),
     academicPublication: path.join(root, 'guides/academic-publication.md'),

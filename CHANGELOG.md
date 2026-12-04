@@ -10,6 +10,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
+### Added 新增
+
+- **Page design loop & deliverable routing**: Added `guides/page-design-loop.md`, `guides/delivery-examples.md`, `guides/operating-report.md`, and `templates/page-design-receipt.{json,md}` to route tasks to the minimal fitting deliverable (direct answer, table, chart, publication figure, operating report, or wallboard) before styling.
+  新增页面设计回路与交付物分流体系（含经营报表与设计凭据规范），先定最小交付物，再走构图—实拍—复评回路。
+- **Monitoring & analytical wallboard specification + SVG material system**: Added `guides/monitoring-wallboard.md`, `guides/wallboard-svg-materials.md`, `templates/wallboard-instrument.md`, `premium-ui.json`, and offline reference specimens (`examples/iot-energy/`, `examples/report-studio/operating/`, `examples/wallboard-svg-materials/`).
+  新增值守与分析大屏规范、原创静态 SVG 材质系统与多套离线参考样例。
+- **Unified real-browser wallboard gate & DOM probes**: Added `scripts/wallboard_gate.py`, `scripts/check_svg_geometry.mjs` (`inspectSvgGeometry`, `inspectOrnamentLanes`, `inspectWallboardFit`, `inspectWallboardTypography`, `inspectWallboardHierarchy`, `inspectWallboardDensity`, `inspectCoincidentMarks`), `scripts/check_wallboard_svg_materials.py`, `scripts/check_page_design.py`, `scripts/wallboard_art.py`, and full unit tests under `npm run validate:page-design`.
+  新增统一真机浏览器门禁 `scripts/wallboard_gate.py` 与全套 DOM/像素探针，覆盖反同质卡片墙层级、反大块死空白密度、排版字阶与 0–9 等宽、重合坐标零抖动、无头材质开关像素差值（`materialsOffClass`）及 3D 场景真机鼠标拖拽旋转（`dragOrbit`）。
+
+### Changed 变更
+
+- Upgraded `SKILL.md` wallboard workflow to an enforceable four-stage protocol: evidence & deletion test, architectural surface hierarchy with flagship dark-optics craft & direct 3D mouse drag-to-orbit, zero debug-toggle chrome (materials & kinetic motion enabled by default), and mandatory real-browser pixel verification.
+  将 `SKILL.md` 大屏分支升级为四阶段强制门禁，确立旗舰级 3D 光学主视觉、零死空白紧凑排布、正式页面零调试开关与 3D 鼠标直接拖动旋转标准。
+
 ## [1.0.3] - 2026-08-06
 
 ### Added 新增

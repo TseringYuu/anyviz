@@ -1,6 +1,6 @@
 {
   "name": "anyviz",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "AI-native data visualization specification and workflow library — chart selection, aesthetics, multi-stack adapters, and consistency rules.",
   "main": "index.js",
   "types": "index.d.ts",
@@ -14,6 +14,11 @@
     "./aesthetics/themes/analytics.json": "./aesthetics/themes/analytics.json",
     "./aesthetics/themes/dashboard.json": "./aesthetics/themes/dashboard.json",
     "./aesthetics/themes/academic.json": "./aesthetics/themes/academic.json",
+    "./guides/page-design-loop.md": "./guides/page-design-loop.md",
+    "./guides/operating-report.md": "./guides/operating-report.md",
+    "./guides/monitoring-wallboard.md": "./guides/monitoring-wallboard.md",
+    "./guides/wallboard-svg-materials.md": "./guides/wallboard-svg-materials.md",
+    "./guides/delivery-examples.md": "./guides/delivery-examples.md",
     "./guides/chart-selection.md": "./guides/chart-selection.md",
     "./guides/color-guide.md": "./guides/color-guide.md",
     "./guides/academic-publication.md": "./guides/academic-publication.md",
@@ -50,13 +55,14 @@
     "assets/icon-dark.svg"
   ],
   "scripts": {
-    "validate": "npm run validate:theme && npm run validate:exports && npm run validate:installer && npm run validate:showcases && npm run validate:brand",
+    "validate": "npm run validate:theme && npm run validate:exports && npm run validate:installer && npm run validate:showcases && npm run validate:brand && npm run validate:page-design",
     "validate:theme": "python3 scripts/theme_validator.py -c examples/test_config_valid.json",
     "validate:exports": "node scripts/check_package_exports.js",
     "validate:installer": "sh -n install.sh && python3 scripts/check_installer_pins.py && sh scripts/test_install.sh",
     "prepublishOnly": "npm run validate",
     "validate:showcases": "python3 scripts/check_showcases.py",
-    "validate:brand": "python3 scripts/check_brand.py"
+    "validate:brand": "python3 scripts/check_brand.py",
+    "validate:page-design": "python3 scripts/test_page_design.py && node scripts/test_svg_geometry.mjs && python3 scripts/test_wallboard_svg_materials.py"
   },
   "repository": {
     "type": "git",

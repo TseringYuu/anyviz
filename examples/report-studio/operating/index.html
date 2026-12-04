@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible, synthetic commerce ledger with a period-aware operating review.">
+  <title>Commerce ledger | AnyViz</title>
+  <link rel="stylesheet" href="ledger.css">
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="ledger.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to report</a>
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <a class="brand" aria-label="AnyViz reading room" href="../../index.html"><svg class="identity-mark" xmlns="http://www.w3.org/2000/svg" viewBox="43 21 255 85" aria-hidden="true" focusable="false"><g transform="translate(47.513 23.000) scale(0.84416) translate(-3.000 73.900)"><path fill="currentColor" d="M61.5 -55.4H49.3V-48C44.7 -54.1 39.2 -56.7 31.2 -56.7C14.8 -56.7 3 -44.4 3 -27.5C3 -10.8 14.7 1.3 30.9 1.3C38.7 1.3 44 -1.1 49.3 -7.2V0H61.5ZM32.6 -44.5C42.1 -44.5 48.9 -37.4 48.9 -27.3C48.9 -23.3 47.3 -18.7 44.9 -15.9C42.2 -12.6 37.9 -10.9 32.8 -10.9C23.1 -10.9 16.4 -17.5 16.4 -27.2C16.4 -37.3 23.1 -44.5 32.6 -44.5Z M68.4 0H81.7V-26.1C81.7 -33.5 82.2 -36.7 83.9 -39.4C86 -42.7 89.4 -44.5 93.7 -44.5C97.2 -44.5 99.9 -43.3 101.7 -41C103.5 -38.6 104.3 -34.5 104.3 -27.1V0H117.6V-29.7C117.6 -39.6 116.6 -44.4 113.6 -48.7C110 -53.9 104 -56.7 96.3 -56.7C89.9 -56.7 85.6 -54.9 80.7 -50.1V-55.4H68.4Z M130.5 18.5H144.8L176.8 -55.4H161.4L148.1 -19.5L135.8 -55.4H120.6L140.9 -5.2Z M197.4 0H208L230.3 -55.4H215.3L202.7 -18.7L189.9 -55.4H175.1Z M233.4 0H246.7V-55.4H233.4ZM233.4 -61.4H246.7V-73.9H233.4Z M251 0H293.2V-11.9H266.9L291.3 -43.5V-55.4H253.8V-43.5H275.4L251 -11.9Z"/></g></svg> <span>/</span> <span>Report studio</span></a>
+      <a class="publication-link" href="../index.html">Publication edition <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <header class="intro">
+      <p class="kicker">COMMERCE <span> / </span> OPERATING REVIEW</p>
+      <h1>Commerce ledger<span>.</span></h1>
+      <p>An operating review you can trace to the numbers.</p>
+    </header>
+    <div class="control-strip">
+      <fieldset class="period">
+        <legend>Reporting period</legend>
+        <div class="period-options">
+          <label><input type="radio" name="period" value="FY" checked><span>Full year</span></label>
+          <label><input type="radio" name="period" value="H1"><span>H1 <small>Jan–Jun</small></span></label>
+          <label><input type="radio" name="period" value="H2"><span>H2 <small>Jul–Dec</small></span></label>
+        </div>
+      </fieldset>
+      <p class="disclosure"><span aria-hidden="true">◈</span> Synthetic example. USD.</p>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <noscript><p class="error">Enable JavaScript to compute and filter the ledger. The publication edition above does not require JavaScript.</p></noscript>
+    <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
+    <div class="report" id="report" hidden>
+      <section class="overview" aria-label="Ledger snapshot and revenue trend">
+        <div class="receipt">
+          <div class="receipt-heading"><span>PERIOD CLOSE</span><span aria-hidden="true">USD $</span></div>
+          <p id="snapshot-period" class="receipt-period"></p>
+          <dl class="metrics">
+            <div class="lead-metric"><dt>Revenue</dt><dd id="revenue"></dd></div>
+            <div><dt>Orders</dt><dd id="orders"></dd></div>
+            <div><dt>Weighted AOV</dt><dd id="aov"></dd></div>
+          </dl>
+          <p class="receipt-note">Revenue ÷ orders. Divide period totals before rounding.</p>
+        </div>
+        <figure class="trend">
+          <figcaption><p class="kicker">REVENUE / USD</p><h2>Month by month</h2><p id="trend-copy"></p></figcaption>
+          <div id="trend-chart"></div>
+          <p class="figure-note">Zero baseline, fixed FY scale. Exact monthly values are in the ledger below.</p>
+        </figure>
+      </section>
+      <section class="geography" aria-labelledby="region-heading">
+        <header class="section-title"><p class="kicker">REGION / USD</p><h2 id="region-heading">Size is not growth.</h2><p>Who led the selected period, and who contributed the most to the change between halves?</p></header>
+        <p id="region-issue" class="notice" hidden></p>
+        <div class="paired" id="region-panels">
+          <section class="rank-panel" aria-labelledby="period-ranking">
+            <h3 id="period-ranking"></h3><p id="region-claim"></p><div id="region-rank"></div>
+          </section>
+          <section class="rank-panel" aria-labelledby="delta-ranking">
+            <h3 id="delta-ranking">H2 less H1 <span class="scope">BOTH HALVES</span></h3>
+            <p id="delta-claim"></p><div id="delta-rank"></div>
+            <p class="figure-note" id="net-change"></p>
+          </section>
+        </div>
+      </section>
+      <section class="details" aria-labelledby="ledger-heading">
+        <header class="section-title split">
+          <div><p class="kicker">SOURCE / MONTHLY CSV</p><h2 id="ledger-heading">Reconcile the ledger.</h2><p id="ledger-caption"></p></div>
+          <a id="csv-link" class="download" download>Download selected CSV <span aria-hidden="true">↓</span></a>
+        </header>
+        <table>
+          <caption class="sr-only" id="table-caption"></caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Revenue</th><th scope="col">Orders</th><th scope="col"><abbr title="Average order value">AOV</abbr></th></tr></thead>
+          <tbody id="ledger-rows"></tbody>
+          <tfoot id="ledger-total"></tfoot>
+        </table>
+        <p class="figure-note">A blank AOV in the CSV means the order denominator was zero. This ledger does not estimate aggregate return rates from rounded monthly percentages.</p>
+      </section>
+      <section class="channel-section" aria-labelledby="channel-heading">
+        <header class="section-title"><p class="kicker">CHANNEL / FULL-YEAR DATA ONLY</p><h2 id="channel-heading">Annual channel mix.</h2><p id="channel-claim"></p></header>
+        <div id="channel-rank"></div>
+        <p class="figure-note" id="channel-note"></p>
+      </section>
+    </div>
+    <footer><b>anyviz<span>.</span></b><p>Reproducible reference. All values are synthetic; no live feed or business recommendation.</p></footer>
+  </main>
+</body>
+</html>

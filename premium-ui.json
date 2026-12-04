@@ -1,0 +1,6 @@
+{
+  "ownership": { "Select/Listbox": "native" },
+  "commands": { "project": "npm run validate" },
+  "requiredCommands": ["project"],
+  "evidence": { "failurePaths": "examples/iot-energy/replay.test.cjs" }
+}

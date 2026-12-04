@@ -20,7 +20,14 @@ try {
         if (-not $commit) { throw 'Missing production pin' }
         Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/TseringYuu/anyviz/zip/$commit" -OutFile $fixtureArchive
         # Leave the production digest unchanged; no checksum override.
-        $expectedPayload = $ProjectRoot
+        # HEAD may lead the released payload. Use the verified archive as the reference instead.
+        $trusted = [regex]::Match($installer, '(?m)^\$ArchiveSha256 = "([0-9a-f]{64})"').Groups[1].Value
+        if (-not $trusted -or (Get-FileHash $fixtureArchive -Algorithm SHA256).Hash -ne $trusted) {
+            throw 'Unexpected reference archive digest'
+        }
+        $reference = Join-Path $TestRoot 'verified-reference'
+        Expand-Archive -Path $fixtureArchive -DestinationPath $reference
+        $expectedPayload = Join-Path $reference ('anyviz-' + $commit)
     }
     else {
         $installer = [regex]::Replace($installer, '(?m)^\$ArchiveSha256 = ".*"\r?$', ('$ArchiveSha256 = "' + $digest + '"'))
@@ -45,7 +52,7 @@ try {
     $target = Join-Path $env:ANYVIZ_HOME '.agents/skills/anyviz'
     $expected = (Get-FileHash (Join-Path $expectedPayload 'SKILL.md')).Hash
     if ($DownloadPinnedPayload) {
-        # Windows checkouts may use CRLF while archives preserve Git's LF.
+        # Normalize text newlines without comparing newer checkout prose to an older pin.
         $expectedText = (Get-Content (Join-Path $expectedPayload 'SKILL.md') -Raw).Replace("`r`n", "`n")
         $actualText = (Get-Content (Join-Path $target 'SKILL.md') -Raw).Replace("`r`n", "`n")
         if ($actualText -cne $expectedText) { throw 'verified payload differs' }
@@ -53,7 +60,7 @@ try {
     }
     if ((Get-FileHash (Join-Path $target 'SKILL.md')).Hash -ne $expected) { throw 'verified payload missing' }
     if ($DownloadPinnedPayload) {
-        $wordmark = (Get-Content (Join-Path $ProjectRoot 'assets/wordmark.svg') -Raw).Replace("`r`n", "`n")
+        $wordmark = (Get-Content (Join-Path $expectedPayload 'assets/wordmark.svg') -Raw).Replace("`r`n", "`n")
         $installedWordmark = (Get-Content (Join-Path $target 'assets/wordmark.svg') -Raw).Replace("`r`n", "`n")
         $wordmarkHash = (Get-FileHash (Join-Path $target 'assets/wordmark.svg')).Hash
         if ($installedWordmark -cne $wordmark) { throw 'Installed wordmark differs from selected brand' }

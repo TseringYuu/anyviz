@@ -2,6 +2,8 @@
 """Deterministic, dependency-free report built from clearly synthetic CSV data."""
 import csv,json,pathlib,html
 P=pathlib.Path(__file__).resolve().parent
+from publication_edition import require_edition
+require_edition(P)
 ROOT=P.parent.parent
 THEME=json.loads((ROOT/'aesthetics/themes/analytics.json').read_text())
 BLUE=THEME['color']['highlight']['primary']; GREEN=THEME['color']['highlight']['positive']; RED=THEME['color']['highlight']['comparison']

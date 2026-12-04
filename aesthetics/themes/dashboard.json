@@ -43,5 +43,37 @@
     "axis": { "tick_length_px": 3, "label_offset_px": 8 },
     "grid": { "show_x": false, "show_y": true },
     "glow": { "enabled": true, "radius_px": 8, "opacity": 0.15 }
+  },
+  "wallboard_art": {
+    "name": "umbra",
+    "tokens": {
+      "bg": "#11101d",
+      "surface": "#191728",
+      "fg": "#f0eaf0",
+      "muted": "#c2bccd",
+      "dim": "#a29cb3",
+      "line": "#423b55",
+      "critical": "#ff846e",
+      "warning": "#edc477",
+      "notice": "#8bd4d2",
+      "quiet": "#9cabc5",
+      "focus": "#d6c5ff",
+      "land": "#cfc7da",
+      "font-display": "Georgia, \"Times New Roman\", serif",
+      "font-body": "system-ui, sans-serif",
+      "font-mono": "ui-monospace, Consolas, monospace"
+    },
+    "composition": {
+      "attention_surfaces": 1,
+      "reading_order": [
+        "condition",
+        "object",
+        "freshness",
+        "supporting evidence"
+      ],
+      "evidence_scale": "explicit units and a labeled comparison basis",
+      "selection_context": "keep unfiltered totals and selection scope available",
+      "redundancy": "severity in words and a visible cue; never color alone"
+    }
   }
 }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>冷藏间巡检 · SVG 素材开关示例</title>
+<style>
+:root{color-scheme:dark;--field:#102029;--plain:#0e1b23;--rule:#46606b;--ink:#edf7fa;--low:#bdcfd6;--accent:#9ae0ed;--warm:#ffc791}
+*{box-sizing:border-box}body{margin:0;background:var(--plain);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:clamp(12px,3vw,38px)}
+input, label{cursor:pointer}input{accent-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{position:relative;isolation:isolate;overflow:hidden;background:var(--field);border:1px solid var(--rule);margin-top:15px;max-width:1450px}
+.wall{position:relative;padding:clamp(19px,4vw,56px);display:grid;grid-template-columns:minmax(230px, .92fr) minmax(320px,1.2fr) minmax(180px,.58fr);gap:34px;align-items:start}
+.substrate,.mount,.strip{position:absolute;pointer-events:none;background-repeat:no-repeat;z-index:-1}
+.substrate{inset:0;background-image:url("assets/liner.svg");background-position:right center;background-size:284px auto}
+.mount{top:12px;left:12px;width:106px;height:100px;background-image:url("assets/sensor-mount.svg");background-size:contain}
+.strip{top:50%;right:-29px;transform:translateY(-50%);width:23px;height:120px;background-image:url("assets/channel-separator.svg");background-size:contain}
+#hide-assets:checked~.shell [data-material]{background-image:none}
+.cell{position:relative;min-width:0}.info{padding:2px 10px 0 0}.sequence{padding:0 14px 10px 10px;border-left:1px solid var(--rule)}.record{padding:0 10px 12px 14px;background:var(--field);border-left:1px solid var(--rule)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,43px);line-height:1.08;font-weight:640;margin:.22em 0 .45em}h2{font-size:19px;margin-bottom:12px}
+.kicker{color:var(--accent);font-size:13px;font-weight:650;letter-spacing:.12em}small,p{color:var(--low)}
+.readout{display:block;color:var(--warm);font:700 clamp(32px,4vw,62px)/1.1 ui-monospace,monospace;margin:14px 0 5px}
+.metric{font-weight:650;color:var(--ink)}.zoom{color:var(--accent)}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;background:#142832}figcaption{font-size:13px;color:var(--low);margin-top:8px}
+dl{margin:0}dt{font-size:13px;color:var(--low)}dd{margin:0 0 10px;font-variant-numeric:tabular-nums}
+footer{position:relative;padding:11px clamp(19px,4vw,56px);border-top:1px solid var(--rule);background:var(--field);color:var(--low);font-size:13px}
+@media(max-width:940px){.wall{grid-template-columns:1fr 1fr}.sequence{grid-column:1/-1;grid-row:2}.record{grid-column:2;grid-row:1}.strip{display:none}}
+@media(max-width:490px){.wall{grid-template-columns:1fr;gap:19px}.record,.sequence{grid-row:auto;grid-column:auto}.substrate{background-position:right top}.mount{background-size:70px auto}}
+@media(forced-colors:active){[data-material]{display:none}}
+</style>
+<body><input type="checkbox" id="hide-assets"><label for="hide-assets">关闭 SVG 素材（读数保持不变）</label>
+<main class="shell" aria-labelledby="title">
+<div class="wall">
+  <i class="substrate" data-material="surface" aria-hidden="true"></i>
+  <i class="mount" data-material="frame" aria-hidden="true"></i>
+  <section class="cell info"><p class="kicker">巡检快照 · 12:00 UTC+8</p><h1 id="title">冷藏间温度</h1>
+    <strong class="readout">9.1 °C</strong><p class="metric">B 区探头高于示例上限 8 °C</p><p>优先复查 B 区探头与门封。</p>
+  </section>
+  <section class="cell sequence"><h2>三区同一时刻对照</h2>
+    <figure><svg viewBox="0 0 330 152" role="img" aria-labelledby="plot-title">
+      <title id="plot-title">A 5.4 摄氏度，B 9.1 摄氏度，C 6.3 摄氏度。示例上限 8 摄氏度。</title>
+      <path d="M40 105h240" stroke="#7594a2" stroke-width="1"/><path d="M232 17v88" stroke="#7594a2" stroke-width="1" stroke-dasharray="4 4"/>
+      <rect x="40" y="29" width="129.6" height="12" fill="#9ae0ed"/><rect x="40" y="55" width="218.4" height="12" fill="#ffc791"/><rect x="40" y="81" width="151.2" height="12" fill="#9ae0ed"/>
+      <g fill="#edf7fa" font-size="13" font-family="sans-serif"><text x="15" y="40">A</text><text x="15" y="66">B</text><text x="15" y="92">C</text><text x="178" y="40">5.4</text><text x="267" y="66">9.1</text><text x="200" y="92">6.3</text><text x="37" y="127">0</text><text x="218" y="127">8 °C</text><text x="269" y="127">10</text><text x="208" y="13" font-size="11">示例上限</text></g>
+    </svg><figcaption>以同一条摄氏度横轴比较；虚线表示示例上限。</figcaption></figure>
+    <i class="strip" data-material="separator" aria-hidden="true"></i>
+  </section>
+  <section class="cell record"><h2>读数口径</h2><dl><dt>数据状态</dt><dd>合成静态样例</dd><dt>探头</dt><dd>每区 1 个</dd><dt>演示范围</dt><dd>2–8 °C</dd><dt>观测时刻</dt><dd>12:00 UTC+8</dd></dl></section>
+</div>
+<footer>独立素材层：风道纹理（背景） · 探头固定件（焦点边框） · 密封结构（读数与口径分隔）。</footer>
+</main></body></html>

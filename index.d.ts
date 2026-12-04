@@ -14,6 +14,11 @@ export interface AnyvizPackage {
   skillPath: string;
   resolve: (subpath: string) => string;
   guides: {
+    pageDesignLoop: string;
+    operatingReport: string;
+    monitoringWallboard: string;
+    wallboardSvgMaterials: string;
+    deliveryExamples: string;
     chartSelection: string;
     colorGuide: string;
     academicPublication: string;

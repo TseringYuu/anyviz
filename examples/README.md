@@ -1,33 +1,17 @@
-# AnyViz examples
+# Choose the work surface
 
-**Start with the destination, not the chart type.** Explore document figures first, or choose a coordinated dashboard below.
+[Open the offline inspection desk](index.html). All business data here is synthetic. These are authored examples, not benchmark recordings or live services.
 
-| Example | Purpose | Source |
-| --- | --- | --- |
-| [Report Studio](report-studio/) | Figures designed to remain readable in a document | See the example for its data and reproduction notes |
-| [Retail operations](ecommerce-retail/) | Sales trends, category mix, geography, and conversion | Simulated demonstration data |
-| [Financial monitoring](finance-trading/) | Candlesticks, market trends, capital flow, and sector comparisons | Simulated demonstration data, not investment information |
-| [Energy operations](iot-energy/) | Power curves, energy mix, devices, and alerts | Simulated demonstration data |
-| [City overview](city-geo/) | Geography, rankings, footfall, and time patterns | Simulated demonstration data |
+| If the reader needs to… | Reference |
+| --- | --- |
+| Inspect one period, reconcile the numbers and export the exact rows | [FY 2025 operating review](report-studio/operating/index.html) · [source and tests](report-studio/operating/) |
+| Know the highest-priority incident and whether that reading is still fresh | [Energy watch](iot-energy/index.html) · [replay contract](iot-energy/README.md) |
+| Insert a fixed, publication-ready figure into a document | [Three-page publication edition](report-studio/index.html) · [six SVGs](report-studio/charts/) · [reproduction](report-studio/README.md) |
 
-## Run locally
+Open the HTML files directly: those three references use only local assets. No install or server is needed. For a simple localhost preview of all the examples, run `python3 -m http.server 8000 --bind 127.0.0.1` at the repository root and visit `http://127.0.0.1:8000/examples/`. Operating and publication use the three synthetic commerce CSVs at different grains; Energy Watch uses a separate, explicitly labeled equipment replay. The old FY paper is fixed artwork, not an adaptive reporting engine.
 
-From the repository root:
+## Other visual studies
 
-```sh
-python3 -m http.server 8000
-```
+[Retail](ecommerce-retail/), [Finance](finance-trading/) and [City geography](city-geo/) remain multi-chart reference compositions. These three load pinned ECharts from its CDN and need network access. Geography additionally uses a local map file. None provides live business observations. The AnyViz website's 3D city is a website identity, not a data-processing feature.
 
-Open `http://localhost:8000/examples/report-studio/`, or replace `report-studio` with a dashboard directory. The dashboard examples load ECharts from a CDN and therefore need internet access. Geographic examples share `common/china.js`.
-
-## What to inspect
-
-- Does each chart answer a clear question?
-- Are entity colors, units, labels, and typography consistent?
-- Are captions and sources readable without duplication?
-- Does the result still work at its intended document size or screen width?
-- Can a reader distinguish the series without relying only on color?
-
-These are reference implementations, not live applications, client work, or evidence of measured performance gains. Do not present demonstration values as real-world results. When adapting an example, validate against your own source data and inspect the final export.
-
-[Back to AnyViz](../README.md) · [中文介绍](../README.zh-CN.md)
+[Project overview](../README.md) · [Skill instructions](../SKILL.md)

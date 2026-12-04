@@ -8,6 +8,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 P=Path(__file__).resolve().parent
+from publication_edition import require_edition
+require_edition(P)
 d=Document();s=d.sections[0];s.page_width=Inches(8.27);s.page_height=Inches(11.69)
 s.top_margin=Inches(.55);s.bottom_margin=Inches(.55);s.left_margin=s.right_margin=Inches(.62)
 s.header_distance=s.footer_distance=Inches(.25)

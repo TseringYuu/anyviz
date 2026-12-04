@@ -10,6 +10,11 @@ const packageJson = require('../package.json');
 assert.ok(anyviz.guides, 'anyviz.guides should be exposed');
 
 const expectedGuides = {
+  pageDesignLoop: 'guides/page-design-loop.md',
+  operatingReport: 'guides/operating-report.md',
+  monitoringWallboard: 'guides/monitoring-wallboard.md',
+  wallboardSvgMaterials: 'guides/wallboard-svg-materials.md',
+  deliveryExamples: 'guides/delivery-examples.md',
   chartSelection: 'guides/chart-selection.md',
   colorGuide: 'guides/color-guide.md',
   academicPublication: 'guides/academic-publication.md',

@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h1 align="center">Data visualization for coding agents</h1>
+<h1 align="center">Data visualization for AI agents</h1>
 
 <p align="center">
   One visualization grammar for coding agents — from 3D command wallboards to journal-grade figures and executive reports.

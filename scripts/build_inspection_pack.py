@@ -18,7 +18,7 @@ FILES = (
     'report-studio/data/monthly.csv', 'report-studio/data/regions.csv', 'report-studio/data/channels.csv',
     *(f'report-studio/charts/{n}.svg' for n in ('channels','margin','order-value','regions','returns','revenue')),
 )
-START = '''AnyViz • 本地验收 / Offline review
+START = '''anyviz • 本地验收 / Offline review
 解压整份 ZIP，用浏览器打开 index.html。不用安装任何东西，也不需要联网。
 Extract the entire ZIP, then open index.html in a browser. No npm, account or server.
 

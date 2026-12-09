@@ -59,7 +59,7 @@
 
 ---
 
-## What AnyViz Does
+## What anyviz Does
 
 | Layer | Capability |
 | :--- | :--- |

@@ -19,8 +19,8 @@ for name,size in [('Title',27),('Heading 1',23),('Heading 2',11)]:
     style.paragraph_format.keep_with_next=True
     for border in list(style.element.xpath('./w:pPr/w:pBdr')):
         border.getparent().remove(border)
-header=s.header.paragraphs[0];header.text='ANYVIZ  /  REPORT STUDIO                                        SYNTHETIC DATA';header.style='Caption';header.runs[0].font.size=Pt(8)
-footer=s.footer.paragraphs[0];footer.text='Synthetic demonstration data  •  Not business guidance                          ANYVIZ / ';footer.runs[0].font.size=Pt(8)
+header=s.header.paragraphs[0];header.text='anyviz  /  REPORT STUDIO                                        SYNTHETIC DATA';header.style='Caption';header.runs[0].font.size=Pt(8)
+footer=s.footer.paragraphs[0];footer.text='Synthetic demonstration data  •  Not business guidance                          anyviz / ';footer.runs[0].font.size=Pt(8)
 f=OxmlElement('w:fldSimple');f.set(qn('w:instr'),'PAGE');footer._p.append(f)
 def para(text,style=None):return d.add_paragraph(text,style)
 def heading(text,title=False):d.add_paragraph(text,'Title' if title else 'Heading 1')
@@ -46,6 +46,6 @@ d.add_page_break();heading('Quality and methods')
 para('Gross margin and return rate add operational context. They remain separate charts with explicit units, avoiding a dual axis that could suggest a relationship.')
 chart(5,'Gross margin moves above the reference','margin','Gross margin, percent. The dashed 40% line is an illustrative reference, not a real target. The vertical axis begins at 35%.')
 chart(6,'Return rate declines across the sample','returns','Monthly returned-order rate, percent, with a zero-based axis. Rates are supplied in synthetic data, not estimated from customer records.')
-para('Reproduction and scope','Heading 2');para('The three CSV files and build.py are the source of truth. The generator checks channel and regional totals and calculates average order value. Charts follow AnyViz Analytics and publication guidance. This is an authored, deterministic reference, not a model benchmark or one-prompt output claim.')
-d.core_properties.title='Commerce performance report';d.core_properties.author='AnyViz';d.core_properties.subject='Synthetic document visualization reference';d.core_properties.comments=''
+para('Reproduction and scope','Heading 2');para('The three CSV files and build.py are the source of truth. The generator checks channel and regional totals and calculates average order value. Charts follow anyviz Analytics and publication guidance. This is an authored, deterministic reference, not a model benchmark or one-prompt output claim.')
+d.core_properties.title='Commerce performance report';d.core_properties.author='anyviz';d.core_properties.subject='Synthetic document visualization reference';d.core_properties.comments=''
 d.save(P/'report.docx');print('Created report.docx')

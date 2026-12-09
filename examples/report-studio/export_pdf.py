@@ -20,6 +20,6 @@ with tempfile.TemporaryDirectory() as tmp:
             if len(doc.pages)!=1:raise RuntimeError(f'Page {i} overflowed: {len(doc.pages)} pages')
             writer.add_page(doc.pages[0])
         finally:f.unlink()
-    writer.add_metadata({'/Title':'Report Studio — AnyViz','/Author':'AnyViz','/Subject':'Synthetic data visualization reference report'})
+    writer.add_metadata({'/Title':'Report Studio — anyviz','/Author':'anyviz','/Subject':'Synthetic data visualization reference report'})
     with (P/'report.pdf').open('wb') as out:writer.write(out)
 print('Exported report.pdf: 3 A4 pages.')

@@ -1,4 +1,4 @@
-# AnyViz identity
+# anyviz identity
 
 The README wordmark contains only the lowercase letters `anyviz`, with no
 accompanying symbol or decorative graphics. Its outlined geometry renders

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified real-browser delivery gate for AnyViz 1.1.0 analytical and monitoring wallboards.
+"""Unified real-browser delivery gate for anyviz 1.1.0 analytical and monitoring wallboards.
 
 Runs offline Chrome probes (SVG aspect, ornament lanes, rendered fit & ancestor clipping,
 typography & tabular 0-9 advances, visual hierarchy / anti-uniform-card-wall, material

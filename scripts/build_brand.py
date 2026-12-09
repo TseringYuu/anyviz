@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build AnyViz's theme-aware, font-independent SVG identity (standard library)."""
+"""Build anyviz's theme-aware, font-independent SVG identity (standard library)."""
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Frozen outlined wordmark geometry: no runtime font, external image or script.
@@ -35,8 +35,8 @@ def svg(mode='auto', icon=False):
     width = 104 if icon else 296
     body = MARK if icon else MARK + f'<path class="ink" d="{WORD_PATH}"/>'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="88" viewBox="0 0 {width} 88" role="img" aria-labelledby="brand-title brand-desc">
-<title id="brand-title">AnyViz</title>
-<desc id="brand-desc">An A/V monogram drawn as connected data points, paired with the AnyViz wordmark.</desc>
+<title id="brand-title">anyviz</title>
+<desc id="brand-desc">An A/V monogram drawn as connected data points, paired with the anyviz wordmark.</desc>
 <style>{style}</style>
 <defs><mask id="node-space"><rect width="104" height="88" fill="white"/><g fill="black"><circle cx="10" cy="68" r="8"/><circle cx="37" cy="18" r="8"/><circle cx="67" cy="68" r="8"/></g></mask></defs>
 {body}
@@ -47,7 +47,7 @@ def write_assets():
     for mode, suffix in [('auto',''),('light','-light'),('dark','-dark')]:
         for name, icon in [('wordmark',False),('icon',True)]:
             (ROOT/'assets'/f'{name}{suffix}.svg').write_text(svg(mode,icon))
-    print('Built six theme-aware AnyViz SVG assets.')
+    print('Built six theme-aware anyviz SVG assets.')
 
 if __name__ == '__main__':
     write_assets()

@@ -1,8 +1,8 @@
 # Retail operations
 
-An AnyViz reference dashboard demonstrating a coordinated multi-chart canvas.
+An anyviz reference dashboard demonstrating a coordinated multi-chart canvas.
 
-[Open the demo](index.html) · [All examples](../README.md) · [AnyViz](../../README.md)
+[Open the demo](index.html) · [All examples](../README.md) · [anyviz](../../README.md)
 
 ## What it shows
 

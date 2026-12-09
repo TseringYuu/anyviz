@@ -52,7 +52,7 @@
   }
   document.addEventListener('DOMContentLoaded',function(){
     const demos=[['report-studio','Report studio'],['finance-trading','Markets'],['ecommerce-retail','Retail'],['iot-energy','Energy'],['city-geo','Cities']];
-    const nav=document.createElement('nav'); nav.className='demo-nav';nav.setAttribute('aria-label','AnyViz examples');
+    const nav=document.createElement('nav'); nav.className='demo-nav';nav.setAttribute('aria-label','anyviz examples');
     nav.innerHTML='<a class="demo-brand" href="https://anyviz.aiware.store">anyviz<span aria-hidden="true">↗</span></a><div class="demo-nav-links">'+demos.map(([slug,label])=>'<a href="../'+slug+'/" '+(document.body.dataset.demo===slug?'aria-current="page"':'')+'>'+label+'</a>').join('')+'<a href="https://github.com/TseringYuu/anyviz">GitHub ↗</a></div>';
     const note=document.createElement('aside'); note.className='demo-note';
     note.innerHTML='<p><strong>Interactive example · synthetic data.</strong> Explore chart tooltips and legends. No live feeds or business recommendations.</p><button class="demo-pause" type="button"></button>';

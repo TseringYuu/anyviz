@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check optional AnyViz design receipts; not a visual judgment."""
+"""Check optional anyviz design receipts; not a visual judgment."""
 import argparse
 from decimal import Decimal
 import hashlib

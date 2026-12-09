@@ -1,4 +1,4 @@
-# AnyViz showcase design
+# anyviz showcase design
 
 ## Intent
 English-first, document-first evidence for developers discovering the skill. Show a reproducible finished artifact before architectural claims. Preserve Chinese documentation as a linked alternative. No fake metrics, customer endorsements, performance benchmarks or live-feed claims.

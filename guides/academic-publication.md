@@ -2,6 +2,19 @@
 
 目标：稳定、克制、可引用、可打印。
 
+## 期刊物理规格预设（`aesthetics/journal-presets.json`）
+
+交付论文图稿前，优先按目标期刊加载 [aesthetics/journal-presets.json](../aesthetics/journal-presets.json) 中的栏宽（mm）、最小字号（pt）、面板编号风格与线宽底线：
+
+| 预设键 | 单栏 / 双栏宽 | 最小字号 / 面板标号 | 线宽底线 / 位图 DPI |
+|---|---|---|---|
+| `nature` | `89 mm` / `183 mm` | `5–7 pt` sans · **a, b, c** | `0.25 pt` / `300 DPI` |
+| `science` | `55 mm` / `184 mm` | `6–8 pt` sans · **A, B, C** | `0.50 pt` / `300 DPI` |
+| `cell` | `85 mm` / `174 mm` | `6–8 pt` sans · **A, B, C** | `0.50 pt` / `300 DPI` |
+| `ieee` | `88.9 mm` / `181.6 mm` | `8 pt` serif · **(a), (b), (c)** | `0.50 pt` / `600 DPI` |
+| `lancet` | `75 mm` / `154 mm` | `7–9 pt` sans · **A, B, C** | `0.50 pt` / `300 DPI` |
+| `neurips_icml` | `82.5 mm` / `139.7–171.4 mm` | `7.5–9 pt` serif · **(a), (b), (c)** | `0.50 pt` / `300 DPI` |
+
 ## 标题、题注、来源
 
 - 图内标题按完整画布居中；版面紧张时优先保留文档层题注。

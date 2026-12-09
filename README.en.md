@@ -72,20 +72,33 @@
 
 ## Install
 
-**Prompt any AI assistant directly:**
+**One-line install via Agent Skills CLI** (Claude Code, Cursor, Codex, Windsurf, Antigravity & 30+ agents):
+
+```sh
+npx skills add TseringYuu/anyviz
+```
+
+**Claude Code Plugin Marketplace:**
+
+```text
+/plugin marketplace add TseringYuu/anyviz
+/plugin install anyviz@anyviz
+```
+
+**Zero-install (paste into any AI assistant):**
 
 ```text
 Use anyviz (https://anyviz.aiware.store/llms.txt) to create data visualizations.
 ```
 
-**Install as a persistent Agent Skill** (no Node.js or Python required):
+**Offline verified shell installer** (SHA-256 pinned, no Node.js or Python required):
 
 ```sh
 git clone --depth 1 https://github.com/TseringYuu/anyviz.git
 sh anyviz/install.sh
 ```
 
-[Windows PowerShell (`install.ps1`)](install.ps1) · [Integrity notes](docs/installer-security.md) · Or install via npm: `npm install anyviz`
+[Windows PowerShell (`install.ps1`)](install.ps1) · [Integrity notes](docs/installer-security.md) · Or install as a library via npm: `npm install anyviz`
 
 ---
 

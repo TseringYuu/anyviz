@@ -1,0 +1,28 @@
+{
+  "name": "anyviz",
+  "description": "Data visualization grammar for AI coding agents — routes deliverables across tables, single charts, journal-grade figures, executive operating reports, and 3D command wallboards with automated Chrome geometry, density, and accessibility verification.",
+  "version": "1.1.0",
+  "author": {
+    "name": "TseringYuu"
+  },
+  "homepage": "https://anyviz.aiware.store/",
+  "repository": "https://github.com/TseringYuu/anyviz",
+  "license": "MIT",
+  "keywords": [
+    "data-visualization",
+    "charts",
+    "dashboard",
+    "wallboard",
+    "academic",
+    "publication",
+    "reports",
+    "d3",
+    "echarts",
+    "threejs",
+    "matplotlib",
+    "plotly",
+    "ggplot2",
+    "accessibility"
+  ],
+  "skills": "./"
+}

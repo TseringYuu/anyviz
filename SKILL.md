@@ -116,7 +116,7 @@ description: >-
 - 整页的生成与复评：[页面设计回路](guides/page-design-loop.md)；可选凭据样例 `templates/page-design-receipt.json`。
 
 - 图表选择：`guides/chart-selection.md`
-- 美学：`aesthetics/default.json`、`aesthetics/themes/*.json`、`aesthetics/*.md`
+- 美学：`aesthetics/default.json`、`aesthetics/journal-presets.json`、`aesthetics/themes/*.json`、`aesthetics/*.md`
 - 定制与校验：`guides/color-guide.md`、`guides/customization-guide.md`、`guides/consistency-rules.md`、`guides/legend-layout.md`、`guides/academic-publication.md`、`guides/accessibility.md`
 - 34 个模板：`templates/charts/` 20、`maps/` 3、`graphs/` 8、`3d/` 3
 - 适配器：`adapters/web/`、`adapters/python/`、`adapters/r/`

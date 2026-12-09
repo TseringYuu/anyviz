@@ -1,5 +1,5 @@
 {
-  "edition": "FY 2025 • authored publication reference",
+  "edition": "FY 2025 \u2022 authored publication reference",
   "source_note": "Text CSV SHA-256 hashes normalize CRLF to LF. Artifact SHA-256 hashes are of raw bytes. These are regression checks, not installer trust anchors.",
   "input_sha256_lf": {
     "channels.csv": "1db1f6abf90bfce96246e1b582e994adf0038ce32383aabf8b16f0501dbdecdb",
@@ -19,7 +19,7 @@
     "charts/regions.svg": "34312b85781764a1467ae59fbe2b5f3ec0e260479e7838431e446e1675cb3b69",
     "charts/returns.svg": "2008ce00743e3bf42f258d41ecb502da17a81e9e8115c7e241c55de0030cfdf6",
     "charts/revenue.svg": "9d0c0f1c41b4b7844114795b2cd231d2e1d4b470388b6d6c3841339a6e74e764",
-    "index.html": "35495f6cbc08c7774fafdeff5773654aeef413c8e5fc123596ebd6ff9ecbc69e",
+    "index.html": "983fe30bc0ce7ea038dfbdc3258862d21e3f2a84e793adb5efd93afbb8993e57",
     "preview.png": "e80cf916526d9f197ad5a4a04518c16284ba84a260ac26e2546d778cc274a0a0",
     "report.docx": "8efe1dc019259abdab88878511e5d23cd85438b322a0887923c3d4be38596e06",
     "report.pdf": "0b0d40eb8ac1cf80ff01f17d11a6e37014d1c5355d827d95e32bf896b53d4666"

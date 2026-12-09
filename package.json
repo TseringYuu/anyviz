@@ -10,6 +10,7 @@
       "default": "./index.js"
     },
     "./aesthetics/default.json": "./aesthetics/default.json",
+    "./aesthetics/journal-presets.json": "./aesthetics/journal-presets.json",
     "./aesthetics/themes/modern.json": "./aesthetics/themes/modern.json",
     "./aesthetics/themes/analytics.json": "./aesthetics/themes/analytics.json",
     "./aesthetics/themes/dashboard.json": "./aesthetics/themes/dashboard.json",
@@ -33,6 +34,7 @@
     "index.js",
     "index.d.ts",
     "SKILL.md",
+    ".claude-plugin/",
     "install.sh",
     "install.ps1",
     "README.md",

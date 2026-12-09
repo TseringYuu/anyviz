@@ -72,20 +72,33 @@
 
 ## 安装技能
 
+**一行命令安装（兼容 Claude Code / Cursor / Codex / Windsurf / Antigravity 等 30+ 智能体）：**
+
+```sh
+npx skills add TseringYuu/anyviz
+```
+
+**Claude Code 原生插件市场：**
+
+```text
+/plugin marketplace add TseringYuu/anyviz
+/plugin install anyviz@anyviz
+```
+
 **零安装（直接粘贴给任意 AI 助手）：**
 
 ```text
 使用 anyviz「https://anyviz.aiware.store/llms.txt」创建数据可视化图表
 ```
 
-**安装为持久化 Agent Skill**（无需 Node.js 或 Python）：
+**离线校验脚本安装**（SHA-256 锁定，无需 Node.js 或 Python）：
 
 ```sh
 git clone --depth 1 https://github.com/TseringYuu/anyviz.git
 sh anyviz/install.sh
 ```
 
-[Windows PowerShell (`install.ps1`)](install.ps1) · [安装与校验说明](docs/installer-security.md) · 或通过 npm 安装：`npm install anyviz`
+[Windows PowerShell (`install.ps1`)](install.ps1) · [安装与校验说明](docs/installer-security.md) · 或作为规范包安装：`npm install anyviz`
 
 ---
 

@@ -1,0 +1,36 @@
+name: Fix my chart / visualization
+description: Share a chart, dataset, or prompt where an AI produced a weak visualization — we'll diagnose it and show how anyviz improves it.
+title: "[chart-clinic] "
+labels: ["chart-clinic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste an AI-generated chart screenshot (or sanitized/synthetic sample data) and tell us what feels wrong.
+        We'll diagnose the layout, typography, encoding, or accessibility issues using **anyviz** rules and share a reproducible fix.
+  - type: dropdown
+    id: context
+    attributes:
+      label: Target context
+      options:
+        - 3D / Monitoring Wallboard (16:9 or wide display)
+        - Academic / Journal Publication Figure (Nature, Science, IEEE, ML conf)
+        - Executive Operating Report / Data Brief
+        - Interactive Web Product Chart
+    validations:
+      required: true
+  - type: textarea
+    id: prompt_or_data
+    attributes:
+      label: Prompt, screenshot, or sanitized data snippet
+      description: Never paste confidential data. Synthetic or anonymized snippets are great.
+      placeholder: "Drag a screenshot here or paste a 10-line CSV/JSON snippet..."
+    validations:
+      required: true
+  - type: textarea
+    id: pain_point
+    attributes:
+      label: What looks wrong or frustrating?
+      placeholder: "e.g., overlapping labels, huge dead whitespace in sidebar, generic neon cards, unreadable when printed in grayscale..."
+    validations:
+      required: true

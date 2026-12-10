@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="#showcase">Showcase</a> ·
-  <a href="#before-vs-after">Before vs After</a> ·
   <a href="#install">Install</a> ·
   <a href="https://anyviz.aiware.store/">Website</a> ·
   <a href="https://anyviz.aiware.store/llms.txt">llms.txt</a> ·
@@ -63,33 +62,6 @@
 </table>
 
 <sub>All showcases use clearly labeled synthetic data and are verified offline in headless Chrome. More specimens in <a href="examples/README.md"><code>examples/</code></a> and the <a href="https://anyviz.aiware.store/showreel/">browser showreel</a>.</sub>
-
----
-
-## Before vs After
-
-<sub>Paired same-model blind baseline (zero <code>anyviz</code> rules, identical synthetic dataset &amp; viewport) audited offline in headless Chrome.</sub>
-
-<p align="center">
-  <img src="assets/before-after-wallboard.png" alt="3D Command Wallboard Before vs After — same model blind baseline vs anyviz v1.1.0" width="100%">
-  <br>
-  <sub><strong>3D Command Wallboard</strong> — Blind baseline truncates 5 KPI titles, clips the bottom-left card by 22px, and adds debug toggles; <code>anyviz v1.1.0</code> ships 0 truncations, 0 clipping, 3-tier surface hierarchy, and a clean obsidian 3D globe.</sub>
-</p>
-
-<p align="center">
-  <img src="assets/before-after-report.png" alt="Executive Operating Report Before vs After — same model blind baseline vs anyviz v1.1.0" width="100%">
-  <br>
-  <sub><strong>Executive Operating Report</strong> — Blind baseline produces 3 SVG Y-axis text overlaps and SaaS card/pill clutter; <code>anyviz v1.1.0</code> eliminates every overlap with editorial hierarchy, a regional dumbbell, and an explicit bridge formula.</sub>
-</p>
-
-<details>
-  <summary><strong>Academic Publication Figure</strong> — Print-ready Nature-style plate vs rounded web UI cards</summary>
-  <p align="center">
-    <img src="assets/before-after-academic.png" alt="Academic Publication Figure Before vs After — same model blind baseline vs anyviz v1.1.0" width="100%">
-    <br>
-    <sub>Blind baseline wraps panels in rounded web UI cards with a KPI strip, relies on hue-only solid curves, and truncates the forest x-axis (0.6–1.4); <code>anyviz v1.1.0</code> outputs a bare print plate with solid/dashed grayscale-safe encoding and a 0-anchored axis.</sub>
-  </p>
-</details>
 
 ---
 

@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="#showcase">Showcase</a> ·
-  <a href="#同模型盲测对比">同模型对比</a> ·
   <a href="#安装技能">安装</a> ·
   <a href="https://anyviz.aiware.store/">官网</a> ·
   <a href="https://anyviz.aiware.store/llms.txt">llms.txt</a> ·
@@ -63,33 +62,6 @@
 </table>
 
 <sub>以上全部案例均使用明确标注的合成数据，并在离线无头 Chrome 完成渲染验证。更多示例见 <a href="examples/README.md"><code>examples/</code></a> 与 <a href="https://anyviz.aiware.store/showreel/">官网动态演示</a>。</sub>
-
----
-
-## 同模型盲测对比
-
-<sub>完全同一模型、同一份合成数据与相同视口尺寸（左侧零 <code>anyviz</code> 规则中性盲测，右侧启用 <code>anyviz v1.1.0</code>），均在离线无头 Chrome 实测审计。</sub>
-
-<p align="center">
-  <img src="assets/before-after-wallboard.png" alt="3D 指挥大屏同模型盲测对比" width="100%">
-  <br>
-  <sub><strong>3D 态势指挥大屏</strong> — 盲测版本出现 5 个 KPI 标题截断、左下卡片纵向裁切 22px 与调试按钮冗余；<code>anyviz v1.1.0</code> 实现 0 截断、0 裁切、三级表面层次与通透黑曜石 3D 地球。</sub>
-</p>
-
-<p align="center">
-  <img src="assets/before-after-report.png" alt="高管经营报表同模型盲测对比" width="100%">
-  <br>
-  <sub><strong>高管经营数据报表</strong> — 盲测版本在右侧散点图出现 3 处 SVG Y 轴文字重叠与卡片胶囊堆砌；<code>anyviz v1.1.0</code> 零重叠交付社论纸张层次、区域哑铃图与显式桥接对账总账。</sub>
-</p>
-
-<details>
-  <summary><strong>学术期刊出版图</strong> — 印刷级 Nature 风格图版 vs 网页圆角 UI 卡片</summary>
-  <p align="center">
-    <img src="assets/before-after-academic.png" alt="学术期刊出版图同模型盲测对比" width="100%">
-    <br>
-    <sub>盲测版本套用了圆角网页 UI 卡片与顶部 KPI 条、纯色实线不利于灰度打印且森林图横轴截断在 0.6–1.4；<code>anyviz v1.1.0</code> 输出纯白印刷图版、实/虚线双编码与 0 锚定比例尺。</sub>
-  </p>
-</details>
 
 ---
 

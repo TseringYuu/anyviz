@@ -1,23 +1,23 @@
 {
   "name": "anyviz Default",
-  "version": "1.0.0",
-  "description": "基于 Observable Plot 设计理念的默认可视化主题，色彩明亮、灰度克制，适用于现代商业报告和通用数据展示场景",
+  "version": "2.0.0",
+  "description": "默认可视化主题，色彩克制、经 WCAG 对比度与 Viénot 色盲/灰度明度阶差数学校验，适用于现代商业报告与通用数据展示",
 
   "color": {
     "categorical": {
-      "description": "分类数据色板 — 受 Observable Plot 现代配色启发，用于无顺序关系的类别对比。颜色明亮、灰度克制",
+      "description": "分类数据色板 — 前 4 主色经实测验证满足 WCAG ≥3.0、灰度 ΔL* ≥7.0 及红绿/蓝黄色盲高可分度",
       "max_items": 10,
       "palette": [
-        "#4269d0",
-        "#3ca951",
-        "#ff725c",
-        "#a463f2",
-        "#efb118",
-        "#6cc5b0",
-        "#9696a0",
-        "#f5a623",
-        "#ca5bb8",
-        "#ff8ab7"
+        "#1E3A8A",
+        "#249A8C",
+        "#C44320",
+        "#763B7A",
+        "#B58500",
+        "#475569",
+        "#0284C7",
+        "#BE185D",
+        "#4D7C0F",
+        "#64748B"
       ],
       "color_blind_safe": true,
       "grayscale_distinguishable": true
@@ -46,10 +46,10 @@
     },
 
     "highlight": {
-      "primary": "#4269d0",
-      "comparison": "#ff725c",
-      "reference_positive": "#3ca951",
-      "reference_negative": "#ff725c"
+      "primary": "#1E3A8A",
+      "comparison": "#C44320",
+      "reference_positive": "#249A8C",
+      "reference_negative": "#C44320"
     },
 
     "background": {
@@ -225,6 +225,7 @@
       "balance_horizontal_padding": true,
       "balance_vertical_padding": true
     },
+    "visual_craft_ref": "aesthetics/visual-craft.json",
     "embedded_source_policy": "off_by_default"
   }
 }

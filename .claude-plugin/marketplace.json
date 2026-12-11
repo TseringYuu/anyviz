@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "Data visualization grammar, themes, 34 templates, journal presets, and automated Chrome verification gate for AI coding agents.",
-    "version": "1.1.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "anyviz",
       "description": "Data visualization skill for coding agents: routes deliverables from direct answers and tables to journal-grade figures, executive operating reports, and 3D command wallboards, backed by an offline headless-Chrome geometry and pixel gate.",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "source": "./",
       "author": {
         "name": "TseringYuu"

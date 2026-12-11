@@ -34,11 +34,11 @@
         "grid": { "width_px": 0.5, "color": "#E0E0E0" }
       },
       "color": {
-        "categorical_palette": ["#4269d0","#3ca951","#ff725c","#a463f2","#efb118"]
+        "categorical_palette": ["#1E3A8A","#249A8C","#C44320","#763B7A","#B58500"]
       },
       "color_mapping": {
-        "Product A": "#4269d0",
-        "Product B": "#3ca951"
+        "Product A": "#1E3A8A",
+        "Product B": "#249A8C"
       }
     },
     {
@@ -74,11 +74,11 @@
         "grid": { "width_px": 0.5, "color": "#E0E0E0" }
       },
       "color": {
-        "categorical_palette": ["#4269d0","#3ca951","#ff725c","#a463f2","#efb118"]
+        "categorical_palette": ["#1E3A8A","#249A8C","#C44320","#763B7A","#B58500"]
       },
       "color_mapping": {
-        "Product A": "#4269d0",
-        "Product B": "#3ca951"
+        "Product A": "#1E3A8A",
+        "Product B": "#249A8C"
       }
     }
   ]

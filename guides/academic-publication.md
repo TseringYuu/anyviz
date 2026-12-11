@@ -1,118 +1,80 @@
-# 学术出版图表
+# Academic publication figures · 学术出版图表引导
 
-目标：稳定、克制、可引用、可打印。
+Goal: **indistinguishable from a clipped PDF figure in a peer-reviewed journal (*Nature*, *Science*, *Cell*, *IEEE*, *Lancet*, *NeurIPS*)** — scientifically honest, readable in grayscale and by colorblind readers, free of web-dashboard chrome, and **structurally tailored to the study's actual data and target journal** (NEVER stamp every paper into one identical L-split template!).
 
-## 期刊物理规格预设（`aesthetics/journal-presets.json`）
+Load [`aesthetics/journal-presets.json`](../aesthetics/journal-presets.json), [`aesthetics/visual-craft.md`](../aesthetics/visual-craft.md), and [`aesthetics/themes/academic.json`](../aesthetics/themes/academic.json) as starting infrastructure, then verify standalone HTML/SVG plates with `scripts/publication_gate.py --mode academic`.
 
-交付论文图稿前，优先按目标期刊加载 [aesthetics/journal-presets.json](../aesthetics/journal-presets.json) 中的栏宽（mm）、最小字号（pt）、面板编号风格与线宽底线：
+---
 
-| 预设键 | 单栏 / 双栏宽 | 最小字号 / 面板标号 | 线宽底线 / 位图 DPI |
+## 1. Journal physical & stylistic identities (`aesthetics/journal-presets.json`)
+
+Different journals have unmistakable editorial identities — let the target venue or discipline shape typography, panel tags, grid style, and color character:
+
+| Preset key | Column W (1 / 2 col) | Typography & Panel Tag | Characteristic Visual Grammar |
 |---|---|---|---|
-| `nature` | `89 mm` / `183 mm` | `5–7 pt` sans · **a, b, c** | `0.25 pt` / `300 DPI` |
-| `science` | `55 mm` / `184 mm` | `6–8 pt` sans · **A, B, C** | `0.50 pt` / `300 DPI` |
-| `cell` | `85 mm` / `174 mm` | `6–8 pt` sans · **A, B, C** | `0.50 pt` / `300 DPI` |
-| `ieee` | `88.9 mm` / `181.6 mm` | `8 pt` serif · **(a), (b), (c)** | `0.50 pt` / `600 DPI` |
-| `lancet` | `75 mm` / `154 mm` | `7–9 pt` sans · **A, B, C** | `0.50 pt` / `300 DPI` |
-| `neurips_icml` | `82.5 mm` / `139.7–171.4 mm` | `7.5–9 pt` serif · **(a), (b), (c)** | `0.50 pt` / `300 DPI` |
+| `nature` | `89 mm` / `183 mm` | Clean sans · bold **a, b, c** (`5–7 pt` min) | Ultra-minimal open axes (top/right spines off), airy margins, muted scientific inks, zero chartjunk |
+| `science` | `55 mm` / `184 mm` | Crisp sans · bold **A, B, C** (`6–8 pt` min) | Confident editorial hierarchy, strong figure-ground contrast, crisp bold annotations |
+| `cell` | `85 mm` / `174 mm` | Clean sans · bold **A, B, C** (`6–8 pt` min) | Harmonious organic bio palettes (plum/teal/amber/slate), clear schematic + quantitative pairing |
+| `ieee` | `88.9 mm` / `181.6 mm` | Serif (Times/Georgia) · **(a), (b), (c)** (`8 pt` min) | Precision engineering grids (light dashed gridlines), crisp boxed or open technical axes, high-contrast black/cobalt/vermilion/emerald, dense quantitative clarity |
+| `lancet` | `75 mm` / `154 mm` | Sans · **A, B, C** (`7–9 pt` min) | Clinical authority, generous aligned `Number at risk` / tabular event blocks, deep clinical navy + brick crimson |
+| `neurips_icml` | `82.5 mm` / `139.7–171.4 mm` | Serif or clean sans · **(a), (b), (c)** (`7.5–9 pt`) | Clean multi-column horizontal ablation strips, Pareto frontiers, shaded multi-seed CI bands, compact boxed or direct legends |
 
-## 标题、题注、来源
+---
 
-- 图内标题按完整画布居中；版面紧张时优先保留文档层题注。
-- 文档层统一生成 `图 N-M 标题` 与交叉引用。
-- 正文已有资料来源时，图内不重复；独立传播版才内嵌来源。
-- 同文档题注与来源字号、颜色、对齐一致；来源默认 H6、muted、居中。
+## 2. Let the data choose the plate topology (NEVER clone one grid!)
 
-## 图例
+Pick the multi-panel layout directly from how many analytical views the dataset genuinely contains and what aspect ratio each plot needs (`aesthetics/chart-proportions.json`):
 
-- 顶部图例独占安全带；到绘图区 ≥24px。
-- 4+ 项用两行。
-- Academic 多系列同时使用灰度、线型、点型，不只靠颜色。
+1. **Top-Hero Wide + Bottom-Split (`a` spanning full top width, `b | c` or `b | c | d` below)**: ideal when a primary wide time series, genomic track, long spectrum, or Pareto frontier needs wide horizontal resolution, with 2–3 compact comparisons underneath.
+2. **2×2 Balanced Quad Grid (`a | b` over `c | d`)**: ideal for 4 equal-weight experimental conditions, ablation curves, or paired distribution/correlation studies (*Science* / *Cell* classic).
+3. **Horizontal 3-Column Strip (`(a) | (b) | (c)`)**: classic *IEEE* / *NeurIPS* / *ICML* double-column plate for comparing 3 parallel scaling, ablation, or model-behavior panels side-by-side on shared Y-scales.
+4. **Small-Multiples Facet Matrix**: ideal when comparing the exact same metric across 4–12 cohorts, genes, architectures, or regions with a unified scale and shared axes.
+5. **Asymmetric 2-Column Split (tall left `a` + stacked right `b`/`c`, OR left stacked + tall right)**: use ONLY when 1 tall vertical plot (e.g., deep survival curve or stacked multi-series) genuinely pairs with 2 compact secondary plots — do NOT default to this when another topology fits better!
+6. **Single Monumental Figure**: when the dataset supports one rich, self-sufficient scientific visual (e.g., volcano plot, detailed phase diagram, multi-layer phylogenetic/network plot, or complex regression grid), deliver ONE extraordinary figure rather than inventing filler panels.
 
-## 导出
+---
 
-- 检查标题、图例、轴、外置标签构成的可见边界。
-- 使用 `bbox_inches="tight"` 后补齐不对称留白。
-- 插入 Word/PDF 后按最终物理尺寸复查视觉中心、字号、灰度与清晰度。
-- 优先保留 PNG 高 DPI 与 PDF/SVG 矢量版。
+## 3. Frameless submission-ready figure canvas & print invariants
 
-## 时间轴与节点
+- **Pure Frameless `#FFFFFF` Figure Plate (Default & Required)**:
+  - Deliver **only the pure, frameless publication figure** on a full-bleed solid white `#FFFFFF` background — ready to embed directly into LaTeX (`\includegraphics`), Word, or a peer-reviewed manuscript!
+  - Include ONLY the genuine figure components: figure panels (`a, b, c` / `(a), (b), (c)`), concise figure title or compact legend, direct statistical annotations, scale bars/insets, and a crisp figure caption (`Fig. 1 | ...`) when helpful.
+  - **DO NOT generate a fake surrounding journal paper wrapper**: NO gray PDF-viewer desk backdrop, NO outer paper drop shadow or card border, NO fabricated journal masthead / volume / page numbers, and NO mock two-column `Abstract` / `Results` manuscript body paragraphs around the figure! (For external showcases or comparisons, mount the frameless rendered figure externally inside a pre-built uniform paper frame template rather than asking the generator to invent prose.)
+  - **Optical Balance & Tight Single-Plate Fit**: balance visual mass evenly across panels (`aesthetics/visual-craft.md` §4) so no sub-panel leaves a lopsided empty corner, and fit cleanly inside `1440×900` (`scrollHeight <= 900px`) with generous uniform white margins and zero clipped edges.
+- **Zero web-app chrome**: NO HTML utility buttons or toolbars (`Export SVG`, `Print / PDF`, `Show ±1 SD`, filter pills), NO drop-shadow card containers, and NO business-dashboard KPI strips embedded inside the academic figure.
 
-- Matplotlib 不用 `Circle(..., transform=ax.transAxes)`；宽扁坐标会拉成椭圆。
-- 用 `ax.scatter(..., transform=ax.transAxes)` 或等比坐标。
-- SVG/Canvas 的圆形 symbol 保持相同 x/y 半径；导出后查圆度。
+---
 
-## 交付检查
+## 4. Scientific encoding, monochrome print mode & scale honesty
 
-- 图内标题按画布中轴居中。
-- 图例与标题、绘图区、数据标签间距合格。
-- 题注与来源由文档层统一；图内无重复来源。
-- 节点未拉伸；CI、事件线、标签无重叠或裁切。
-- Word/PDF 中视觉居中；跨图字体、题注、来源、线型一致。
+1. **Color freedom + First-Class Monochrome / Grayscale Print Mode**:
+   - **Muted color publication mode**: use `academic.json#publication_color` OR a custom journal-appropriate palette (Okabe-Ito, Viridis/Cividis, Paul Tol, *Cell* bio-tones, *IEEE* cobalt/orange) with `>= 3.0:1` mark contrast on `#FFFFFF`.
+   - **Print-First Monochrome / Grayscale mode** *(essential for black-and-white print journals, IEEE/APS/ACM/Economics papers, dissertations, and print-ready PDF manuscripts)*: use pure black (`#111111`), dark charcoal (`#444444`), mid-gray (`#777777`), light gray (`#B8B8B8`), and pure white (`#FFFFFF`) — paired with **distinct SVG `<pattern>` hatch/crosshatch/stipple fills**, **solid / dashed / dotted / dash-dot strokes**, and **filled vs hollow geometric markers (`●`, `○`, `■`, `□`, `▲`, `△`, `◆`)** so every series, bar group, and confidence envelope is razor-sharp on a laser printer with ZERO color!
+   - Keep the output strictly **frameless** (pure `#FFFFFF` canvas, clean figure panels + compact legend/caption only, zero outer paper border or mock article paragraphs) so the plate drops straight into LaTeX/Word or an external showcase paper frame.
+2. **Mandatory non-color dual encoding on multi-series curves**: combine luminance/hue with distinct line styles (`solid` vs `dashed` vs `dotted`) and marker shapes/fills so black-and-white print and colorblind readers never confuse series.
+3. **Collision-free direct labels or clean legends**: place direct series labels in a clear margin lane OR use an uncluttered open-space legend — NEVER let any label touch or cross a plotted curve, error bar, or CI ribbon!
+4. **Statistically honest axis anchors**:
+   - Positive additive counts, rates, incidences, bar/dot lengths anchor at **`0`**;
+   - Multiplicative ratios (`Hazard Ratio`, `Odds Ratio`, `Relative Risk`, `Fold Change`) prominently mark the **`1.0`** null-effect line (log scale preferred when symmetric);
+   - Signed deviations/anomalies use a zero-centered diverging ramp (`0` neutral center) with WCAG-legible cell labels.
+5. **Show uncertainty & sample sizes**: always plot supplied confidence intervals (translucent `0.14–0.20` ribbons or crisp error whiskers) and align `n` / `No. at risk` cleanly with `tabular-nums`.
 
-## 参考实现
+---
 
-画布标题：
+## 5. Matplotlib / R static export checklist
 
-```python
-ax.set_title("")
-fig.text(0.5, 0.965, title, ha="center", va="top",
-         fontsize=15, fontweight="bold", color="#000000")
+- Canvas-centered titles (`fig.text(0.5, 0.965, ...)`), never axis-centered; `>= 24px` clearance between any top legend and plot area.
+- Never draw circles with `Circle(..., transform=ax.transAxes)` on non-square axes; use `ax.scatter` or aspect-safe symbols.
+- Export at `>= 300 DPI` (`600 DPI` for IEEE line art) with balanced margins.
+
+---
+
+## 6. Verification gate
+
+Run offline Chrome checks on standalone HTML/SVG plates and visually inspect `<qa_dir>/native.png`:
+
+```sh
+python3 scripts/publication_gate.py --mode academic --html <path/to/figure.html> --out-dir <qa_dir>
 ```
 
-```javascript
-title: {
-  text,
-  left: "center",
-  top: 12,
-  textAlign: "center"
-}
-```
-
-```r
-theme(
-  plot.title = element_text(hjust = 0.5),
-  plot.title.position = "plot"
-)
-```
-
-来源策略：
-
-```json
-{
-  "publication": {
-    "source_note": {
-      "inside_chart": false,
-      "outside_chart": true,
-      "alignment": "center",
-      "font_role": "h6",
-      "deduplicate": true
-    }
-  }
-}
-```
-
-顶部图例：
-
-```python
-fig.subplots_adjust(top=0.80)
-ax.legend(
-    frameon=False,
-    loc="upper center",
-    bbox_to_anchor=(0.5, 1.12),
-    ncol=3,
-    borderaxespad=0.0,
-    columnspacing=2.2
-)
-```
-
-导出与节点：
-
-```python
-fig.savefig(path, dpi=220, bbox_inches="tight", pad_inches=0.18)
-# 保存后读取像素边界，补齐左右/上下留白，使可见内容中心与画布中心一致。
-```
-
-```python
-ax.scatter([x], [0.5], s=220, color="#333333",
-           transform=ax.transAxes, zorder=3)
-```
+Checks objective publication invariants only: zero runtime/network errors, pure `#FFFFFF` canvas, single-plate fit, zero SVG text overlaps, zero curve-text collisions, zero buttons/shadows/gradients, grayscale-safe dashed dual encoding on multi-series curves, and honest positive/ratio axes.

@@ -10,6 +10,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-11
+
+### Added 新增
+
+- **Composable visual craft & aesthetic completeness standard**: Added `aesthetics/visual-craft.{md,json}`, `aesthetics/chart-proportions.json`, `scripts/check_aesthetics_math.py`, and offline `assets/geo/world-land-110m.json` (Natural Earth 1:110m Public Domain coastlines) covering lighting models, opacity ladders, shadow/gradient hygiene, golden-ratio chart proportions, WCAG/grayscale/Viénot colorblind mathematical verification, and **Visual Gravity & Optical Balance (视觉重心与构图平衡)**.
+  新增可组合美学基础设施与完整度标准（光影模型、透明度阶梯、阴影/渐变卫生、黄金分割比例尺、WCAG/灰度/色盲数学核验、离线 Natural Earth 1:110m 地理资产与「视觉重心与构图平衡」指南）。
+- **Unified publication & report Chrome gate (`scripts/publication_gate.py`)**: Added offline headless-Chrome verification for operating reports (`--mode report`) and frameless academic figures (`--mode academic`) verifying zero text overlaps, zero curve-text collisions, honest zero/1.0 axes, grayscale-safe dashed dual encoding, pure white frameless `#FFFFFF` plates, and **strict inline table micro-bar zero-baseline alignment** (`alignment.misalignedInlineTableBars`).
+  新增面向经营报表与纯白无框学术论文图的离线 Chrome 交付门禁 `scripts/publication_gate.py`，自动拦截文字重叠、曲线撞字、截断基线、假论文框及表格内联微条零基线抖动。
+- **Wallboard gate upgrades (`scripts/wallboard_gate.py`)**: Added zero-dependency Canvas pixel-level **area-weighted `visualGravity`** (catching panel centroid tilt and `L25/R25` outer-quarter starvation), **`svgFlowAndAlignment`** (catching Sankey/flow ribbon-over-card occlusions, stage-border badge collisions, SVG text overlaps, and misaligned table micro-bars), **`decorativeOrdinals`** (rejecting meaningless `01/02/03` slide numbers on live wallboards), **`innerPanelVoid`**, and **`duplicateChartTypes`** (anti-duplicate chart forms).
+  升级大屏门禁 `scripts/wallboard_gate.py`，新增面积加权像素级视觉重心探针（`visualGravity`）、桑基流带遮挡与微条对齐检查（`svgFlowAndAlignment`）、无意义装饰序号拦截（`decorativeOrdinals`）、单面板内部空洞检测（`innerPanelVoid`）及同屏重复图型检查。
+
+### Changed 变更
+
+- **Zero house-template lock-in ("去 anyviz 味")**: Refactored `SKILL.md`, `guides/monitoring-wallboard.md`, `guides/operating-report.md`, `guides/academic-publication.md`, and `templates/3d/globe-3d.md` around composable aesthetic infrastructure, C-position data-subject anchoring, 4-layer domain-native wallboard architectural ornamentation, pure frameless academic plates (for external framing or direct LaTeX/Word insertion), and strict bans on thick colored `border-left` accent hacks.
+  重构核心技能与三大场景指南，确立「数据优先选对图、美学即基础设施、面向非专家的场景菜单、反同构去模板味」四项原则，支持 C 位数据主体提炼、4 层题材化大屏装饰与纯白无框学术图稿。
+- **README & blind Before/After showcase**: Replaced legacy showcase media with four one-shot blind, 100%-uncropped Before/After comparisons on identical model and everyday prompts (`hospital-er`, `aviation-globe`, `fund-report`, `battery-paper`).
+  README 与官网同步替换为 4 组同模型极简提示词、100% 无裁切的精选 Before/After 实测对比。
+
+### Removed 移除
+
+- Cleaned up 10 legacy unreferenced promo/showcase media files (`assets/anyviz-showreel*`, `assets/demo*.gif`, `assets/showcase*.{png,gif}`) and obsolete `scripts/make_demo_gif.py`, trimming over 15 MB from the repository.
+  清理 10 份不再使用的旧版 GIF/MP4/PNG 宣传素材与废弃脚本，精简仓库体积超 15 MB。
+
 ## [1.1.0] - 2026-12-04
 
 ### Added 新增
@@ -176,7 +199,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Legacy raster logo and pre-rendered promo media, replaced by SVG assets.
   移除旧位图 logo 与预渲染宣传素材。
 
-[Unreleased]: https://github.com/TseringYuu/anyviz/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/TseringYuu/anyviz/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/TseringYuu/anyviz/compare/v1.1.0...v2.0.0
+[1.1.0]: https://github.com/TseringYuu/anyviz/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/TseringYuu/anyviz/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/TseringYuu/anyviz/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/TseringYuu/anyviz/compare/v1.0.0...v1.0.1

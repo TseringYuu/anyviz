@@ -44,6 +44,10 @@ function Install-AnyvizSkill([string]$AgentName, [string]$Target) {
                 Copy-Item $sourceAsset (Join-Path $assetTarget $asset)
             }
         }
+        $sourceGeo = Join-Path (Join-Path $SourceRoot "assets") "geo"
+        if (Test-Path $sourceGeo) {
+            Copy-Item $sourceGeo (Join-Path $assetTarget "geo") -Recurse
+        }
         "https://github.com/$Repository" | Set-Content -Encoding ASCII (Join-Path $staging ".anyviz-source")
 
         if (Test-Path $Target) {

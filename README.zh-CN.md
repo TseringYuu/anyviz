@@ -9,17 +9,17 @@
 <h1 align="center">给智能体用的数据可视化技能</h1>
 
 <p align="center">
-  一套面向编程智能体的可视化语法——覆盖 3D 态势指挥大屏、期刊级学术论文插图与高管经营数据报表。
+  一套可自由组合的可视化语法与美学基础设施——从日间/暗色 3D 指挥大屏，到瑞士机构级数据报表与黑白印刷学术论文图，拒绝单一模板味。
 </p>
 
 <p align="center">
-  <a href="https://github.com/TseringYuu/anyviz/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0-0ea5e9?style=flat-square" alt="Release v1.1.0"></a>
+  <a href="https://github.com/TseringYuu/anyviz/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/release-v2.0.0-0ea5e9?style=flat-square" alt="Release v2.0.0"></a>
   <a href="https://www.npmjs.com/package/anyviz"><img src="https://img.shields.io/npm/v/anyviz?style=flat-square&color=10b981" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <a href="#showcase">Showcase</a> ·
+  <a href="#before--after">Before / After</a> ·
   <a href="#安装技能">安装</a> ·
   <a href="https://anyviz.aiware.store/">官网</a> ·
   <a href="https://anyviz.aiware.store/llms.txt">llms.txt</a> ·
@@ -28,40 +28,43 @@
 
 ---
 
-## Showcase
+## Before / After
+
+相同模型（`gemini-4-hydrogen-tiered-high`）、相同原始 JSON、相同一句日常提示词——单次双盲生成，无任何风格技巧引导，全部 100% 完整无裁切展示。
 
 <p align="center">
-  <a href="https://anyviz.aiware.store/examples/cyber-globe/">
-    <img src="assets/demo-cyber-globe.gif" alt="全球网络安全态势 3D 大屏 — 鼠标拖拽交互实录" width="100%">
+  <a href="https://anyviz.aiware.store/examples/hospital-er/">
+    <img src="assets/before-after-hospital-er.png" alt="日间医院急诊调度大屏 — Before vs After anyviz" width="100%">
   </a>
   <br>
-  <sub><strong>3D 全球安全态势大屏（16:9）</strong> — 离线高分 Canvas 3D 黑曜石点阵地球、渐细激光飞线与地表投影、45° 战术 HUD 铭牌、支持鼠标直接拖动旋转，零死空白。<a href="https://anyviz.aiware.store/examples/cyber-globe/">在线交互体验 ↗</a></sub>
+  <sub><strong>日间医院急诊调度大屏（16:9）</strong> — 单屏建筑蓝图风格、无遮挡患者流向桑基主视觉、5 种互补图型与均衡视觉重心。<a href="https://anyviz.aiware.store/examples/hospital-er/">在线交互体验 After ↗</a></sub>
 </p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://anyviz.aiware.store/examples/academic-paper/">
-        <img src="assets/showcase-academic-paper.png" alt="学术论文多面板插图" width="100%">
-      </a>
-      <p>
-        <strong>学术论文多子图</strong> · <a href="https://anyviz.aiware.store/examples/academic-paper/">在线查看 ↗</a><br>
-        <sub>期刊印刷级多面板排布：95% 置信带时序、0 锚定流域森林图、深度-年代热力阵、直接标注与黑白打印友好双编码。</sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://anyviz.aiware.store/examples/operating-review/">
-        <img src="assets/showcase-data-report.png" alt="高管经营数据报表" width="100%">
-      </a>
-      <p>
-        <strong>高管经营数据报表</strong> · <a href="https://anyviz.aiware.store/examples/operating-review/">在线查看 ↗</a><br>
-        <sub>出版风 ARR 瀑布桥、区域增长哑铃图与算术全口径对账明细表，内置比例微柱与等宽排版。</sub>
-      </p>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://anyviz.aiware.store/examples/aviation-globe/">
+    <img src="assets/before-after-aviation-globe.png" alt="全球航线 3D 态势大屏 — Before vs After anyviz" width="100%">
+  </a>
+  <br>
+  <sub><strong>全球航线 3D 指挥大屏（16:9）</strong> — 离线 Natural Earth 1:110m 点阵地球、轨道刻环与彗尾流光、鼠标直接拖拽旋转、对称挟持归因矩阵，全部 7 大枢纽与 7 条航路完整呈现。<a href="https://anyviz.aiware.store/examples/aviation-globe/">在线交互体验 After ↗</a></sub>
+</p>
 
-<sub>以上全部案例均使用明确标注的合成数据，并在离线无头 Chrome 完成渲染验证。更多示例见 <a href="examples/README.md"><code>examples/</code></a> 与 <a href="https://anyviz.aiware.store/showreel/">官网动态演示</a>。</sub>
+<p align="center">
+  <a href="https://anyviz.aiware.store/examples/fund-report/">
+    <img src="assets/before-after-fund-report.png" alt="量化基金季度机构简报 — Before vs After anyviz" width="100%">
+  </a>
+  <br>
+  <sub><strong>量化基金季度简报</strong> — 将 3.7 屏滚动网页提炼为完整单页瑞士印刷排版，净值与水下回撤直出首屏，纵向因子棒棒糖避开重复条图，表格微条严格零基线共线对齐。<a href="https://anyviz.aiware.store/examples/fund-report/">在线查看 After ↗</a></sub>
+</p>
+
+<p align="center">
+  <a href="https://anyviz.aiware.store/examples/battery-paper/">
+    <img src="assets/before-after-battery-paper.png" alt="黑白印刷材料论文插图 — Before vs After anyviz" width="100%">
+  </a>
+  <br>
+  <sub><strong>黑白印刷学术论文图</strong> — 纯白无框独立投稿图稿（装入相同预制期刊纸面相框以统一视觉对比），采用斜线/点阵/标记印刷双编码、真实 1:1 等比例 Nyquist 坐标与零曲线撞字。<a href="https://anyviz.aiware.store/examples/battery-paper/">查看无框原图 After ↗</a></sub>
+</p>
+
+<sub>以上全部案例均使用明确标注的合成数据，并经过离线无头 Chrome 自动化验证。更多示例见 <a href="examples/README.md"><code>examples/</code></a> 与 <a href="https://anyviz.aiware.store/#showcase">官网对比展示</a>。</sub>
 
 ---
 
@@ -70,9 +73,9 @@
 | 层次 | 能力说明 |
 | :--- | :--- |
 | **交付物分流** | 先判断该直接回答、给表格、画单图、出论文图稿、做经营报表还是做大屏（[`SKILL.md`](SKILL.md)）。 |
-| **设计语法库** | **34** 种图表模板 · **4** 套主题（`modern` / `analytics` / `dashboard` / `academic`）· **6** 套顶刊物理规格预设（`Nature` / `Science` / `Cell` / `IEEE` / `Lancet` / `NeurIPS`，见 [`aesthetics/journal-presets.json`](aesthetics/journal-presets.json)）· **7** 个适配器（`D3` / `ECharts` / `Mapbox` / `Three.js` / `Plotly` / `Matplotlib` / `ggplot2`）。 |
-| **大屏真机门禁（`v1.1.0`）** | 统一离线 Chrome 门禁（[`scripts/wallboard_gate.py`](scripts/wallboard_gate.py)），自动拦截卡片墙同质化、侧栏死空白、数字不等宽、重合点抖动、伪材质及 3D 假拖拽。 |
-| **生产级纪律** | 离线零外网单文件交付、WCAG AA 对比度、色盲安全配色，默认全开材质与细腻动效，无调试开关杂项。 |
+| **可组合美学基建** | **34** 种图表模板 · **4** 套主题（`modern` / `analytics` / `dashboard` / `academic`）· **6** 套顶刊物理规格预设（`Nature` / `Science` / `Cell` / `IEEE` / `Lancet` / `NeurIPS`）· **7** 个适配器（`D3` / `ECharts` / `Mapbox` / `Three.js` / `Plotly` / `Matplotlib` / `ggplot2`），自由组合无模板锁死。 |
+| **自动化 Chrome 门禁** | 离线校验（[`scripts/wallboard_gate.py`](scripts/wallboard_gate.py) 与 [`scripts/publication_gate.py`](scripts/publication_gate.py)），自动拦截面积视觉重心偏斜、桑基流带遮挡、表格微条基线抖动、无意义装饰序号、数字不等宽及 3D 假拖拽。 |
+| **生产级纪律** | 离线零外网单文件交付、WCAG AA 对比度、黑白/色盲双编码安全，无调试开关杂项。 |
 
 ---
 

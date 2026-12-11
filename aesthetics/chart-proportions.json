@@ -1,0 +1,169 @@
+{
+  "name": "anyviz Optical Proportions & Composable Palette Infrastructure",
+  "version": "2.0.0",
+  "golden_ratio": 1.618,
+  "description": "Domain-agnostic optical aspect-ratio bands (Golden Ratio / Tufte 45-degree banking) and composable color-budget primitives. Aesthetics are subjective: use these bands to prevent chart distortion and pick or invent any surface palette that fits the subject rather than copying one fixed house style.",
+
+  "plot_aspect_ratios": {
+    "temporal": {
+      "description": "Time-series bars, lines, waveforms, area-cadence charts (Tufte banking to 45 deg). Never stretch into a 1:1 square skyscraper or crush into a <=68px footer slit.",
+      "min_ratio": 1.45,
+      "ideal_ratio": 2.0,
+      "max_ratio": 4.2,
+      "min_height_px": 145,
+      "max_height_px": 460
+    },
+    "hero-timeline": {
+      "description": "Wide focal time-series, trading tape, or throughput/latency waveform band spanning the top or dominant zone of a wallboard.",
+      "min_ratio": 2.2,
+      "ideal_ratio": 3.4,
+      "max_ratio": 5.5,
+      "min_height_px": 240,
+      "max_height_px": 560
+    },
+    "topology": {
+      "description": "System architecture graph, data-center rack/pod schematic, pipeline DAG, or factory floor layout serving as a non-geographic focal workspace.",
+      "min_ratio": 1.05,
+      "ideal_ratio": 1.55,
+      "max_ratio": 2.6,
+      "min_height_px": 320
+    },
+    "heatmap": {
+      "description": "2D intensity matrix with golden-rectangle cells (~1.3-1.8:1 cell aspect).",
+      "min_ratio": 1.20,
+      "ideal_ratio": 1.618,
+      "max_ratio": 2.6,
+      "min_height_px": 150
+    },
+    "radial": {
+      "description": "Concentric polar rings / Nightingale rose paired horizontally with tabular legend (circle ~38.2% left, aligned readout ~61.8% right — avoids dead void below).",
+      "min_ratio": 1.30,
+      "ideal_ratio": 1.618,
+      "max_ratio": 2.4,
+      "min_height_px": 145
+    },
+    "flow": {
+      "description": "Curved bipartite Sankey / corridor ribbons. Graceful shallow S-curves avoid steep Z-bends and empty vertical gaps.",
+      "min_ratio": 1.40,
+      "ideal_ratio": 1.85,
+      "max_ratio": 3.0,
+      "min_height_px": 150
+    },
+    "comparison": {
+      "description": "Ranked dumbbell, bullet, slope, scatter, or deviation chart.",
+      "min_ratio": 1.25,
+      "ideal_ratio": 1.80,
+      "max_ratio": 3.0,
+      "min_height_px": 140
+    },
+    "ranked": {
+      "description": "Compact horizontal lollipop / bullet triage list sized strictly to row count (never stretched via 1fr).",
+      "min_ratio": 1.05,
+      "ideal_ratio": 1.50,
+      "max_ratio": 2.8,
+      "min_height_px": 145
+    },
+    "3d-globe": {
+      "description": "Opt-in 3D spherical focal instrument ONLY for genuine global geographic flows (or when explicitly requested).",
+      "min_ratio": 0.85,
+      "ideal_ratio": 1.05,
+      "max_ratio": 1.45,
+      "min_height_px": 480
+    }
+  },
+
+  "chromatic_restraint_90_8_2": {
+    "description": "Hue-agnostic visual-budget principle (NOT a single mandated color): keep ~90% of the canvas quiet neutral ground & tonal structure, ~8% for one domain-chosen primary signal voice, and ~2% for genuine alerts or focal highlights. Combine freely with any palette archetype below or custom user branding.",
+    "budget": {
+      "quiet_structure_and_monochrome_data_pct": 90,
+      "primary_signal_accent_pct": 8,
+      "reserved_critical_alert_pct": 2
+    },
+    "tokens": {
+      "void_canvas": "#030811",
+      "obsidian_surface": "#07111e",
+      "recessed_well": "#050c17",
+      "glass_seam_border": "rgba(148, 210, 245, 0.13)",
+      "monochrome_ice_ramp": ["#0a1b2e", "#102c46", "#184468", "#23628e", "#3589b8", "#5ec2e6", "#a8e6ff"],
+      "primary_signal_cyan": "#4be3ff",
+      "reserved_alert_crimson": "#ff4d6d",
+      "reserved_warning_amber": "#f5a524",
+      "platinum_ink": "#e6f2fa",
+      "secondary_ink": "#8aa7be",
+      "muted_ink": "#526e84"
+    },
+    "palette_archetypes": {
+      "obsidian_glacier": {
+        "best_for": "Global aerospace, maritime, telecom, and nocturnal 3D spatial command walls",
+        "canvas": "#030811",
+        "surface": "#07111e",
+        "primary_signal": "#4be3ff",
+        "alert": "#ff4d6d",
+        "ink": "#e6f2fa"
+      },
+      "carbon_amber_instrument": {
+        "best_for": "AI GPU clusters, semiconductor fabs, industrial SCADA, energy grids, avionics",
+        "canvas": "#0b0d10",
+        "surface": "#13161b",
+        "primary_signal": "#f59e0b",
+        "secondary_signal": "#38bdf8",
+        "alert": "#ef4444",
+        "ink": "#f1f5f9"
+      },
+      "pine_emerald_quant": {
+        "best_for": "Quantitative trading desks, liquidity/settlement flows, clean-energy telemetry",
+        "canvas": "#07120e",
+        "surface": "#0d1c16",
+        "primary_signal": "#34d399",
+        "secondary_signal": "#fbbf24",
+        "alert": "#fb7185",
+        "ink": "#ecfdf5"
+      },
+      "daylight_editorial_ops": {
+        "best_for": "Daytime operations rooms, hospital triage, logistics dispatch, bright trading walls",
+        "canvas": "#f4f5f7",
+        "surface": "#ffffff",
+        "primary_signal": "#1d4ed8",
+        "secondary_signal": "#0f766e",
+        "alert": "#dc2626",
+        "ink": "#111827"
+      },
+      "swiss_institutional_print": {
+        "best_for": "Institutional disclosures, fund fact sheets, engineering & product reviews",
+        "canvas": "#ffffff",
+        "surface": "#f8fafc",
+        "primary_signal": "#1e3a8a",
+        "secondary_signal": "#0284c7",
+        "alert": "#b91c1c",
+        "ink": "#0f172a"
+      },
+      "warm_archival_editorial": {
+        "best_for": "Board narratives, Economist/FT-style briefings, executive annual reviews",
+        "canvas": "#faf8f4",
+        "surface": "#ffffff",
+        "primary_signal": "#0f766e",
+        "secondary_signal": "#1b2638",
+        "alert": "#c2410c",
+        "ink": "#14181f"
+      }
+    },
+    "rules": [
+      "Treat 90/8/2 as a hue-agnostic visual-restraint proportion, NOT a mandate for cyan-on-obsidian.",
+      "Prefer tonal luminance ramps of the project's chosen base hue over 5-color carnival rainbows in heatmaps and rings.",
+      "Keep structural dividers subtle (1px hairlines or quiet seams) so data marks carry visual hierarchy rather than neon card borders."
+    ]
+  },
+
+  "kinetic_pure_light_flows": {
+    "description": "Optional kinetic light-pulse physics when rendering animated 3D globes or dark spatial flow maps (eliminates tangled static full-length wire hoops at rest).",
+    "static_track_at_rest": "none",
+    "static_track_on_hover_max_alpha": 0.08,
+    "comet_tail_arc_fraction": [0.34, 0.50],
+    "tail_opacity_curve": "pow(u, 2.8)",
+    "tail_width_px": [0.25, 2.4],
+    "pinpoint_head_color": "#ffffff",
+    "additive_bloom_blend": "lighter",
+    "staggered_pulses_per_primary_corridor": 2,
+    "surface_ground_echo_policy": "subtle_traveling_shadow_under_pulse_only"
+  }
+}

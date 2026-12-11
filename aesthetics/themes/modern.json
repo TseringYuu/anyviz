@@ -1,22 +1,22 @@
 {
   "name": "Modern",
-  "version": "1.0.0",
-  "description": "现代通用主题。色彩明快但不刺眼，适合网页嵌入、交互式可视化、产品内嵌图表。是 anyviz 的默认主题。",
+  "version": "2.0.0",
+  "description": "现代通用主题。前 4 主色经灰度 ΔL* 与 Viénot 色盲模拟校验，克制明快，适合网页嵌入、交互式可视化与产品内嵌图表。",
   "use_cases": ["网页嵌入", "交互可视化", "产品图表", "社交媒体", "通用场景"],
 
   "color": {
     "categorical": {
       "palette": [
-        "#5B8DE0",
-        "#4CB880",
-        "#EE7B6F",
-        "#9B7ED8",
-        "#E8B33F",
-        "#5CC0C8",
-        "#9CA3AF",
-        "#F09050",
-        "#A3C95A",
-        "#E87DB5"
+        "#1E3A8A",
+        "#249A8C",
+        "#C44320",
+        "#763B7A",
+        "#B58500",
+        "#475569",
+        "#0284C7",
+        "#BE185D",
+        "#4D7C0F",
+        "#64748B"
       ]
     },
     "sequential": {
@@ -27,20 +27,22 @@
       "palette": ["#C98936","#DEB866","#EFDFA4","#F7F3E2","#F5F5F5","#DCE9EC","#A5CED6","#5FA8B8","#2D8296"]
     },
     "highlight": {
-      "primary": "#5B8DE0",
-      "comparison": "#EE7B6F",
-      "positive": "#4CB880",
-      "negative": "#EE7B6F"
+      "primary": "#1E3A8A",
+      "comparison": "#C44320",
+      "positive": "#249A8C",
+      "negative": "#C44320"
     },
     "background": { "chart": "#FFFFFF", "page": "#FAFBFC", "grid": "#EDEEF0", "border": "#E0E2E6" },
-    "text": { "primary": "#1A1A1A", "secondary": "#5A5A5A", "tertiary": "#6E6E6E", "muted": "#909090" }
+    "text": { "primary": "#14181F", "secondary": "#4B5563", "tertiary": "#64748B", "muted": "#7C8594" }
   },
 
   "style": {
-    "bar": { "corner_radius_px": 5 },
+    "bar": { "corner_radius_px": 4 },
     "line": { "interpolation": "monotone", "width_px": 2.2 },
     "point": { "border_width_px": 2.0, "border_color": "#FFFFFF" },
     "axis": { "tick_length_px": 4, "label_offset_px": 6 },
-    "grid": { "show_x": false, "show_y": true }
+    "grid": { "show_x": false, "show_y": true },
+    "shadow_policy": "overlays_only_no_card_wall_shadows",
+    "gradient_policy": "functional_area_fade_only"
   }
 }

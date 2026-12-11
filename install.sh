@@ -89,6 +89,9 @@ install_skill() {
       cp "$SOURCE_ROOT/assets/$ASSET" "$STAGING/assets/$ASSET"
     fi
   done
+  if [ -d "$SOURCE_ROOT/assets/geo" ]; then
+    cp -R "$SOURCE_ROOT/assets/geo" "$STAGING/assets/geo"
+  fi
   printf 'https://github.com/%s\n' "$REPOSITORY" > "$STAGING/.anyviz-source"
 
   if [ -L "$TARGET" ] && [ -f "$TARGET/SKILL.md" ]; then

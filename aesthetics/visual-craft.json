@@ -1,0 +1,164 @@
+{
+  "name": "anyviz Visual Craft & Aesthetic Completeness Standard",
+  "version": "2.0.0",
+  "description": "Authoritative cross-theme contract governing lighting, opacity, shadows, gradients, modular proportions, data aesthetics, colorblind & grayscale mathematical thresholds, and visual restraint.",
+
+  "lighting": {
+    "print_editorial": {
+      "applies_to": ["academic", "analytics"],
+      "model": "flat_diffuse_archival",
+      "directional_shadows": false,
+      "surface_glow": false,
+      "hierarchy_mechanism": "paper_ink_contrast_hairlines_and_typography"
+    },
+    "modern_web": {
+      "applies_to": ["modern"],
+      "model": "soft_top_daylight",
+      "light_angle_deg": -90,
+      "card_elevation": "hairline_border_only",
+      "overlay_elevation": "dual_layer_soft_shadow"
+    },
+    "dark_optics": {
+      "applies_to": ["dashboard"],
+      "model": "single_directional_obsidian_optics",
+      "light_vector": [-0.42, -0.36, 0.83],
+      "surface_depth": "tonal_obsidian_wells_plus_1px_top_specular_catch",
+      "inset_top_highlight": "inset 0 1px 0 rgba(165, 224, 255, 0.08)",
+      "additive_bloom_blend": "lighter",
+      "canvas_mean_luminance_max": 0.30,
+      "forbid_interior_fog": true
+    }
+  },
+
+  "opacity": {
+    "tiers": {
+      "grid_dark": [0.06, 0.12],
+      "grid_light": [0.40, 0.65],
+      "glass_seam_dark": [0.10, 0.16],
+      "area_fill_single_light": [0.10, 0.16],
+      "area_fill_single_dark": [0.14, 0.22],
+      "confidence_ribbon": [0.14, 0.20],
+      "deemphasized_context": [0.18, 0.30],
+      "back_hemisphere_hologram": [0.08, 0.12],
+      "scatter_default": [0.65, 0.80],
+      "scatter_dense_gt_500": [0.30, 0.45],
+      "flow_ribbon": [0.45, 0.72],
+      "kinetic_comet_tail_formula": "pow(u, 2.8)"
+    },
+    "rules": {
+      "max_overlapping_translucent_layers": 2,
+      "verify_contrast_on_composited_surface": true
+    }
+  },
+
+  "shadows": {
+    "print_editorial": {
+      "panels_and_cards": "none",
+      "figures_and_frames": "none",
+      "tooltips": "none"
+    },
+    "dark_optics": {
+      "panels_and_cards": "none",
+      "forbid_black_drop_shadows": true,
+      "surface_separation": "recessed_luminance_step_and_glass_seam",
+      "floating_hud_blur_px": 8
+    },
+    "modern_web": {
+      "static_kpi_cards": "none",
+      "tooltip": "0 4px 16px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05)",
+      "modal": "0 20px 60px rgba(15, 23, 42, 0.22)"
+    }
+  },
+
+  "gradients": {
+    "allowed_functional": [
+      "vertical_area_fade_to_baseline_0.22_to_0",
+      "monotonic_sequential_or_diverging_colorbar",
+      "3d_directional_terminator_and_fresnel_limb",
+      "kinetic_comet_tail_exponential_luminance_decay",
+      "subtle_dark_stage_vignette_delta_lum_lte_0.06"
+    ],
+    "forbidden_decorative": [
+      "purple_blue_or_neon_kpi_card_background_gradients",
+      "dark_gradient_saas_hero_banners_on_light_reports",
+      "multi_hue_bar_or_column_fills",
+      "rainbow_jet_or_hsv_quantitative_ramps",
+      "high_contrast_gradients_behind_tables_or_dense_text"
+    ]
+  },
+
+  "proportions": {
+    "golden_ratio": 1.618,
+    "plot_aspect_spec_ref": "aesthetics/chart-proportions.json",
+    "modular_type_scales": {
+      "academic_print": { "ratio": 1.125, "name": "Major Second", "body_px": 11, "title_px": 20, "caption_px": 12.5 },
+      "operating_report": { "ratio": 1.25, "name": "Major Third", "body_px": 12, "kpi_px": 28, "title_px": 26 },
+      "wallboard_command": { "ratio": 1.5, "name": "Perfect Fifth / Golden Focal", "body_px": 12, "wall_title_px": 18, "hero_kpi_min_scale": 2.2 }
+    },
+    "space_budget": {
+      "standalone_plot_area_pct": [65, 75],
+      "wallboard_min_fill_ratio": 0.78,
+      "wallboard_max_internal_void_px": 44,
+      "wallboard_focal_to_support_area_min": 2.0
+    }
+  },
+
+  "data_aesthetics": {
+    "zero_baseline_mandatory_for": ["bar", "column", "waterfall", "stacked_bar", "positive_rate_forest", "lollipop"],
+    "direct_label_max_series": 4,
+    "tabular_numerals_required": true,
+    "tabular_digit_advance_spread_max_px": 0.5,
+    "coincident_coordinate_jitter": "forbidden",
+    "distinguish_zero_vs_missing_vs_na": true,
+    "forbidden_chartjunk": [
+      "pseudo_3d_bars_or_pies",
+      "unsolicited_dual_y_axes_on_unrelated_series",
+      "pie_charts_with_gt_5_slices",
+      "unsorted_nominal_bar_charts",
+      "decorative_icons_inside_data_cells",
+      "truncated_bar_or_waterfall_axes"
+    ]
+  },
+
+  "colorblind_and_grayscale": {
+    "wcag_contrast": {
+      "primary_text_min": 7.0,
+      "secondary_text_min": 4.5,
+      "data_mark_min": 3.0
+    },
+    "top4_categorical_separation": {
+      "min_grayscale_delta_Lstar": 6.5,
+      "min_deuteranopia_rgb_dist": 42.0,
+      "min_protanopia_rgb_dist": 42.0,
+      "min_tritanopia_rgb_dist": 35.0
+    },
+    "sequential_luminance_monotonic": true,
+    "mandatory_redundant_encoding": [
+      "solid_filled_vs_dashed_hollow_for_multi_line",
+      "triangle_up_down_or_plus_minus_for_signed_deltas",
+      "direct_labels_or_hatch_for_stacked_and_waterfall"
+    ]
+  },
+
+  "restraint": {
+    "budget_90_8_2": {
+      "quiet_neutral_and_monochrome_pct": 90,
+      "primary_signal_accent_pct": 8,
+      "reserved_critical_alert_pct": 2
+    },
+    "hard_ceilings_per_view": {
+      "max_font_families_excluding_mono": 2,
+      "max_font_weights": 3,
+      "max_border_radius_tiers": 2,
+      "max_high_saturation_alert_hues": 2,
+      "max_static_wire_tracks_at_rest_3d": 0,
+      "max_debug_or_utility_buttons_standalone": 0
+    },
+    "kinetic": {
+      "respect_prefers_reduced_motion": true,
+      "ui_transition_ms": [180, 360],
+      "max_flash_hz": 0,
+      "forbid_meaningless_pulse_animations": true
+    }
+  }
+}

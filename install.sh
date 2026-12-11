@@ -4,8 +4,8 @@ set -eu
 
 REPOSITORY="TseringYuu/anyviz"
 # Reviewed payload; update both pins using docs/installer-security.md.
-SOURCE_COMMIT="b3a17badccf8a96da5a03d83c312a3d4a2409373"
-ARCHIVE_SHA256="8f6713604cd9d2f924b11e7c093fa695518d14acbca525c369e3f74db3134c40"
+SOURCE_COMMIT="1023812466e353a9fc2c650dd6cf9b7f154756c6"
+ARCHIVE_SHA256="6cdfd96aefb014268d47cb948cf10ffa92cf511ec541d7f2fbf0240593b8c917"
 ARCHIVE_URL="https://codeload.github.com/${REPOSITORY}/tar.gz/${SOURCE_COMMIT}"
 ANYVIZ_USER_HOME="${ANYVIZ_HOME:-${HOME:-}}"
 TEMP_ROOT=""

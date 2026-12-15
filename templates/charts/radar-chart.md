@@ -1,24 +1,21 @@
-# 雷达图（Radar Chart）
+# Radar Chart
 
-## 用途
-- 多维度（3-10 维）的横向对比
-- 多个实体在各维度上的表现差异和均衡性
-- 快速评估产品/方案的多维特性
-- 最佳维度数：3-8 个；最佳实体数：2-5 个
+## Use
+- Multi-dim (3-10) comparison; entity profiles, balance, multi-attribute scoring
+- Dims: 3-8; entities: 2-5
 
-## 数据
+## Data
 ```json
 {
-  "dimensions": ["速度", "准确性", "覆盖率", "稳定性", "易用性"],
+  "dimensions": ["Speed", "Accuracy", "Coverage", "Stability", "Usability"],
   "entities": [
-    { "name": "方案A", "values": [85, 72, 90, 78, 88] },
-    { "name": "方案B", "values": [70, 88, 75, 92, 80] }
+    { "name": "Option A", "values": [85, 72, 90, 78, 88] },
+    { "name": "Option B", "values": [70, 88, 75, 92, 80] }
   ]
 }
 ```
 
-## 参数
-
+## Params
 ```json
 {
   "radar": {
@@ -38,25 +35,21 @@
 }
 ```
 
-## 规则
+## Rules
+- **Dims/scale**: 3-10 dims (>10 -> parallel coordinates); ALL dims MUST share identical scale (recommend 0-100), normalize heterogeneous units first
+- **Grid rings**: every 20-25% (0/25/50/75/100%), 0.5px `#E8E8E8`, opacity 0.6
+- **Entity fill**: <=2 entities -> `categorical` primary + fill (opacity 0.15); >2 -> `categorical` outlines ONLY, NO fill
+- **Vertices**: entity `categorical` color at intersections (r 4.5px, 2.0px `#FFFFFF` stroke, opacity 0.75)
+- **Axis labels**: outside spoke tips, 11px, sufficient radial gap to prevent overlap
+- **A11y**: NEVER color/opacity ONLY; pair legend dash styles (solid/dashed) or vertex shapes (circle/square/diamond)
+- **Legend vs dim-label clearance**: bottom legend MUST clear bottom dim label `y`:
+  - `bottom_dim_label_y = center_y + R + 22px` (`R` = radius)
+  - `legend_start_y >= bottom_dim_label_y + 22px`
+  - >=4 items -> 2×N grid (`guides/legend-layout.md` Rule 3), row gap 22px
+  - Center legend horizontally (`guides/legend-layout.md` Rule 4)
+- **Academic grayscale dashes**: grayscale alone insufficient -> MUST add dashes: 1st solid, 2nd long `(5,3)`, 3rd short `(3,2)`, 4th dot `(1,2)`; legend swatches MUST match `dasharray`
 
-- **维度限制与标准化**：3-10 个维度（超过 10 用平行坐标图），所有维度必须共享相同值域（推荐 0-100），异质值域需先标准化
-- **网格圆圈**：每 20-25% 一条（0%, 25%, 50%, 75%, 100%），线宽 0.5px，颜色 #E8E8E8，opacity 0.6，便于快速读数
-- **实体填充**：≤ 2 个实体用 categorical 首色+透明填充（opacity 0.15）；> 2 个用 categorical 色板，仅显示边界线不填充，防止重叠混乱
-- **数据点标记**：轴与数据线交点用 categorical 色板中该实体的颜色标记（半径 4.5px，白色描边 2.0px，opacity 0.75）
-- **轴标签位置**：维度名显示在轴外延伸处，字号 11px，与圆心距离足够大避免与数据重叠
-- **无障碍冗余**：仅用颜色和透明度区分实体不足，在图例用不同线型（实线/虚线）区分，或配合数据点形状（圆/方/菱）
-- **图例与维度标签避让**：图例放置在画布底部时，必须避开底部维度标签的 y 坐标区域。具体规则：
-   - 底部维度标签 y = 圆心 y + R + 22px（R 为雷达图半径）
-   - 图例 y 起始 ≥ 底部维度标签 y + 22px
-   - 若图例项 ≥ 4，用 2×N 网格布局（见 `guides/legend-layout.md` 规则 3），行间距 22px
-   - 图例水平居中于画布（见 `guides/legend-layout.md` 规则 4）
-- **多实体线型区分（academic 主题）**：用 academic 灰度主题时，实体间仅靠灰度差异不够明显，必须叠加线型差异：第 1 实体实线、第 2 长虚线(5,3)、第 3 短虚线(3,2)、第 4 点线(1,2)。图例标记线段必须用相同 dasharray
-
-## 变体
-
-- **填充雷达图（Filled Radar）**：去掉透明填充，改用纯色背景，配合低透明度（0.08-0.12）轮廓线，适合单个实体深度展示
-
-- **极坐标柱状图（Polar Bar Chart）**：将雷达网格改为极坐标柱体，维度映射到角度，值映射到径向距离，更直观地比较绝对数值
-
-- **小倍数雷达图（Faceted Radar）**：多个 3-5 维子集共享同一布局，形成矩阵排列，展示高维数据的不同侧面
+## Variants
+- **Filled Radar**: solid background + low-opacity (0.08-0.12) contours; single-entity deep dive
+- **Polar Bar**: radial bars (dim = angle, val = radius); clearer absolute value comparison
+- **Faceted Radar**: matrix of 3-5 dim sub-radars sharing layout

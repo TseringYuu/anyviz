@@ -1,6 +1,6 @@
 {
   "name": "anyviz Visual Craft & Aesthetic Completeness Standard",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Authoritative cross-theme contract governing lighting, opacity, shadows, gradients, modular proportions, data aesthetics, colorblind & grayscale mathematical thresholds, and visual restraint.",
 
   "lighting": {

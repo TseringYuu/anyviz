@@ -1,11 +1,11 @@
 {
   "name": "anyviz Default",
-  "version": "2.0.0",
-  "description": "默认可视化主题，色彩克制、经 WCAG 对比度与 Viénot 色盲/灰度明度阶差数学校验，适用于现代商业报告与通用数据展示",
+  "version": "2.1.0",
+  "description": "Default restrained visualization theme verified for WCAG contrast, Viénot CVD, and grayscale ΔL*; suited for modern business reports and general charts.",
 
   "color": {
     "categorical": {
-      "description": "分类数据色板 — 前 4 主色经实测验证满足 WCAG ≥3.0、灰度 ΔL* ≥7.0 及红绿/蓝黄色盲高可分度",
+      "description": "Categorical palette — top-4 primary colors verified for WCAG >=3.0, grayscale ΔL* >=7.0, and red-green/blue-yellow CVD separation.",
       "max_items": 10,
       "palette": [
         "#1E3A8A",
@@ -24,7 +24,7 @@
     },
 
     "sequential": {
-      "description": "顺序数据色板 — 用于从低到高的数值渐变",
+      "description": "Sequential palette for low-to-high numeric ramps.",
       "single_hue": {
         "name": "Blues",
         "palette": ["#F7FBFF", "#DEEBF7", "#C6DBEF", "#9ECAE1", "#6BAED6", "#4292C6", "#2171B5", "#08519C", "#08306B"],
@@ -39,7 +39,7 @@
     },
 
     "diverging": {
-      "description": "发散色板 — 用于有中点的双向数据（如正负值、偏差）",
+      "description": "Diverging palette for bidirectional data around midpoint (signed values, deviations).",
       "palette": ["#8C510A", "#BF812D", "#DFC27D", "#F6E8C3", "#F5F5F5", "#C7EAE5", "#80CDC1", "#35978F", "#01665E"],
       "center_value": 0,
       "center_color": "#F5F5F5"
@@ -76,12 +76,12 @@
     },
 
     "scale": {
-      "h1": { "element": "图表主标题", "size_px": 16, "weight": 600, "color": "var(--text-primary)", "line_height": 1.3 },
-      "h2": { "element": "子标题/副标题", "size_px": 13, "weight": 400, "color": "var(--text-secondary)", "line_height": 1.3 },
-      "h3": { "element": "轴标题", "size_px": 11, "weight": 400, "color": "#333333", "line_height": 1.3 },
-      "h4": { "element": "刻度标签", "size_px": 10, "weight": 400, "color": "var(--text-tertiary)", "line_height": 1.3 },
-      "h5": { "element": "图例文本", "size_px": 10, "weight": 400, "color": "var(--text-secondary)", "line_height": 1.3 },
-      "h6": { "element": "数据标签/脚注/来源", "size_px": 9, "weight": 400, "color": "var(--text-muted)", "line_height": 1.3 }
+      "h1": { "element": "Main chart title", "size_px": 16, "weight": 600, "color": "var(--text-primary)", "line_height": 1.3 },
+      "h2": { "element": "Subtitle", "size_px": 13, "weight": 400, "color": "var(--text-secondary)", "line_height": 1.3 },
+      "h3": { "element": "Axis title", "size_px": 11, "weight": 400, "color": "#333333", "line_height": 1.3 },
+      "h4": { "element": "Tick labels", "size_px": 10, "weight": 400, "color": "var(--text-tertiary)", "line_height": 1.3 },
+      "h5": { "element": "Legend text", "size_px": 10, "weight": 400, "color": "var(--text-secondary)", "line_height": 1.3 },
+      "h6": { "element": "Data labels / footnotes / source", "size_px": 9, "weight": 400, "color": "var(--text-muted)", "line_height": 1.3 }
     },
 
     "number_format": {
@@ -114,7 +114,7 @@
     "alignment": "center",
     "x_ratio": 0.5,
     "avoid_axis_centering": true,
-    "description": "主标题默认以完整画布为参照水平居中，而不是以坐标轴绘图区为参照。含双轴、长轴标签、外置图例或不对称标签时必须保持画布级居中。"
+    "description": "Main title defaults to full-canvas horizontal center, NOT plot-axis center. Maintain canvas centering with dual axes, long tick labels, external legends, or asymmetric labels."
   },
 
   "stroke": {
@@ -200,7 +200,7 @@
     "contrast_ratio_minimum": 4.5,
     "color_blind_friendly_palettes": true,
     "min_touch_target_px": 44,
-    "alt_text_template": "{chart_type} 图表，展示 {data_description}。X 轴：{x_axis_label}，Y 轴：{y_axis_label}。"
+    "alt_text_template": "{chart_type} showing {data_description}. X-axis: {x_axis_label}, Y-axis: {y_axis_label}."
   },
 
   "responsive": {
@@ -220,7 +220,7 @@
   "export": {
     "visual_centering": {
       "enabled": true,
-      "description": "导出 PNG/PDF/SVG 后应保持可见内容的视觉中心与画布中心一致；紧裁切后如左右留白不对称，需要补齐画布留白。",
+      "description": "Exported PNG/PDF/SVG MUST align visible content optical center with canvas center; pad asymmetric whitespace after tight crop.",
       "pixel_threshold": 245,
       "balance_horizontal_padding": true,
       "balance_vertical_padding": true

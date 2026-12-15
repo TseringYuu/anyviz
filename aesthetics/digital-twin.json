@@ -1,0 +1,306 @@
+{
+  "name": "anyviz Digital Twin Spatial Aesthetics & Engineering Contract",
+  "version": "2.1.0",
+  "description": "Engine-agnostic PBR material, sculpted lighting, procedural micro-texture, Contact AO, GLSL sky-dome, clay-context analytical overlay, camera, LOD, HUD restraint, and mathematically verified 3D telemetry color contract shared across Web (Three.js, R3F, CesiumJS, Babylon.js), Unreal Engine 5, Unity, and Blender.",
+
+  "model_capability_advisory": {
+    "requires_strong_3d_model": true,
+    "notice_zh": "3D digital twins require strong spatial reasoning, PBR lighting, procedural textures, camera control, and shader coding; on weaker models, prefer external GLB/BIM assembly or fall back to 2.5D isometric SVG floorplan twin.",
+    "notice_en": "Programmatic 3D digital twins require models with strong 3D spatial reasoning and graphics coding ability. When using lighter models, prefer external GLB/glTF/BIM asset assembly or fall back to a crisp 2.5D isometric floorplan twin.",
+    "fallback_modes": ["external_glb_bim_assembly", "isometric_2_5d_svg_plan"]
+  },
+
+  "procedural_pbr_craft": {
+    "visual_priority_hierarchy": [
+      "1_diegetic_spatial_data_encodings",
+      "2_clip_free_core_physical_assets",
+      "3_calm_grounding_and_sculpted_lighting",
+      "4_minimal_optional_surrounding_context"
+    ],
+    "hero_footprint_viewport_pct_range": [70, 95],
+    "full_bleed_3_4_framing": true,
+    "max_empty_void_blocks_pct": 22.0,
+    "max_top_band_empty_pct": 24.0,
+    "zero_interpenetration_required": true,
+    "zero_floating_geometry_required": true,
+    "physical_flow_topology_continuity_required": true,
+    "max_connected_interface_gap_m": 0.15,
+    "silhouette_recognizability_without_labels": true,
+    "forbid_neon_bowling_lane_overlays": true,
+    "max_grounded_min_y_m": 0.12,
+    "min_outdoor_ground_span_m": 1600,
+    "collision_contact_epsilon_m": 0.06,
+    "forbid_flat_untextured_hero_surfaces": true,
+    "min_procedural_texture_materials": 3,
+    "required_surface_channels": ["map", "roughnessMap", "bumpMap"],
+    "contact_ao_decals_required": true,
+    "min_contact_ao_decals": 4,
+    "contact_ao_opacity_range": [0.28, 0.48],
+    "architectural_edge_highlight_alpha": [0.12, 0.24],
+    "min_scene_luminance_dynamic_range_p95_p05": 0.22,
+    "optical_shadow_discipline": {
+      "min_key_to_fill_ratio": 2.4,
+      "target_key_to_fill_ratio": 3.2,
+      "room_environment_intensity_range": [0.20, 0.38],
+      "max_room_environment_intensity": 0.45,
+      "forbid_shadow_washing_ambient_stack": true,
+      "shadow_map_min_px": 2048
+    },
+    "diegetic_data_encoding_rules": {
+      "min_in_world_data_channels": 3,
+      "single_anchor_per_asset_metric": true,
+      "max_diegetic_instances_per_asset_metric": 1,
+      "forbid_cross_surface_metric_duplication": true,
+      "min_inlay_host_span_ratio": 0.65,
+      "forbid_cramped_opaque_floor_stickers": true,
+      "allowed_diegetic_forms": [
+        "ground_radial_arc_gauge",
+        "diegetic_floor_or_bay_progress_bar",
+        "translucent_volumetric_fill_level_plane",
+        "animated_utility_or_flow_pulse_line",
+        "smooth_gaussian_surface_heatmap_with_isolines",
+        "subtle_vertical_load_or_dwell_scale_bar"
+      ],
+      "forbid_garish_arcade_neon": true,
+      "blend_opacity_range": [0.28, 0.78]
+    },
+    "sky_and_horizon_continuity": {
+      "outdoor_L3_L4": "calm_horizon_sky_plus_quiet_minimal_ground_extension",
+      "indoor_L2": "clean_architectural_plinth_with_quiet_dock_apron_no_decoy_clutter",
+      "equipment_L1": "calibrated_studio_pedestal_with_scale_bezel"
+    }
+  },
+
+  "analytical_clay_overlay_rules": {
+    "thermal_and_flow_context_style": "matte_architectural_clay_with_edges",
+    "clay_surface_light_hex": "#CBD4DF",
+    "clay_surface_dark_hex": "#182232",
+    "clay_edge_hex_light": "#64748B",
+    "clay_edge_hex_dark": "#475569",
+    "forbid_whole_building_saturated_thermal_paint": true,
+    "thermal_encoding_mechanism": "smooth_gaussian_floor_heatmap_canvas_with_contour_isolines_plus_targeted_equipment_cores",
+    "thermal_saturated_viewport_pct_range": [2.0, 38.0],
+    "flow_encoding_mechanism": "elevated_3d_animated_chevron_ribbons_plus_velocity_bound_particles",
+    "stale_assets_excluded_from_thermal_interpolation": true
+  },
+
+  "lighting_and_pbr_presets": {
+    "daylight-architectural": {
+      "label": "Sculpted Golden-Daylight Architectural PBR",
+      "best_for": ["airport", "campus", "hospital_wing", "solar_wind_farm", "bridge", "smart_building"],
+      "background_hex": "#C9DCEF",
+      "sky_zenith_hex": "#3E73B8",
+      "sky_mid_hex": "#9CC2E8",
+      "ground_horizon_hex": "#EAE3D4",
+      "fog": { "enabled": true, "type": "exponential", "color_hex": "#DCE4EC", "density_max": 0.0012 },
+      "tone_mapping": { "operator": "ACESFilmic", "exposure": 1.02 },
+      "environment_intensity": 0.30,
+      "lights": {
+        "key_sun": { "kelvin": 5100, "color_hex": "#FFF0D4", "intensity": 3.15, "elevation_deg": 25, "azimuth_deg": 42, "cast_shadow": true },
+        "sky_hemisphere": { "sky_hex": "#9DC4F2", "ground_hex": "#2A3340", "intensity": 0.45 },
+        "rim_bounce": { "color_hex": "#A8CFF5", "intensity": 0.28 }
+      },
+      "materials": {
+        "ground_slab": { "color_hex": "#C8CDD2", "roughness": 0.84, "metalness": 0.04 },
+        "concrete_primary": { "color_hex": "#E7E4DC", "roughness": 0.78, "metalness": 0.05 },
+        "structural_steel": { "color_hex": "#4B5968", "roughness": 0.34, "metalness": 0.78 },
+        "architectural_glass": { "color_hex": "#6BA3CB", "roughness": 0.06, "metalness": 0.14, "transmission": 0.58, "opacity": 0.56, "ior": 1.52 },
+        "interior_warm_glow": { "color_hex": "#FFE2B0", "roughness": 0.60, "metalness": 0.0, "emissive_intensity": 0.45 },
+        "accent_equipment": { "color_hex": "#1E4E79", "roughness": 0.32, "metalness": 0.48 }
+      },
+      "hud_surface": { "bg_rgba": "rgba(250, 252, 255, 0.86)", "border_rgba": "rgba(15, 23, 42, 0.14)", "text_primary": "#0F172A", "text_secondary": "#334155", "backdrop_blur_px": 12 },
+      "emissive_intensity_max": 1.0,
+      "bloom_strength_max": 0.14
+    },
+
+    "twilight-golden-hour": {
+      "label": "Golden Twilight / Blue-Hour Architectural PBR",
+      "best_for": ["airport", "container_port", "bridge", "rail_hub", "energy_station"],
+      "background_hex": "#162A45",
+      "sky_zenith_hex": "#0E1D34",
+      "sky_mid_hex": "#284B73",
+      "ground_horizon_hex": "#C88B5E",
+      "fog": { "enabled": true, "type": "exponential", "color_hex": "#1F3755", "density_max": 0.0014 },
+      "tone_mapping": { "operator": "ACESFilmic", "exposure": 1.04 },
+      "environment_intensity": 0.28,
+      "lights": {
+        "key_sun": { "kelvin": 3600, "color_hex": "#FFCA8A", "intensity": 2.65, "elevation_deg": 16, "azimuth_deg": 48, "cast_shadow": true },
+        "sky_hemisphere": { "sky_hex": "#5D8EC4", "ground_hex": "#18212E", "intensity": 0.46 },
+        "rim_bounce": { "color_hex": "#7CB5EC", "intensity": 0.34 }
+      },
+      "materials": {
+        "ground_slab": { "color_hex": "#3B4656", "roughness": 0.72, "metalness": 0.10 },
+        "concrete_primary": { "color_hex": "#8B95A3", "roughness": 0.74, "metalness": 0.08 },
+        "structural_steel": { "color_hex": "#253347", "roughness": 0.32, "metalness": 0.82 },
+        "architectural_glass": { "color_hex": "#3C6E9C", "roughness": 0.08, "metalness": 0.16, "transmission": 0.56, "opacity": 0.52, "ior": 1.52 },
+        "interior_warm_glow": { "color_hex": "#FFBE6B", "roughness": 0.50, "metalness": 0.0, "emissive_intensity": 0.85 },
+        "accent_equipment": { "color_hex": "#38BDF8", "roughness": 0.30, "metalness": 0.50 }
+      },
+      "hud_surface": { "bg_rgba": "rgba(12, 22, 38, 0.82)", "border_rgba": "rgba(148, 197, 255, 0.18)", "text_primary": "#F8FAFC", "text_secondary": "#CBD5E1", "backdrop_blur_px": 12 },
+      "emissive_intensity_max": 1.35,
+      "bloom_strength_max": 0.24
+    },
+
+    "cleanroom-industrial": {
+      "label": "Sculpted High-Contrast Precision Industrial PBR",
+      "best_for": ["logistics_center", "datacenter", "semiconductor_fab", "battery_factory", "robotics_cell"],
+      "background_hex": "#8B9AAB",
+      "sky_zenith_hex": "#627A96",
+      "sky_mid_hex": "#8B9AAB",
+      "ground_horizon_hex": "#748394",
+      "fog": { "enabled": true, "type": "linear", "color_hex": "#8B9AAB", "density_max": 0.0009 },
+      "tone_mapping": { "operator": "ACESFilmic", "exposure": 1.00 },
+      "environment_intensity": 0.26,
+      "lights": {
+        "key_sun": { "kelvin": 4700, "color_hex": "#FFF0D6", "intensity": 3.10, "elevation_deg": 28, "azimuth_deg": 38, "cast_shadow": true },
+        "sky_hemisphere": { "sky_hex": "#9CC0E6", "ground_hex": "#182230", "intensity": 0.40 },
+        "rim_bounce": { "color_hex": "#7BB0E4", "intensity": 0.26 }
+      },
+      "materials": {
+        "ground_slab": { "color_hex": "#647080", "roughness": 0.46, "metalness": 0.14 },
+        "concrete_primary": { "color_hex": "#C8D1DC", "roughness": 0.68, "metalness": 0.08 },
+        "structural_steel": { "color_hex": "#1B2636", "roughness": 0.30, "metalness": 0.84 },
+        "architectural_glass": { "color_hex": "#5C8FB5", "roughness": 0.08, "metalness": 0.16, "transmission": 0.62, "opacity": 0.46, "ior": 1.50 },
+        "accent_equipment": { "color_hex": "#1D4ED8", "roughness": 0.30, "metalness": 0.46 }
+      },
+      "hud_surface": { "bg_rgba": "rgba(255, 255, 255, 0.88)", "border_rgba": "rgba(15, 23, 42, 0.14)", "text_primary": "#0F172A", "text_secondary": "#334155", "backdrop_blur_px": 12 },
+      "emissive_intensity_max": 1.15,
+      "bloom_strength_max": 0.18
+    },
+
+    "tactical-dark-optics": {
+      "label": "Twilight & Night Operations / Obsidian PBR",
+      "best_for": ["night_port", "substation", "night_airport", "urban_traffic", "offshore_platform"],
+      "background_hex": "#070E1A",
+      "sky_zenith_hex": "#050B16",
+      "sky_mid_hex": "#0B192E",
+      "ground_horizon_hex": "#162A46",
+      "fog": { "enabled": true, "type": "exponential", "color_hex": "#0A1526", "density_max": 0.0018 },
+      "tone_mapping": { "operator": "ACESFilmic", "exposure": 1.12 },
+      "lights": {
+        "key_sun": { "kelvin": 6500, "color_hex": "#9CC8F5", "intensity": 1.65, "elevation_deg": 24, "azimuth_deg": 45, "cast_shadow": true },
+        "sky_hemisphere": { "sky_hex": "#1E3A5F", "ground_hex": "#0A1220", "intensity": 0.72 },
+        "rim_bounce": { "color_hex": "#38BDF8", "intensity": 0.72 }
+      },
+      "materials": {
+        "ground_slab": { "color_hex": "#111B2B", "roughness": 0.68, "metalness": 0.18 },
+        "concrete_primary": { "color_hex": "#1D2A3F", "roughness": 0.62, "metalness": 0.24 },
+        "structural_steel": { "color_hex": "#334761", "roughness": 0.34, "metalness": 0.84 },
+        "architectural_glass": { "color_hex": "#2A6B9C", "roughness": 0.10, "metalness": 0.20, "transmission": 0.55, "opacity": 0.44, "ior": 1.52 },
+        "accent_equipment": { "color_hex": "#0EA5E9", "roughness": 0.28, "metalness": 0.54 }
+      },
+      "hud_surface": { "bg_rgba": "rgba(7, 15, 28, 0.84)", "border_rgba": "rgba(125, 211, 252, 0.18)", "text_primary": "#F1F5F9", "text_secondary": "#94A3B8", "backdrop_blur_px": 12 },
+      "emissive_intensity_max": 1.55,
+      "bloom_strength_max": 0.30
+    },
+
+    "cad-blueprint-xray": {
+      "label": "Technical CAD / Orthographic Cutaway Blueprint",
+      "best_for": ["precision_equipment", "turbine_cutaway", "hvac_mep", "underground_utilities", "rail_tunnel"],
+      "background_hex": "#EEF2F6",
+      "sky_zenith_hex": "#F8FAFC",
+      "sky_mid_hex": "#EEF2F6",
+      "ground_horizon_hex": "#DDE4EC",
+      "fog": { "enabled": false, "type": "none", "color_hex": "#EEF2F6", "density_max": 0.0 },
+      "tone_mapping": { "operator": "ACESFilmic", "exposure": 1.02 },
+      "lights": {
+        "key_sun": { "kelvin": 5500, "color_hex": "#FFFFFF", "intensity": 2.1, "elevation_deg": 38, "azimuth_deg": 35, "cast_shadow": true },
+        "sky_hemisphere": { "sky_hex": "#FFFFFF", "ground_hex": "#BAC6D4", "intensity": 1.05 },
+        "rim_bounce": { "color_hex": "#93C5FD", "intensity": 0.42 }
+      },
+      "materials": {
+        "ground_slab": { "color_hex": "#E6ECF2", "roughness": 0.85, "metalness": 0.04 },
+        "concrete_primary": { "color_hex": "#D5DEE8", "roughness": 0.74, "metalness": 0.06 },
+        "structural_steel": { "color_hex": "#334155", "roughness": 0.40, "metalness": 0.68 },
+        "architectural_glass": { "color_hex": "#93C5FD", "roughness": 0.12, "metalness": 0.08, "transmission": 0.75, "opacity": 0.24, "ior": 1.48 },
+        "accent_equipment": { "color_hex": "#0F4C81", "roughness": 0.36, "metalness": 0.38 }
+      },
+      "hud_surface": { "bg_rgba": "rgba(255, 255, 255, 0.90)", "border_rgba": "rgba(15, 23, 42, 0.16)", "text_primary": "#0F172A", "text_secondary": "#334155", "backdrop_blur_px": 10 },
+      "emissive_intensity_max": 0.75,
+      "bloom_strength_max": 0.08
+    }
+  },
+
+  "telemetry_status_encoding": {
+    "light_surface_bg": "#F8FAFC",
+    "dark_surface_bg": "#070E1A",
+    "states_light": {
+      "nominal": { "hex": "#047857", "marker": "solid_dot", "physical_cue": "steady_calm" },
+      "warning": { "hex": "#B45309", "marker": "hollow_diamond", "physical_cue": "amber_collar_ring" },
+      "critical": { "hex": "#B91C1C", "marker": "double_chevron_alert", "physical_cue": "crimson_beacon_pulse" },
+      "stale": { "hex": "#475569", "marker": "dashed_slash_ring", "physical_cue": "desaturated_hatched_shell" }
+    },
+    "states_dark": {
+      "nominal": { "hex": "#34D399", "marker": "solid_dot", "physical_cue": "steady_calm" },
+      "warning": { "hex": "#FBBF24", "marker": "hollow_diamond", "physical_cue": "amber_collar_ring" },
+      "critical": { "hex": "#F87171", "marker": "double_chevron_alert", "physical_cue": "crimson_beacon_pulse" },
+      "stale": { "hex": "#94A3B8", "marker": "dashed_slash_ring", "physical_cue": "desaturated_hatched_shell" }
+    },
+    "simulation_banner": {
+      "required_when_simulated": true,
+      "badge_hex_light": "#6D28D9",
+      "badge_hex_dark": "#C4B5FD",
+      "label": "SIMULATED SCENARIO"
+    }
+  },
+
+  "volumetric_color_ramps": {
+    "forbidden_ramps": ["rainbow", "jet", "hsv", "spectral_uncalibrated"],
+    "thermal_inferno": {
+      "direction": "ascending_luminance",
+      "palette": ["#1B1044", "#57157E", "#982D80", "#D3436E", "#F8765C", "#FDBA22", "#FCFEA4"]
+    },
+    "load_cividis": {
+      "direction": "ascending_luminance",
+      "palette": ["#00224E", "#253D6E", "#575C6E", "#7C7B78", "#A59C74", "#D2C060", "#FEE838"]
+    },
+    "airflow_cool": {
+      "direction": "ascending_luminance",
+      "palette": ["#082F49", "#0C4A6E", "#0369A1", "#0284C7", "#38BDF8", "#BAE6FD"]
+    }
+  },
+
+  "spatial_scales": {
+    "L1_equipment_assembly": {
+      "span_m": [0.1, 20],
+      "fov_deg": [32, 38],
+      "camera_near_m": 0.05,
+      "camera_far_m": 250,
+      "lod_tiers": 2
+    },
+    "L2_facility_interior": {
+      "span_m": [10, 200],
+      "fov_deg": [38, 45],
+      "camera_near_m": 0.2,
+      "camera_far_m": 1500,
+      "lod_tiers": 3
+    },
+    "L3_campus_industrial": {
+      "span_m": [100, 3000],
+      "fov_deg": [40, 48],
+      "camera_near_m": 0.5,
+      "camera_far_m": 12000,
+      "lod_tiers": 3
+    },
+    "L4_city_corridor": {
+      "span_m": [1000, 50000],
+      "fov_deg": [42, 50],
+      "camera_near_m": 2.0,
+      "camera_far_m": 150000,
+      "lod_tiers": 4
+    }
+  },
+
+  "camera_and_hud_budgets": {
+    "polar_angle_rad": [0.08, 1.53],
+    "damping_factor": 0.08,
+    "fly_to_duration_ms": [500, 900],
+    "unobstructed_viewport_min": 0.58,
+    "unobstructed_viewport_target": 0.65,
+    "overview_callouts_max": 7,
+    "hud_center_hero_zone_pct": 0.35,
+    "web_draw_calls_max": 150,
+    "web_triangles_max": 500000,
+    "target_fps_min": 30
+  }
+}

@@ -9,17 +9,18 @@
 <h1 align="center">给智能体用的数据可视化技能</h1>
 
 <p align="center">
-  一套可自由组合的可视化语法与美学基础设施——从日间/暗色 3D 指挥大屏，到瑞士机构级数据报表与黑白印刷学术论文图，拒绝单一模板味。
+  一套可自由组合的可视化语法与美学基础设施——从 3D 数字孪生与日间/暗色指挥大屏，到瑞士机构级数据报表与黑白印刷学术论文图，拒绝单一模板味。
 </p>
 
 <p align="center">
-  <a href="https://github.com/TseringYuu/anyviz/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/release-v2.0.0-0ea5e9?style=flat-square" alt="Release v2.0.0"></a>
+  <a href="https://github.com/TseringYuu/anyviz/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/release-v2.1.0-0ea5e9?style=flat-square" alt="Release v2.1.0"></a>
   <a href="https://www.npmjs.com/package/anyviz"><img src="https://img.shields.io/npm/v/anyviz?style=flat-square&color=10b981" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" alt="MIT License"></a>
 </p>
 
 <p align="center">
   <a href="#before--after">Before / After</a> ·
+  <a href="#核心能力">核心能力</a> ·
   <a href="#安装技能">安装</a> ·
   <a href="https://anyviz.aiware.store/">官网</a> ·
   <a href="https://anyviz.aiware.store/llms.txt">llms.txt</a> ·
@@ -30,7 +31,15 @@
 
 ## Before / After
 
-相同模型（`gemini-4-hydrogen-tiered-high`）、相同原始 JSON、相同一句日常提示词——单次双盲生成，无任何风格技巧引导，全部 100% 完整无裁切展示。
+相同模型（`gemini-4-hydrogen-tiered-high`）、相同原始 JSON（数字孪生案例挂载同一份纯静态 `.glb` 建筑与设备事实模型）、相同一句日常提示词——单次双盲生成，无风格技巧引导，全部 100% 完整无裁切展示。
+
+<p align="center">
+  <a href="https://anyviz.aiware.store/examples/logistics-twin/">
+    <img src="assets/before-after-logistics-twin.png" alt="智慧物流分拣中心 3D 数字孪生 — Before vs After anyviz" width="100%">
+  </a>
+  <br>
+  <sub><strong>智慧物流分拣中心 3D 数字孪生（L2 · 纯设施同模 GLB）</strong> — 基于同一份无写死货物的 `.glb` 设施模型，以遥测驱动全动态托盘与分拣流，实现 `3.3:1` 雕塑屋架阴影、`13/13` 物理接口全连通、0 穿模、一指标一空间落点柔和数据融合（立库玻璃水位幕墙、分拣环地坪表盘、月台进度条）、CAD 素模热力云图与堵包级联推演。<a href="https://anyviz.aiware.store/examples/logistics-twin/">在线 3D 交互体验 After ↗</a></sub>
+</p>
 
 <p align="center">
   <a href="https://anyviz.aiware.store/examples/hospital-er/">
@@ -72,10 +81,11 @@
 
 | 层次 | 能力说明 |
 | :--- | :--- |
-| **交付物分流** | 先判断该直接回答、给表格、画单图、出论文图稿、做经营报表还是做大屏（[`SKILL.md`](SKILL.md)）。 |
-| **可组合美学基建** | **34** 种图表模板 · **4** 套主题（`modern` / `analytics` / `dashboard` / `academic`）· **6** 套顶刊物理规格预设（`Nature` / `Science` / `Cell` / `IEEE` / `Lancet` / `NeurIPS`）· **7** 个适配器（`D3` / `ECharts` / `Mapbox` / `Three.js` / `Plotly` / `Matplotlib` / `ggplot2`），自由组合无模板锁死。 |
-| **自动化 Chrome 门禁** | 离线校验（[`scripts/wallboard_gate.py`](scripts/wallboard_gate.py) 与 [`scripts/publication_gate.py`](scripts/publication_gate.py)），自动拦截面积视觉重心偏斜、桑基流带遮挡、表格微条基线抖动、无意义装饰序号、数字不等宽及 3D 假拖拽。 |
-| **生产级纪律** | 离线零外网单文件交付、WCAG AA 对比度、黑白/色盲双编码安全，无调试开关杂项。 |
+| **交付物分流** | 先判断最小诚实形态：直接回答、精确表格、单图、学术论文图稿、经营报表、监控大屏或 **3D 数字孪生**（[`SKILL.md`](SKILL.md)）。 |
+| **可组合美学基建** | **38** 种模板（20 统计图 · 8 关系图 · 3 地图 · 3 三维图 · **4 套 L1–L4 数字孪生尺度模板**）· **4** 套 2D 主题 + **5** 套 3D PBR 光影配方 · **6** 套顶刊规格预设（`Nature` / `Science` / `Cell` / `IEEE` / `Lancet` / `NeurIPS`）· **13** 个渲染适配器（`D3` / `ECharts` / `Mapbox` / `Three.js/R3F` / `CesiumJS` / `Babylon.js` / `UE5` / `Unity` / `Blender` / `Plotly` / `Matplotlib` / `ggplot2`），拒绝模板锁死。 |
+| **3D 数字孪生能力** | 坚持「第一要务仍是数据可视化」的柔和数据融合（地坪弧/月台全跨度进度条/立库玻璃水位幕墙/CAD 素模热力云图）、纯设施 GLB 与动态遥测货物分离、`Box3` 零穿模/零悬空、端到端物理流接口连通（`<= 0.15m`）、雕塑光比 PBR（`>= 2.4:1`）、一指标一空间落点去重、确定性故障级联推演，并内置 **3D 模型能力前置提醒**（3D 能力较弱时平滑降级外部 GLB 挂载或 2.5D 等轴测平面孪生）。 |
+| **自动化 Chrome 门禁** | 通过 [`scripts/wallboard_gate.py`](scripts/wallboard_gate.py)、[`scripts/publication_gate.py`](scripts/publication_gate.py) 与 [`scripts/twin_gate.py`](scripts/twin_gate.py) 离线拦截：3D 穿模/悬空/接口断头/指标重复挂载/白箱 IBL 冲灰、面积视觉重心偏斜、桑基流带遮挡、表格微条错位、无意义装饰序号及 3D 假拖拽。 |
+| **精炼英文技能与生产纪律** | 全英文 Caveman 高密度压缩技能树（Markdown 提示词 token 精简 ~49%、核心规范零丢失）、离线零外网单文件交付、WCAG AA 对比度与黑白/色盲双编码安全。 |
 
 ---
 

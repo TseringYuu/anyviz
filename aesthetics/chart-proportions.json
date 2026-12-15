@@ -1,6 +1,6 @@
 {
   "name": "anyviz Optical Proportions & Composable Palette Infrastructure",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "golden_ratio": 1.618,
   "description": "Domain-agnostic optical aspect-ratio bands (Golden Ratio / Tufte 45-degree banking) and composable color-budget primitives. Aesthetics are subjective: use these bands to prevent chart distortion and pick or invent any surface palette that fits the subject rather than copying one fixed house style.",
 

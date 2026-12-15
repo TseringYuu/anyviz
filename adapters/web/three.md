@@ -1,77 +1,91 @@
-# Three.js 适配器
+# Three.js Adapter
 
-## 用途
-- 3D 曲面、散点、地球、VR/AR、数据艺术。
+## Use
+- 3D surfaces, scatter, globes, WebGL PBR twins, interactive spatial viz.
+- Full twin -> also read `guides/digital-twin.md`, `aesthetics/digital-twin.json`, `adapters/twin/three-r3f.md`.
 
-## 映射
+## Mapping
 
-### 场景初始化
+### PBR Init (ACES Filmic + PMREM IBL + Soft Shadows)
 ```javascript
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#FFFFFF');
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const camera = new THREE.PerspectiveCamera(
-  45,                       // FOV
-  container.clientWidth / container.clientHeight,
-  0.1,
-  1000
-);
-camera.position.set(5, 3, 8);  // 默认等距视角
-camera.lookAt(0, 0, 0);
-
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+container.appendChild(renderer.domElement);
 
-// 光照
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);  // 环境光
-const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-directionalLight.position.set(5, 10, 5);  // 左上角 45°
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#DCE6F0'); // preset from aesthetics/digital-twin.json
+
+// Metal/glass reflections w/o external HDR
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.65;
+
+const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.2, 2000);
+camera.position.set(48, 32, 56);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minPolarAngle = 0.08;
+controls.maxPolarAngle = 1.53; // FORBID ground clip
+controls.minDistance = 8;
+controls.maxDistance = 320;
 ```
 
-### 色板：使用 Viridis 映射
+### 3-Point Rig + Scientific Ramp (FORBID Rainbow/Jet)
 ```javascript
-// 将 Viridis 色板转为 Three.js Color 数组
-const viridisColors = [
-  '#440154', '#482878', '#3E4A89', '#31688E', '#26828E',
-  '#1F9E89', '#35B779', '#6DCD59', '#B4DE2C', '#FDE725'
-].map(c => new THREE.Color(c));
+const hemi = new THREE.HemisphereLight('#CFE2F7', '#8B857B', 0.95);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight('#FFF6E8', 2.4);
+sun.position.set(60, 85, 45);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.02;
+scene.add(sun);
+
+// Luminance-monotonic Cividis / Inferno (aesthetics/digital-twin.json)
+const INFERNO_STOPS = ['#1B1044', '#57157E', '#982D80', '#D3436E', '#F8765C', '#FDBA22', '#FCFEA4']
+  .map(hex => new THREE.Color(hex));
+
+function sampleRamp(t, stops = INFERNO_STOPS) {
+  const clamped = Math.max(0, Math.min(1, t));
+  const scaled = clamped * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(scaled));
+  return stops[i].clone().lerp(stops[i + 1], scaled - i);
+}
 ```
 
-### 3D 曲面材质
+### Dense Instancing (`InstancedMesh`)
 ```javascript
-const material = new THREE.MeshPhongMaterial({
-  vertexColors: true,       // 逐顶点颜色
-  side: THREE.DoubleSide,
-  shininess: 30,            // 降低高光
-  transparent: true,
-  opacity: 0.95
+const rackMat = new THREE.MeshStandardMaterial({
+  color: '#475569',
+  roughness: 0.40,
+  metalness: 0.72
 });
+const mesh = new THREE.InstancedMesh(rackGeo, rackMat, count);
+mesh.castShadow = true;
+mesh.receiveShadow = true;
+// setMatrixAt + setColorAt batch; pick via raycaster.intersectObject(mesh)[0].instanceId
 ```
 
-### 3D 散点
-```javascript
-const geometry = new THREE.SphereGeometry(0.05, 8, 8);
-const material = new THREE.MeshPhongMaterial({
-  color: new THREE.Color('#4269d0'),
-  opacity: 0.7,
-  transparent: true
-});
-```
+### External GLB/glTF & Fallback
+- External models: `GLTFLoader` + `DRACOLoader`; ground via `Box3` (`min.y = 0`); traverse -> `castShadow`/`receiveShadow = true`.
+- Handle `webglcontextlost`; `WebGLRenderer` init fail -> readable fallback + static summary table; NEVER silent black screen.
 
-### 坐标轴
-```javascript
-// 使用 CSS2DRenderer 渲染文字标签
-const labelDiv = document.createElement('div');
-labelDiv.textContent = 'X Axis';
-labelDiv.style.fontSize = '10px';  // h4
-labelDiv.style.color = '#666666';
-labelDiv.style.fontFamily = "'Helvetica Neue', Arial, sans-serif";
-```
-
-## 默认
-
-- `WebGLRenderer` 抗锯齿；像素比 ≤2。
-- `OrbitControls` 阻尼 0.1。
-- 透视相机 FOV 45°，裁面 0.1–1000。
-- PNG 截图 2x；交互提供键盘与静态替代。
+## Defaults
+- `ACESFilmicToneMapping` + `SRGBColorSpace` + `PCFSoftShadowMap`; `pixelRatio <= 2`.
+- `OrbitControls`: damping `0.08`, polar `[0.08, 1.53]` (NO ground clip).
+- Handle `ResizeObserver` + `prefers-reduced-motion: reduce`; dispose `geometry`/`material`/`texture`/`pmrem`.

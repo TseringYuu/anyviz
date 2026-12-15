@@ -1,59 +1,25 @@
-# 布局规则
+# Layout Rules
 
-优先数据，弱化轴/网格/装饰；以完整画布校准标题、图例、主体与导出边界。
+Data first; subordinate axes/grids/chrome; align title, legend, plot, and export bounds to full canvas.
 
-**作用域。** 以下画布中心、边距与网格是独立图形、可比小图和导出的基线，不是整页界面模板。整页先走 [页面设计回路](../guides/page-design-loop.md)；主标题、首要对象、图的位置由阅读任务决定。不需要卡片时，不配套卡片样式。嵌在新布局内的学术图仍按其出版规则验收。
+**Scope:** Baselines below govern standalone charts, comparable small charts, and exports — NOT full-page UI templates. Full pages follow [page-design-loop.md](../guides/page-design-loop.md); omit unneeded cards; embedded academic figures still follow publication rules.
 
-## 基线
+## Baseline
 
-| 项目 | 规则 |
-|---|---|
-| 数据墨水 | 无背景色块；网格最浅最细；去无用边框 |
-| 视觉层级 | 数据、轴/刻度、标题/标签、网格/参考线 |
-| 宽高比（黄金分割） | 遵循 `chart-proportions.json`（`φ = 1.618`）：时序 `1.45–3.2`（理想 `2.0`）、热力/极坐标带图例 `~1.618`、流向 `~1.85`、3D 球体 `0.85–1.45`；禁止把图硬塞进等分方格拉畸形 |
-| 内容占比 | 绘图区 65–75%；标题/标签 15–20%；图例 5–10% |
-| 标准边距 | 上/右/下/左 = 48/36/56/56px |
-| 紧凑边距 | 32/24/40/48px |
-| 多图间距 | 28px |
+- **Data-ink & hierarchy:** NO background color blocks; lightest/thinnest grid; drop useless borders. Order: data > axes/ticks > titles/labels > grid/ref lines.
+- **Aspect ratio (`chart-proportions.json`, `φ = 1.618`):** time-series `1.45–3.2` (ideal `2.0`), heatmap/polar+legend `~1.618`, flow `~1.85`, 3D globe `0.85–1.45`; FORBID distorted equal squares.
+- **Budget & margins:** plot `65–75%`, title/labels `15–20%`, legend `5–10%`. Standard margin `48/36/56/56px` (T/R/B/L); compact `32/24/40/48px`; multi-chart gap `28px`.
+- **Canvas centering (hard):** `title.anchor = canvas`, `x = 50%`; full-canvas horizontal legend center; pad asymmetric tight crops; Word/PDF/paper prioritizes optical center over minimal bbox.
 
-### 画布居中硬约束
+## NL Mapping
 
-- 主标题 `anchor = canvas`，x = 完整画布 50%。
-- 图例按完整画布水平居中；标题、图例、绘图区、外置标签留安全距离。
-- 紧裁切后检查可见内容边界；补齐不对称留白。
-- Word/PDF/论文优先视觉居中，不追求最小边界。
+Generous whitespace -> margin `×1.3`, gap `×1.2`; Compact -> margin `×0.75`, gap `×0.8`; Widescreen/square -> aspect `2.0`/`1.0`; Mobile -> mobile scales; Center -> `title.anchor = canvas` + verify export center; Legend space -> legend->plot `>= 20px` + raise top margin if needed.
 
-## 自然语言映射
+## Grid, Multi-Chart & Responsive
 
-| 指令 | 调整 |
-|---|---|
-| 留白多 | 边距 ×1.3；间距 ×1.2 |
-| 紧凑 | 边距 ×0.75；间距 ×0.8 |
-| 宽屏/正方形 | 宽高比 2.0 / 1.0 |
-| 移动端 | 应用 mobile 字体与边距缩放 |
-| 图表/标题居中 | `title.anchor = canvas`；导出后查视觉中心 |
-| 图例离远 | 图例到绘图区 ≥20px；必要时增上边距 |
-
-## 网格与多图
-
-| 宽度 | 列数 |
-|---|---|
-| ≤640px | 1 |
-| 641–1024px | 2 |
-| >1024px | 3–4；不得超过 4 |
-
-- CSS Grid/Flex 使用 `align-items: start`；卡片 padding、margin、高度与标题基线一致。
-- 共享 Y 轴时范围一致，只保留外侧轴标签；同排图宽度一致。
-- 共享图例适合 ≤4 个相关图；更多时分组或局部图例。
-- 间距按 4/8px 网格；常用 24、28、32、40px。
-
-## 响应式
-
-| 断点 | font_scale | margin_scale |
-|---|---:|---:|
-| ≤640px | 0.85 | 0.70 |
-| 641–1024px | 0.92 | 0.85 |
-| >1024px | 1.00 | 1.00 |
+- Columns: `<= 640px` -> `1`; `641–1024px` -> `2`; `> 1024px` -> `3–4` (NEVER `> 4`).
+- `align-items: start`; match card padding/margin/height/title baseline. Shared Y-axis: aligned domains, outer labels ONLY, equal plot width. Shared legend `<= 4` related charts. Spacing on `4/8px` grid (`24, 28, 32, 40px`).
+- Breakpoints (`font_scale` / `margin_scale`): `<= 640px` `0.85` / `0.70`; `641–1024px` `0.92` / `0.85`; `> 1024px` `1.00` / `1.00`.
 
 ```json
 "spacing": {
@@ -69,45 +35,35 @@
 }
 ```
 
-- 单图可用宽度 `<400px`、移动端、侧栏或 3 列紧凑卡片：用 `chart_margin_small`。
-- 缩放后关键文字不得 <9px；空间不足先减标签密度。
-- 每个图表容器初始化前必须有非零显式高度。
+- Single-chart `< 400px`, mobile, sidebar, or compact 3-col -> `chart_margin_small`. Scaled critical text NEVER `< 9px` (thin labels first). Explicit non-zero container height BEFORE init.
 
 ```css
-/* 桌面 */
+/* Desktop */
 .chart-container {
   font-size: 16px;
   padding: 48px 36px 56px 56px;
 }
 
-/* 平板 */
+/* Tablet */
 @media (max-width: 1024px) {
   .chart-container {
-    font-size: 14.7px;  /* 16 × 0.92 */
+    font-size: 14.7px;  /* 16 * 0.92 */
     padding: 41px 31px 48px 48px;
   }
 }
 
-/* 移动端 */
+/* Mobile */
 @media (max-width: 640px) {
   .chart-container {
-    font-size: 13.6px;  /* 16 × 0.85 */
+    font-size: 13.6px;  /* 16 * 0.85 */
     padding: 33px 25px 39px 39px;
-    column: 1;  /* 单列布局 */
+    column: 1;  /* Single-column layout */
   }
 }
 ```
 
-## 焦点
+## Focus & Verify
 
-- 关键数据大小不超过次要数据约 1.5 倍；高饱和色 ≤3。
-- 焦点用 `highlight`；非焦点灰化或 opacity 0.2–0.3；参考线 opacity <0.5。
-- 重要信息放左上/上方；排名降序；终点、极值靠近数据直接标注。
-- 单一 KPI 可组合 20px/700、主题色、独立留白、目标参考线；动画必须尊重 `prefers-reduced-motion`。
-
-## 检查
-
-- 标题、图例、绘图区基线与卡片样式一致。
-- 无竞争焦点；高饱和色 ≤3；辅助元素低权重。
-- 移动端无裁切/重叠；共享轴尺度正确。
-- 灰度/打印可辨；静态导出可见内容居中。
+- Primary mark `<= 1.5×` secondary; high-sat `<= 3`; NO competing focal points. Focus = `highlight`; non-focus gray/`0.2–0.3`; ref lines `< 0.5`.
+- Key info top-left/top; descending ranks; direct endpoint/extrema labels. KPI: `20px/700`, theme accent, whitespace, target ref line; respect `prefers-reduced-motion`.
+- Verify: uniform baselines/cards, zero mobile clip/overlap, shared axis parity, grayscale/print legible, optically centered export.

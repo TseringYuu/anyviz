@@ -1,68 +1,42 @@
-# 无障碍
+# Accessibility
 
-关键区分至少使用两种通道：颜色 + 形状/线型/标签/纹理/位置。
+Key distinctions MUST use `>= 2` channels: color + shape/dash/label/pattern/position.
 
-## 对比与色觉
+## Contrast & Vision
 
-| 内容 | 最低对比度 |
-|---|---:|
-| 正文 | 4.5:1 |
-| 大字 | 3:1 |
-| 数据元素、焦点、UI 边界 | 3:1 |
+- Min contrast: body `4.5:1`; large text, data marks, focus, UI borders `3:1`.
+- `#888888` on white (~`3.5:1`): non-critical footnotes ONLY.
+- NEVER light yellow on white; NEVER blue on `<10px` text.
+- Red/green gain/loss: add `▲▼` or `+/−`, or swap to blue-orange diverging.
+- Continuous & print: Viridis; verify grayscale.
 
-- `#888888` 白底约 3.5:1，只用于非关键脚注。
-- 白底不用浅黄；<10px 小字不用蓝色。
-- 红/绿涨跌加 ▲▼ 或 +/−；也可换蓝橙发散。
-- Viridis 用于连续值与打印；最终检查灰度。
+## Redundant Encoding
 
-## 图表冗余编码
-
-| 图表 | 第二编码 |
+| Chart | Secondary Channel |
 |---|---|
-| 多折线 | dash + 终点直标 |
-| 柱/堆叠 | 白描边 + 标签/纹理 |
-| 饼/环 | 名称 + 百分比直标 |
-| 分类散点 | 圆/三角/方/十字 |
-| 热力 | 单元格值 + Viridis |
-| 烛台/瀑布 | ▲▼、实虚边框、数值 |
-| 等值地图 | 数值/清晰分级图例 + Viridis |
-| 桑基/冲积/弦 | 完整标签 + Tooltip/数据表 |
+| Multi-line | Dash + endpoint direct labels |
+| Bar / stacked | White stroke + labels/hatch |
+| Pie / donut | Name + `%` direct labels |
+| Categorical scatter | Circle/triangle/square/cross |
+| Heatmap | Cell values + Viridis |
+| Candlestick / waterfall | `▲▼`, solid/dashed borders, values |
+| Choropleth | Values / classed legend + Viridis |
+| Sankey / alluvial / chord | Full labels + tooltip / data table |
 
-形状优先：圆、三角、方、菱、十字、星。线型优先：实线、`6,3`、`3,3`、`1,2`、`6,3,1,3`。
+Shape order: circle, triangle, square, diamond, cross, star. Dash order: solid, `6,3`, `3,3`, `1,2`, `6,3,1,3`.
 
-## Alt text 与数据出口
+## Alt Text & Data Export
 
-每图提供：
-
-1. 类型与主题。
-2. 关键趋势、极值或结论。
-3. 精确数据出口：HTML 表、CSV 或可访问列表。
-
-禁用“图表”“图片”等空 alt。模板：
+Every chart MUST provide: (1) type & subject, (2) key trend/extrema/takeaway, (3) exact data outlet (HTML table, CSV, or accessible list; mandatory for complex charts). FORBID generic alt ("chart", "image").
 
 ```
-{chart_type} 图表，展示 {data_description}。X 轴：{x_axis_label}，Y 轴：{y_axis_label}。
+{chart_type} showing {data_description}. X-axis: {x_axis_label}, Y-axis: {y_axis_label}.
 ```
 
-## 交互
+## Interaction & Sizing
 
-- 图形可聚焦；方向键浏览数据；Enter/空格触发。
-- 重合或重叠的交互数据点禁止伪造坐标偏移，且必须保证每个实体都能通过鼠标与键盘独立聚焦和选中（例如集中式重合切换列表、环形分层或联动控件）。
-- 焦点描边 ≥2px、对比 ≥3:1；触摸热区 ≥44×44px。
-- Tooltip 同时支持 hover、焦点、点击。
-- 状态除颜色外使用边框、图标、透明度或文字。
-- 尊重 `prefers-reduced-motion`；提供静态版；禁止 >3 次/秒闪烁。
-- Canvas 图必须提供等价 DOM/表格入口。
-
-## 字号
-
-- 关键标签 ≥9px；屏幕建议 ≥11px；移动端缩放后仍 ≥9px。
-- 行高 ≥1.3；空间不足先减标签，不继续缩字。
-
-## 检查
-
-- 文本 ≥4.5:1；大字、数据、焦点 ≥3:1。
-- 每个关键区分有第二编码；红绿语义有符号。
-- Alt text 含类型、结论、数据出口；复杂图附表/CSV。
-- 键盘路径完整；焦点可见；触摸目标 ≥44px。
-- 动画可关闭；关键标签 ≥9px；灰度可辨。
+- Focusable marks; arrow keys browse; Enter/Space activates. Focus outline `>= 2px` (`>= 3:1`); touch target `>= 44×44px`.
+- Coincident/overlapping points: FORBID coordinate jitter; MUST allow independent mouse + keyboard focus/select per entity (overlap switcher list, radial layer split, or linked controls).
+- Tooltip triggers on hover, focus, AND click. States use border/icon/opacity/text, NOT color alone.
+- Respect `prefers-reduced-motion`; provide static fallback; FORBID `> 3/s` flash. Canvas MUST provide equivalent DOM/table.
+- Fonts: critical labels `>= 9px` (screen `>= 11px` recommended; `>= 9px` after mobile zoom); line-height `>= 1.3`; drop labels BEFORE shrinking font.

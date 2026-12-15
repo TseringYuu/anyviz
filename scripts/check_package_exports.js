@@ -13,6 +13,7 @@ const expectedGuides = {
   pageDesignLoop: 'guides/page-design-loop.md',
   operatingReport: 'guides/operating-report.md',
   monitoringWallboard: 'guides/monitoring-wallboard.md',
+  digitalTwin: 'guides/digital-twin.md',
   wallboardSvgMaterials: 'guides/wallboard-svg-materials.md',
   deliveryExamples: 'guides/delivery-examples.md',
   chartSelection: 'guides/chart-selection.md',

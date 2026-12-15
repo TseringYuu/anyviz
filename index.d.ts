@@ -17,6 +17,7 @@ export interface AnyvizPackage {
     pageDesignLoop: string;
     operatingReport: string;
     monitoringWallboard: string;
+    digitalTwin: string;
     wallboardSvgMaterials: string;
     deliveryExamples: string;
     chartSelection: string;
@@ -28,6 +29,7 @@ export interface AnyvizPackage {
     accessibility: string;
   };
   defaultTheme: () => AnyvizTheme;
+  digitalTwinSpec: () => Record<string, unknown>;
   themes: {
     modern: () => AnyvizTheme;
     analytics: () => AnyvizTheme;

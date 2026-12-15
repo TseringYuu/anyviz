@@ -1,14 +1,13 @@
-# 面积图（Area Chart）
+# Area Chart
 
-## 用途
-- 数据量随时间的变化趋势
-- 强调"总量"概念
-- 最佳系列数：1-3 个（非堆叠），2-5 个（堆叠）
+## Use
+- Volume trend over time; emphasize total magnitude
+- Series: 1-3 (unstacked), 2-5 (stacked)
 
-## 数据
-同折线图
+## Data
+Same as `line-chart.md`.
 
-## 参数
+## Params
 ```json
 {
   "area": {
@@ -20,19 +19,15 @@
 }
 ```
 
-## 规则
+## Rules
+- **Single**: fill opacity 0.15 + 2px top line
+- **Stacked**: NO transparency; solid fill/layer to show structure
+- **Overlapping**: max 3 series; opacity 0.1-0.15 to prevent occlusion
+- **Y-axis**: MUST start at 0 when stacked; unstacked may omit 0
+- **Gradient**: top-to-bottom opacity 0.3 -> 0
+- **A11y**: 0.5px white stroke between stacked layers + direct layer labels; NEVER adjacent fill color ONLY
 
-- **单一面积图**：填充 opacity 0.15，叠加折线 2px
-- **堆叠面积图**：不设置透明度，各层用实色填充以展示结构
-- **重叠面积图**：最多 3 个系列，用低透明度（0.1-0.15）避免遮挡
-- **Y 轴**：堆叠时从 0 开始；非堆叠时可不从 0 开始
-- **渐变填充**：从上到下，opacity 0.3 至 0
-- **无障碍**：堆叠多层时用白色描边（0.5px）分隔，并直接标注各层名称，避免仅靠相邻填充色区分
-
-## 变体
-
-- **堆叠面积图（Stacked Area）**：多系列叠加展示总量及各部分构成，最多 5 个系列，各层实色填充（stacked_opacity 0.65）
-
-- **百分比堆叠面积图（100% Stacked Area）**：归一化到 100%，强调各部分相对占比随时间的变化，而非绝对量
-
-- **河流图 / 主题河流（Streamgraph）**：堆叠面积的居中变体，基线居中而非底部对齐，适合展示多类别随时间的此消彼长
+## Variants
+- **Stacked Area**: cumulative total + parts; max 5 series; solid fills (`stacked_opacity` 0.65)
+- **100% Stacked Area**: normalized to 100%; relative shares over time, NOT absolute totals
+- **Streamgraph**: centered baseline (NOT bottom); multi-category ebb-and-flow over time

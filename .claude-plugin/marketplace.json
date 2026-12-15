@@ -6,14 +6,14 @@
     "email": "85386791+TseringYuu@users.noreply.github.com"
   },
   "metadata": {
-    "description": "Data visualization grammar, themes, 34 templates, journal presets, and automated Chrome verification gate for AI coding agents.",
-    "version": "2.0.0"
+    "description": "Data visualization & 3D digital twin grammar, 38 templates, 13 adapters, journal presets, and automated Chrome verification gates for AI coding agents.",
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "anyviz",
-      "description": "Data visualization skill for coding agents: routes deliverables from direct answers and tables to journal-grade figures, executive operating reports, and 3D command wallboards, backed by an offline headless-Chrome geometry and pixel gate.",
-      "version": "2.0.0",
+      "description": "Data visualization & 3D digital twin skill for coding agents: routes deliverables from direct answers and tables to journal-grade figures, executive reports, command wallboards, and zero-collision 3D digital twins, backed by offline headless-Chrome physics, topology, and pixel gates.",
+      "version": "2.1.0",
       "source": "./",
       "author": {
         "name": "TseringYuu"
@@ -30,6 +30,8 @@
         "d3",
         "echarts",
         "threejs",
+        "digital-twin",
+        "cesium",
         "matplotlib",
         "plotly",
         "ggplot2",

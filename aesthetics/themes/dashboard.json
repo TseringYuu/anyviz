@@ -1,8 +1,8 @@
 {
   "name": "Dashboard",
-  "version": "2.0.0",
-  "description": "数据大屏暗光学主题（90/8/2 黑曜石冰铂配色纪律）。经灰度与色盲数学验证，以深邃黑曜石基底、单色冰青主信号与克制告警红琥珀构建高级指挥感。",
-  "use_cases": ["数据大屏", "监控面板", "深色仪表盘", "三维指挥台", "实时看板"],
+  "version": "2.1.0",
+  "description": "Dark optical wallboard theme (90/8/2 obsidian-ice budget): mathematically verified for grayscale & CVD, pairing deep obsidian ground, monochrome ice-cyan signal, and restrained crimson/amber alerts.",
+  "use_cases": ["data wallboards", "monitoring panels", "dark dashboards", "3D command centers", "real-time boards"],
 
   "color": {
     "categorical": {

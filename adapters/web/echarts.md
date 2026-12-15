@@ -1,15 +1,15 @@
-# ECharts 适配器
+# ECharts Adapter
 
-> 仅在项目已引用 ECharts，或用户要求快速开箱时使用；Web 默认 D3.js。
+> ONLY if project already uses ECharts or user wants out-of-box charts; Web default -> D3.js.
 
-## 用途
-- 已有 ECharts、快速开发、<10 万点、需内置缩放/悬停/图例交互。
+## Use
+Existing ECharts, rapid dev, `< 100k` pts, built-in zoom/hover/legend.
 
-## 映射
+## Mapping
 
-### 颜色
+### Colors
 ```javascript
-// 直接使用 categorical 色板
+// Categorical palette
 const colorPalette = ['#4269d0', '#3ca951', '#ff725c', '#a463f2', '#efb118',
                        '#6cc5b0', '#9696a0', '#f5a623', '#ca5bb8', '#ff8ab7'];
 
@@ -20,7 +20,7 @@ option = {
 };
 ```
 
-### 排版
+### Typography
 ```javascript
 const typography = {
   title: {
@@ -66,7 +66,7 @@ const typography = {
 };
 ```
 
-### 间距
+### Spacing
 ```javascript
 const spacing = {
   grid: {
@@ -78,12 +78,11 @@ const spacing = {
   }
 };
 ```
+Top legend owns band; `grid.top` reserves title + legend; plot gap `>= 20px` (`>= 24px` pub).
 
-顶部图例独占区域；`grid.top` 预留标题与图例。距绘图区 ≥20px，出版 ≥24px。
-
-### 线条样式
+### Lines
 ```javascript
-// 折线图系列
+// Line series
 series: [{
   type: 'line',
   lineStyle: { width: 2, cap: 'round', join: 'round' },
@@ -92,23 +91,22 @@ series: [{
   itemStyle: { borderWidth: 0 }
 }]
 
-// 网格线
+// Grid
 xAxis: {
   splitLine: {
     show: true,
     lineStyle: {
       color: '#E0E0E0',
       width: 0.5,
-      type: 'dashed'       // dash [2,2] → dashed
+      type: 'dashed'       // dash [2,2] -> dashed
     }
   }
 }
 ```
 
-## ECharts 初始化模板
-
+## Init Template
 ```javascript
-// 使用前必须设置默认字体和色板
+// MUST set default font & palette before use
 const chart = echarts.init(container, null, {
   renderer: 'canvas'
 });
@@ -131,14 +129,12 @@ const baseOption = {
 };
 ```
 
-## 默认
+## Defaults
+- Anim: `800ms` `cubicOut`; off in reduced motion.
+- Tooltip: white bg + shadow; MUST support keyboard/click.
+- Legend: top horizontal; hide toolbox EXCEPT `saveAsImage`.
+- `> 50` pts -> enable `dataZoom`.
 
-- 动画：800ms `cubicOut`；低动态模式关闭。
-- Tooltip：白底、阴影；键盘/点击也可获取。
-- 图例：顶部水平；工具栏隐藏，保留 `saveAsImage`。
-- 数据点 >50：启用 `dataZoom`。
-
-## 不适用
-
-- >10 万点且需流畅交互：WebGL 或降采样。
-- 像素级定制：D3.js。3D 地球：Three.js。
+## NOT Suitable
+- `> 100k` pts smooth interaction -> WebGL/downsample.
+- Pixel control -> D3.js; 3D globe -> Three.js.

@@ -172,13 +172,66 @@ def main() -> int:
     for line in summaries:
         print("  ✓", line)
 
+    # 3. Digital Twin 3D aesthetics contract check (v2.1.0+)
+    dt_path = AESTHETICS / "digital-twin.json"
+    if dt_path.exists():
+        dt = json.loads(dt_path.read_text(encoding="utf-8"))
+        required_dt = [
+            "model_capability_advisory",
+            "procedural_pbr_craft",
+            "analytical_clay_overlay_rules",
+            "lighting_and_pbr_presets",
+            "telemetry_status_encoding",
+            "volumetric_color_ramps",
+            "spatial_scales",
+            "camera_and_hud_budgets",
+        ]
+        for key in required_dt:
+            if key not in dt:
+                errors.append(f"[digital-twin.json] missing required section: {key}")
+
+        presets = dt.get("lighting_and_pbr_presets", {})
+        if len(presets) < 4:
+            errors.append(f"[digital-twin.json] expected >= 4 lighting_and_pbr_presets, found {len(presets)}")
+        for pname, p in presets.items():
+            for mname, m in p.get("materials", {}).items():
+                r = m.get("roughness", -1)
+                mt = m.get("metalness", -1)
+                if not (0.0 <= r <= 1.0):
+                    errors.append(f"[digital-twin.json:{pname}.{mname}] roughness {r} outside [0, 1]")
+                if not (0.0 <= mt <= 1.0):
+                    errors.append(f"[digital-twin.json:{pname}.{mname}] metalness {mt} outside [0, 1]")
+            if p.get("bloom_strength_max", 1.0) > 0.40:
+                errors.append(f"[digital-twin.json:{pname}] bloom_strength_max exceeds 0.40 restraint cap")
+
+        ramps = dt.get("volumetric_color_ramps", {})
+        for rname, robj in ramps.items():
+            if isinstance(robj, dict) and "palette" in robj:
+                check_monotonic(f"digital-twin:{rname}", robj["palette"], errors)
+
+        enc = dt.get("telemetry_status_encoding", {})
+        for mode_key, bg_key in [("states_light", "light_surface_bg"), ("states_dark", "dark_surface_bg")]:
+            bg = enc.get(bg_key, "#FFFFFF")
+            for st_name, st_obj in enc.get(mode_key, {}).items():
+                c_val = contrast_ratio(st_obj["hex"], bg)
+                if c_val < thr["wcag_contrast"]["data_mark_min"]:
+                    errors.append(f"[digital-twin.json:{mode_key}.{st_name}] contrast {c_val:.2f} < {thr['wcag_contrast']['data_mark_min']} vs {bg}")
+
+        budgets = dt.get("camera_and_hud_budgets", {})
+        pmin, pmax = budgets.get("polar_angle_rad", [0, 2])
+        if not (0.02 <= pmin < pmax < math.pi / 2):
+            errors.append(f"[digital-twin.json] polar_angle_rad [{pmin}, {pmax}] must prevent underground clipping (< pi/2)")
+        if budgets.get("unobstructed_viewport_min", 0) < 0.55:
+            errors.append("[digital-twin.json] unobstructed_viewport_min must be >= 0.55")
+        print(f"  ✓ digital-twin.json        presets={len(presets)}  ramps=3 monotonic  polar=[{pmin},{pmax}]  viewport≥{budgets.get('unobstructed_viewport_min')}")
+
     if errors:
         print("\nAESTHETICS MATH CHECK FAILED:", file=sys.stderr)
         for err in errors:
             print("  ✗", err, file=sys.stderr)
         return 1
 
-    print("\nAll 8 aesthetic dimensions, 6 core palettes, WCAG contrasts, grayscale ΔL*, Viénot CVD separation, and sequential ramps verified.")
+    print("\nAll 8 aesthetic dimensions, 6 core palettes, digital-twin 3D PBR/ramps, WCAG contrasts, grayscale ΔL*, Viénot CVD separation, and sequential ramps verified.")
     return 0
 
 

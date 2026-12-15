@@ -1,11 +1,9 @@
-# 散点图（Scatter Plot）
+# Scatter Plot
 
-## 用途
-- 探索两个数值变量之间的相关性
-- 识别数据聚类和异常值
-- 最佳数据点：50-10,000
+## Use
+- Correlation between 2 numeric vars; clusters & outliers. Points: 50-10,000
 
-## 数据
+## Data
 ```json
 {
   "points": [
@@ -15,8 +13,7 @@
 }
 ```
 
-## 参数
-
+## Params
 ```json
 {
   "point": {
@@ -30,19 +27,15 @@
 }
 ```
 
-## 规则
+## Rules
+- **Opacity**: 500 / 2,000 / 10,000 pts -> 0.7 / 0.5 / 0.3
+- **Coincident pts (FORBID jitter)**: shared/near-identical coords -> NEVER shift/jitter encoded coords; MUST keep exact position, overlay coincidence count / ring badge, AND provide independent mouse + keyboard selection & exact readout per entity
+- **Color**: assign categories via `categorical` palette
+- **Trend line**: clear X-Y relation -> `#ff725c`, dash `[6,3]`
+- **Outliers**: mark statistical outliers w/ distinct glyph (e.g. ×)
+- **Bubble sizing**: 3rd numeric var MUST map to area, NOT diameter
 
-- **透明度**：500/2,000/10,000 点分别用 0.7/0.5/0.3
-- **重合点处理**：多实体共享完全相同或近邻坐标时，严禁为了分开显示而挪动/抖动编码坐标；须保持精确位置，叠加重合计数/环形徽标提示，并为每个重合实体提供鼠标与键盘可独立触达的选中与精确读数入口
-- **类别颜色**：按 categorical 色板分配分类颜色
-- **趋势线**：x 与 y 关系明确时，加 `#ff725c`、dash `[6,3]` 趋势线
-- **异常值**：用特殊标记（如 "×"）标注统计异常值
-- **气泡大小**：若引入第三个数值变量作为气泡大小，气泡面积应与值成比例（非直径）
-
-## 变体
-
-- **气泡图（Bubble Chart）**：加入第三个变量映射到点的面积，第四变量可映射到颜色
-
-- **六边形分箱图（Hexbin）**：数据点 > 10,000 时用，用六边形颜色深度表示点密度
-
-- **边缘直方图（Marginal Histogram）**：在散点图边缘附加每个变量的分布直方图，同时展示关系和分布
+## Variants
+- **Bubble Chart**: 3rd var -> area; 4th -> color
+- **Hexbin**: >10,000 pts -> hex density (`hexbin-plot.md`)
+- **Marginal Histogram**: attach X & Y histograms along outer edges

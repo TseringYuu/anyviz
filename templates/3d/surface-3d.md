@@ -1,13 +1,11 @@
-# 3D 曲面图（3D Surface Plot）
+# 3D Surface Plot
 
-## 用途
-- 双变量函数 z = f(x, y) 的曲面形态
-- 科学计算、工程模拟结果、响应面分析
-- 最佳数据点：网格 20×20 到 100×100
+## Use
+- Bivariate surface `z = f(x, y)` (simulation, response surface); optimal grid `20×20` to `100×100`.
 
-## 数据
+## Data
 
-**方式一：网格数据（推荐）**
+**Mode 1: Grid (Recommended)**
 ```json
 {
   "grid": {
@@ -21,13 +19,13 @@
       [5, 7, 9, 11, 13]
     ]
   },
-  "x_label": "变量 X",
-  "y_label": "变量 Y",
-  "z_label": "响应值 Z"
+  "x_label": "Var X",
+  "y_label": "Var Y",
+  "z_label": "Response Z"
 }
 ```
 
-**方式二：散点数据**
+**Mode 2: Scatter**
 ```json
 {
   "points": [
@@ -38,8 +36,7 @@
 }
 ```
 
-## 参数
-
+## Parameters
 ```json
 {
   "surface": {
@@ -71,19 +68,11 @@
 }
 ```
 
-## 规则
+## Rules
+- **Palette & light**: `Viridis` Z min (`#440154`) -> max (`#FDE725`), colorblind-safe; ambient `0.4` + directional `0.8` (elev `45°`, azim `45°`, upper-left).
+- **Wireframe & camera**: `#CCCCCC` `0.5px` grid; elev `30°`, azim `-60°`, `z_scale_factor: 1.0`; rotate/zoom/pan; static export picks max-info angle (elev `20-40°`).
+- **Axes**: auto-normalize or custom range; `10px` ticks, `8px` offset.
 
-- **色板映射**：Viridis 多色相色板，Z 值从最小（暗紫 #440154）到最大（亮黄 #FDE725），色盲友好
-- **光照模型**：
-   - 环境光强度 0.4（基础照亮）
-   - 方向光强度 0.8，仰角 45°、方位角 45°（左上角照射），创造立体感
-- **曲面网格**：灰色 #CCCCCC，0.5px 线条，帮助感知曲面弯曲趋势
-- **视角参数**：仰角 30°，方位角 -60°（等距视角），Z 轴缩放 1.0×；支持交互旋转调整
-- **坐标轴范围**：自动归一化或按用户指定范围；刻度标签字号 10px，距离轴 8px
-- **交互功能**：支持旋转、缩放、平移；静态导出时选择信息量最大的视角（通常仰角 20-40°）
-
-## 变体
-
-- **3D 等高线图（3D Contour）**：曲面顶视投影为等高线，结合侧视图高度条形，减少 3D 渲染复杂度
-
-- **线框图（Wireframe）**：取消曲面填充，仅显示网格线条，强调几何结构和奇点
+## Variants
+- **3D Contour**: top-down contours + side height bars (lower 3D cost).
+- **Wireframe**: grid lines ONLY (NO fill) for geometry & singularities.

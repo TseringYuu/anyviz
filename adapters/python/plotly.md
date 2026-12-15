@@ -1,25 +1,25 @@
-# Plotly (Python) 适配器
+# Plotly (Python) Adapter
 
-## 用途
-- Python/Jupyter/Dash 交互图；内置缩放、悬停、选择。
+## Use
+Python/Jupyter/Dash interactive charts (built-in zoom, hover, select).
 
-## 映射
+## Mapping
 
-### 全局模板
+### Global Template
 ```python
 import plotly.graph_objects as go
 import plotly.io as pio
 
-# 创建默认模板
+# Default template
 anyviz_template = go.layout.Template()
 
-# 颜色
+# Colors
 anyviz_template.layout.colorway = [
     '#4269d0', '#3ca951', '#ff725c', '#a463f2', '#efb118',
     '#6cc5b0', '#9696a0', '#f5a623', '#ca5bb8', '#ff8ab7'
 ]
 
-# 排版
+# Typography
 anyviz_template.layout.font = dict(
     family="'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif",
     size=11,                          # h3
@@ -28,18 +28,18 @@ anyviz_template.layout.font = dict(
 
 anyviz_template.layout.title = dict(
     font=dict(size=16, color='#1A1A1A'),
-    x=0,                              # 左对齐
+    x=0,                              # left align
     xanchor='left'
 )
 
-# 画布
+# Canvas
 anyviz_template.layout.plot_bgcolor = '#FFFFFF'
 anyviz_template.layout.paper_bgcolor = '#FFFFFF'
 
-# 间距
+# Margins
 anyviz_template.layout.margin = dict(t=40, r=30, b=50, l=60)
 
-# 图例
+# Legend
 anyviz_template.layout.legend = dict(
     font=dict(size=10, color='#555555'),
     orientation='h',
@@ -49,12 +49,12 @@ anyviz_template.layout.legend = dict(
     x=1
 )
 
-# 注册模板
+# Register
 pio.templates['anyviz'] = anyviz_template
 pio.templates.default = 'anyviz'
 ```
 
-### 折线图
+### Line
 ```python
 fig = go.Figure()
 
@@ -94,7 +94,7 @@ fig.update_yaxes(
 )
 ```
 
-### 柱状图
+### Bar
 ```python
 fig.add_trace(go.Bar(
     x=categories,
@@ -110,7 +110,7 @@ fig.add_trace(go.Bar(
 ))
 ```
 
-### 热力图
+### Heatmap
 ```python
 fig.add_trace(go.Heatmap(
     z=values,
@@ -127,9 +127,8 @@ fig.add_trace(go.Heatmap(
 ))
 ```
 
-## 默认
-
-- 渲染器：Jupyter `notebook`；脚本 `browser`。
-- Hover 统一 `%{x}<br>%{y:.1f}`；信息也须键盘可达。
-- transition 500ms；低动态模式关闭。
-- 响应式：`config={'responsive': True}`。
+## Defaults
+- Renderer: Jupyter -> `notebook`; script -> `browser`.
+- Hover: `%{x}<br>%{y:.1f}`; info MUST stay keyboard-accessible.
+- Transition: `500ms`; off in reduced motion.
+- Responsive: `config={'responsive': True}`.

@@ -1,84 +1,61 @@
-# 色彩、透明度与渐变规则
+# Color, Opacity & Gradients
 
-以 `default.json`、`visual-craft.json` 与 `chart-proportions.json` 为真值；先按数据类型选色板，再落实 **90/8/2 克制预算**、**CIELAB 灰度明度阶差（`ΔL* ≥ 6.5`）**、**Viénot 色盲可分度**与**透明度/渐变白黑名单**。所有主题色板由 `scripts/check_aesthetics_math.py` 数学验算。
+Truth: `default.json`, `visual-craft.json`, `chart-proportions.json`. Pick scale by data -> enforce **90/8/2 restraint**, **CIELAB `ΔL* >= 6.5`**, **Viénot CVD**, and **opacity/gradient rules**. Math gate: `scripts/check_aesthetics_math.py`.
 
-## 选色
+## Scales
 
-| 数据 | 色板 | 条件 |
+| Data | Scale | Rule |
 |---|---|---|
-| 分类 | `categorical` | 无顺序；单图 ≤7 类，硬上限 10 |
-| 顺序 | `sequential` | 有高低；精确、色盲、打印优先 Viridis |
-| 发散 | `diverging` | 围绕 0、均值或目标双向变化 |
-| 高亮 | `highlight` | 目标、预警、基准、焦点 |
+| Categorical | `categorical` | Unordered; `<= 7` optimal, hard cap `10` |
+| Sequential | `sequential` | Low->high; Viridis for precision/CVD/print |
+| Diverging | `diverging` | Bidirectional around `0`/mean/target |
+| Highlight | `highlight` | Target, warning, benchmark, focus |
 
-- 饼/环图 ≤5 色；高饱和色 ≤3 种/图。
-- 类别 >10：保留前 8–9 类并合并“其他”；有层级时用同色相明度梯度；必须保留时叠加线型、点型或纹理。总数仍应 ≤12，否则分组或小倍数。
-- 顺序色板至少 5 级；禁止彩虹色板。
+- Pie/donut `<= 5`; high-sat `<= 3`/chart; sequential `>= 5` steps; FORBID rainbow.
+- `> 10` categories: top `8–9` + "Other", single-hue luminance if hierarchical, or dual-encode dash/marker/pattern (`<= 12` max, else group/small multiples).
 
-## 语义与无障碍
+## Semantics & A11y
 
-| 语义 | 颜色 |
+Blue=primary/stable; Green=growth/target; Red/Orange=drop/loss/alert; Gray=neutral/ref/Other; Purple=special/highlight.
+- NEVER red/green or blue/yellow alone -> pair symbols/shapes/dashes/labels/patterns.
+- Text `>= 4.5:1`; large text & marks `>= 3:1`; NEVER light yellow on white; NEVER blue on small text; MUST survive grayscale.
+
+## NL Mapping
+
+| Prompt | Change |
 |---|---|
-| 主数据、稳定 | 蓝 |
-| 增长、达标 | 绿 |
-| 下降、亏损、警告 | 红/橙 |
-| 中性、参考、“其他” | 灰 |
-| 特殊、高亮 | 紫 |
+| Vibrant | Sat `×1.3`; multi-hue sequential |
+| Muted | Sat `×0.7`; lightness `+10%` |
+| Dark | Bg `#1A1A1A`; text `#E8E8E8`; data lightness `+15%` |
+| Brand color | `categorical[0]` = brand; generate harmonious peers |
+| Warm / cool | Hue `0–60°` / `180–270°` |
+| Higher contrast | Adjacent hue `>= 30°` |
+| Soft | Adjacent hue `<= 15°`; lower sat |
+| Highlight `X` | `X` = `highlight.primary`; others `opacity 0.3` |
 
-- 不以红/绿或蓝/黄作为唯一区分；叠加符号、形状、线型、标签或纹理。
-- 文本/背景 ≥4.5:1；大字与数据元素/背景 ≥3:1。
-- 白底不用浅黄；小字不用蓝色。
-- 灰度输出仍须可分辨。
+## Brand Expansion
 
-## 自然语言映射
+Rotate hue ONLY (keep S/L steady); verify contrast & CVD: Analogous `±30°` (related/hierarchical); Complementary `180°` (opt `±90°`, opposition); Triadic `±120°` (3 equal). Example `#4269d0` -> `#F5A623`, `#A463F2`, `#6CC5B0`.
 
-| 指令 | 调整 |
-|---|---|
-| 活泼/鲜艳 | 饱和度 ×1.3；顺序色改多色相 |
-| 素雅/低调 | 饱和度 ×0.7；亮度 +10% |
-| 深色 | 背景 `#1A1A1A`；文字 `#E8E8E8`；数据色亮度 +15% |
-| 公司品牌色 | `categorical[0]` = 品牌色；其余生成协调色 |
-| 暖色/冷色 | 色相限制 0–60° / 180–270° |
-| 对比更强 | 相邻色相差 ≥30° |
-| 柔和 | 相邻色相差 ≤15°；降低饱和度 |
-| 突出 X | X 用 `highlight.primary`；其他 opacity 0.3 |
+## Opacity, Shadow & Gradients (Spec: `visual-craft.md`)
 
-## 品牌色扩展
-
-只变色相，尽量保持饱和度与亮度一致；生成后验证对比度和色盲可读性。
-
-| 方案 | 角度 | 用途 |
-|---|---|---|
-| 类比 | ±30° | 相近、递进、层级数据 |
-| 互补 | 180°；可加 ±90° | 强对比、两级对立 |
-| 三分 | ±120° | 三类等权对比 |
-
-品牌蓝 `#4269d0` 示例：橙 `#F5A623`、紫 `#A463F2`、青 `#6CC5B0`。
-
-## 透明度、阴影与渐变色控制（完整规范见 `visual-craft.md`）
-
-| 场景 | 建议 opacity | 规则 |
+| Context | Opacity | Rule |
 |---|---:|---|
-| 暗底网格 / 背面全息点阵 | `0.06–0.12` | 极微退隐，绝不抢数据主信号 |
-| 暗底玻璃面板隔缝 | `0.10–0.16` | 严禁 `alpha = 1.0` 刺眼亮彩框 |
-| 单层面积 / 95% 置信带 | `0.12–0.20` | 面积渐变仅允许顶 `0.22` → 底 `0.0` 单色淡出 |
-| 退隐非焦点系列 | `0.18–0.30` | 突出焦点时统一退隐背景数据 |
-| 散点 / 桑基流向带 | `0.45–0.75` | 高密度散点（`n > 500`）降至 `0.30–0.45` |
-| 3D 纯光长彗尾 | `pow(u, 2.8)` | 尾端归零消散，静息态不画静态铁丝轨道 |
+| Dark grid / back holo dots | `0.06–0.12` | Ultra-subtle; NEVER compete w/ data |
+| Dark glass hairlines | `0.10–0.16` | FORBID `alpha = 1.0` neon borders |
+| Single area / 95% CI | `0.12–0.20` | Area fade ONLY top `0.22` -> bottom `0.0` |
+| Non-focus series | `0.18–0.30` | Uniform background fade |
+| Scatter / Sankey ribbons | `0.45–0.75` | Dense scatter (`n > 500`) -> `0.30–0.45` |
+| 3D pure-light comet tails | `pow(u, 2.8)` | Decay to 0; NO static wire tracks |
 
-- 同区域半透明填充叠加 ≤ 2 层，避免混色发脏；文字对比度按叠加后的最终合成底色验算 `≥ 4.5:1`。
-- **渐变色红线**：仅允许功能性面积淡出、单调连续/发散色带、3D 球面光照与光尾衰减；**严禁**装饰性紫蓝 KPI 卡片渐变、浅色报表的深蓝渐变横幅、柱体多色渐变及 Rainbow/Jet 彩虹渐变。
-- **阴影红线**：学术论文与经营报表严格 `box-shadow: none`；深色大屏严禁黑投影（改用凹槽明度差 + `inset 0 1px 0` 顶边微光棱）；现代网页仅 Tooltip/Modal 瞬态浮层允许极轻双层影。
+- Stack `<= 2` translucent fills; verify composited text contrast `>= 4.5:1`.
+- **Gradient redline:** ONLY functional area fade, monotonic ramps, 3D sphere lighting, light-tail decay. FORBID purple-blue KPI card gradients, dark-blue banners on light reports, multi-hue bar gradients, Rainbow/Jet.
+- **Shadow redline:** Academic & reports `box-shadow: none`; dark wallboards FORBID black drop shadows (recessed luminance + `inset 0 1px 0` top rim); modern web allows ultra-light dual shadow on Tooltip/Modal ONLY.
 
-## 深色暗光学主题（90 / 8 / 2 预算，真值见 `themes/dashboard.json`）
+## Dark Optical Theme (90/8/2; Truth: `themes/dashboard.json`)
 
-| 元素 | 值 |
-|---|---|
-| 页面 / 图表 / 凹槽 | `#030811` / `#07111E` / `#050C17` |
-| 主 / 次 / 三级 / 弱文字 | `#E6F2FA` / `#9BB6CC` / `#7A98B0` / `#607D96` |
-| 网格 / 玻璃隔缝 | `rgba(148, 210, 245, 0.08)` / `rgba(148, 210, 245, 0.13)` |
-| 90% 主单色阶（ObsidianIce） | `#0A1B2E` → `#3589B8` → `#B8EAFF` |
-| 8% 主信号 / 2% 保留告警 | `#4BE3FF`（冰青）/ `#F43F5E`（炽红）· `#E5A229`（琥珀） |
-
-- 调整明暗时**基于感知亮度（CIELAB `L*` / OKLCH）与实测 WCAG 对比度**，而非简单的 HSL `Lightness +15%`（同 HSL 明度的黄与蓝感知亮度差超过 3 倍）。
-- 再验主文字 `≥ 7.0:1`、次文字 `≥ 4.5:1`、数据图形 `≥ 3.0:1`，以及灰度 `ΔL* ≥ 6.5` 与 Viénot 色盲距离达标。
+- Page / Chart / Well: `#030811` / `#07111E` / `#050C17`
+- Text (Pri/Sec/Ter/Muted): `#E6F2FA` / `#9BB6CC` / `#7A98B0` / `#607D96`
+- Grid / Glass seam: `rgba(148, 210, 245, 0.08)` / `rgba(148, 210, 245, 0.13)`
+- 90% ObsidianIce: `#0A1B2E` -> `#3589B8` -> `#B8EAFF`; 8% Signal: `#4BE3FF`; 2% Alert: `#F43F5E` · `#E5A229`
+- Tune via CIELAB `L*` / OKLCH + WCAG, NEVER naive HSL `Lightness +15%` (`> 3×` yellow/blue gap). Re-verify: primary `>= 7.0:1`, secondary `>= 4.5:1`, marks `>= 3.0:1`, `ΔL* >= 6.5`, Viénot CVD.

@@ -1,16 +1,14 @@
-# 热力图（Heatmap）
+# Heatmap
 
-## 用途
-- 二维矩阵数据的密度/强度展示
-- 相关性矩阵
-- 时间 × 类别的交叉分析
-- 建议行列数：5-30 × 5-30
+## Use
+- 2D matrix density/intensity; correlation matrices; time × category cross-tabs
+- Size: 5-30 × 5-30
 
-## 数据
+## Data
 ```json
 {
-  "x_labels": ["周一", "周二", "周三", "周四", "周五"],
-  "y_labels": ["0-6点", "6-12点", "12-18点", "18-24点"],
+  "x_labels": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+  "y_labels": ["0-6h", "6-12h", "12-18h", "18-24h"],
   "values": [
     [12, 18, 22, 15, 10],
     [35, 42, 48, 38, 30],
@@ -20,31 +18,23 @@
 }
 ```
 
-## 参数
+## Params
 ```json
 {
-  "color": {
-    "sequential": { "name": "Blues" }
-  },
-  "annotation": {
-    "tooltip_font_size": 11
-  }
+  "color": { "sequential": { "name": "Blues" } },
+  "annotation": { "tooltip_font_size": 11 }
 }
 ```
 
-## 规则
+## Rules
+- **Palette**: default single-hue `Blues`; scientific data prefer `Viridis`
+- **Grid**: 0.5px white separators between cells
+- **Labels**: optional in-cell value (9px); white text on dark cells
+- **Missing**: distinct neutral color (e.g. `#EEEEEE`)
+- **Order**: cluster or sort rows/cols when NO natural order exists
+- **A11y**: prefer `Viridis` (monotonic luminance, colorblind-safe); in-cell numbers as redundant cue (NEVER shade ONLY)
 
-- **色板**：默认用 Blues 单色相顺序色板；科学数据优先用 Viridis
-- **网格线**：白色细线（0.5px）分隔单元格
-- **标注**：每个单元格内可标注数值（字号 9px），深色单元格用白色文字
-- **缺失值**：用明显的区分色（如 #EEEEEE）标注
-- **行列排序**：若没有自然顺序，用聚类或排序以揭示模式
-- **无障碍**：顺序色板优先 Viridis（明度单调，色盲可读）；单元格内标注数值作为颜色的冗余编码，不让读者仅靠色深判断
-
-## 变体
-
-- **相关系数热力图（Correlation Matrix）**：对称矩阵，用 diverging 色板（中心 #F5F5F5 对应 0），展示变量两两相关性，对角线为 1
-
-- **日历热力图（Calendar Heatmap）**：按日期网格排布的特例，详见 `calendar-heatmap.md`，适合展示一年内的每日数值
-
-- **聚类热力图（Clustered Heatmap）**：行列两侧附树形图（dendrogram），按相似度重排行列，揭示数据块状结构
+## Variants
+- **Correlation Matrix**: symmetric, `diverging` palette (center `#F5F5F5` = 0), pairwise r, diagonal = 1
+- **Calendar Heatmap**: date-grid variant (`calendar-heatmap.md`) for daily values over 1 yr
+- **Clustered Heatmap**: row/col dendrograms + similarity reordering to expose blocks

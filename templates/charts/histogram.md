@@ -1,12 +1,10 @@
-# 直方图（Histogram）
+# Histogram
 
-## 用途
-- 单个数值变量的分布形态
-- 识别数据的偏度、峰度、多峰等特征
-- 检测数据的正态性和异常分布
-- 最佳数据点：100-100,000；箱数：Sturges 公式或 Freedman-Diaconis 规则
+## Use
+- Single numeric variable distribution; skew, kurtosis, multimodality, normality, anomalies
+- Points: 100-100,000; bins via Sturges or Freedman-Diaconis
 
-## 数据
+## Data
 ```json
 {
   "values": [45, 52, 48, 55, 50, 62, 58, 60, 49, 95, 51, 54, 57, 61, 59],
@@ -15,8 +13,7 @@
 }
 ```
 
-## 参数
-
+## Params
 ```json
 {
   "histogram": {
@@ -31,19 +28,15 @@
 }
 ```
 
-## 规则
+## Rules
+- **Bins**: default Sturges `k = ⌈log₂(n) + 1⌉`; `n > 10,000` -> Freedman-Diaconis to avoid over-merging
+- **Bars**: fill `#4269d0`, opacity 0.8; 0.5px white border separating bins
+- **X continuity**: equal-width bins, NO gaps (continuous scale vs categorical bar)
+- **KDE overlay**: optional density curve (`#ff725c`, 1.5px, opacity 0.7)
+- **Y label**: MUST specify count (frequency) or % (relative frequency)
+- **A11y**: NEVER color ONLY for bars vs curve; label "Histogram" & "Density" in legend; dashed strokes for multi-group
 
-- **箱数选择**：默认 Sturges 公式 k = ⌈log₂(n) + 1⌉；数据点 > 10,000 用 Freedman-Diaconis 规则避免过度合并
-- **柱体颜色与边界**：填充色 #4269d0，opacity 0.8；白色细边框 0.5px 分隔各箱，增强可读性
-- **X 轴连续性**：所有箱等宽且相邻无间隙，强调值的连续性（不同于分类柱状图）
-- **密度曲线**：可选叠加核密度估计曲线（#ff725c，线宽 1.5px，opacity 0.7），帮助识别分布形态
-- **Y 轴标签**：显示频数或频率（百分比），清晰标注 Y 轴含义以避免混淆
-- **无障碍**：仅用颜色区分填充与曲线不足，应在图例明确标注「直方图」与「密度曲线」，若有多组需用虚线区分
-
-## 变体
-
-- **密度直方图（Density Histogram）**：Y 轴改为密度而非频数，面积积分为 1，便于与概率论结合
-
-- **双变量直方图（2D Histogram / Heatmap Histogram）**：两个数值变量的联合分布，用二维箱体与颜色深度表示密度，类似于热力图
-
-- **金字塔直方图（Population Pyramid）**：两组数据相对排列，一组向左一组向右，常用于人口统计按年龄段和性别展示
+## Variants
+- **Density Histogram**: Y = density (area integrates to 1) for probability work
+- **2D Histogram / Heatmap Histogram**: 2 numeric vars in 2D color-encoded density bins
+- **Population Pyramid**: mirrored left/right histograms for 2 groups (e.g. age × sex)

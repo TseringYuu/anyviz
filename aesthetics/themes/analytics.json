@@ -1,8 +1,8 @@
 {
   "name": "Analytics",
-  "version": "2.0.0",
-  "description": "编辑部财务与经营分析报告主题（FT / Economist 暖纸印刷层次）。摒弃冷灰蓝 SaaS 卡片墙与装饰阴影，以暖白纸张、细线分隔、零基线桥接图与全口径算术勾稽总账为核心。",
-  "use_cases": ["经营报表", "财务复盘", "董事会简报", "数据分析报告", "商业汇报", "PDF报告"],
+  "version": "2.1.0",
+  "description": "Editorial financial & operating report theme (FT / Economist warm-paper hierarchy): zero cool-gray SaaS card walls or decorative shadows; warm ivory paper, hairline dividers, zero-baseline bridge charts, and fully reconciled ledgers.",
+  "use_cases": ["operating reports", "financial reviews", "board briefings", "data analysis reports", "business presentations", "PDF reports"],
 
   "color": {
     "categorical": {

@@ -20,6 +20,7 @@ module.exports = {
     pageDesignLoop: path.join(root, 'guides/page-design-loop.md'),
     operatingReport: path.join(root, 'guides/operating-report.md'),
     monitoringWallboard: path.join(root, 'guides/monitoring-wallboard.md'),
+    digitalTwin: path.join(root, 'guides/digital-twin.md'),
     wallboardSvgMaterials: path.join(root, 'guides/wallboard-svg-materials.md'),
     deliveryExamples: path.join(root, 'guides/delivery-examples.md'),
     chartSelection: path.join(root, 'guides/chart-selection.md'),
@@ -31,6 +32,7 @@ module.exports = {
     accessibility: path.join(root, 'guides/accessibility.md'),
   },
   defaultTheme: () => readJson('aesthetics/default.json'),
+  digitalTwinSpec: () => readJson('aesthetics/digital-twin.json'),
   themes: {
     modern: () => readJson('aesthetics/themes/modern.json'),
     analytics: () => readJson('aesthetics/themes/analytics.json'),

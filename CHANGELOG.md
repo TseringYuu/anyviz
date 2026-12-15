@@ -10,6 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-15
+
+### Added 新增
+
+- **Full 3D Digital Twin specification & cross-engine adapters**: Added `guides/digital-twin.md`, `aesthetics/digital-twin.json` (5 sculpted PBR lighting presets + 3 perceptually uniform ramps), 4 metric scale templates (`templates/twin/{equipment-assembly,facility-interior,campus-industrial,city-corridor}.md`), and 6 cross-engine adapters (`adapters/twin/{three-r3f,cesium,babylon,unreal,unity,blender}.md`) plus an explicit **3D model capability advisory** (external GLB/BIM mounting or 2.5D isometric SVG fallback when model 3D capability is limited).
+  新增完整 3D 数字孪生规范与跨引擎适配体系（`guides/digital-twin.md`、`aesthetics/digital-twin.json` 5 套雕塑光比 PBR 配方、L1–L4 四级尺度模板、6 套跨引擎适配器及 3D 模型能力前置提示与外部 GLB/2.5D 降级路径）。
+- **Universal 3D physics, topology, diegetic & lighting laws**: Established domain-agnostic hard rules for Diegetic Data-First telemetry (full-span `>= 65%` bay inlays, volumetric glass fill curtains, matte-clay Gaussian thermal contours), static facility GLB vs dynamic telemetry-driven `InstancedMesh` cargo separation, `Box3` zero-interpenetration/zero-floating physics, end-to-end physical flow topology continuity (`<= 0.15m`, `checkTopology()`), unlabeled silhouette recognizability, single-anchor non-duplication (`registerDiegeticBinding()`), sculpted key-to-fill lighting (`environmentIntensity <= 0.35`, `keyToFillRatio >= 2.4`), and a mandatory 5-point pre-delivery visual & physical self-audit.
+  建立零领域特判的通用 3D 物理与柔和数据律：场景内生柔和数据融合、纯设施 GLB 与动态遥测货物分离、`Box3` 零穿模/零悬空、端到端物理流接口连通（`<= 0.15m`）、无标签轮廓可辨识、一指标一空间落点去重、雕塑光比 PBR 门禁与交付前 5 项像素级自审闭环。
+- **Automated Digital Twin headless Chrome gate (`scripts/twin_gate.py`)**: Added offline verification and 12/12 unit tests (`scripts/test_twin_gate.py`, wired into `npm run validate:twin`) checking GLB loading, `0` collisions/floating/out-of-ground, `0` disconnected flow junctions, `0` duplicated diegetic bindings, sculpted key-to-fill optics, unobstructed 3D viewport, 5 view modes, bidirectional telemetry selection, deterministic `SIMULATED SCENARIO` honesty, and `prefers-reduced-motion`.
+  新增数字孪生离线 Chrome 交付门禁 `scripts/twin_gate.py` 与 12 项单元测试（接入 `npm run validate:twin`）。
+
+### Changed 变更
+
+- **100% English Caveman-compressed skill tree (-49.1% Markdown prompt tokens)**: Translated and Caveman-compressed all 81 runtime skill files (`SKILL.md`, `guides/`, `aesthetics/`, `adapters/`, `templates/`) to concise, zero-fluff English with `0` remaining CJK characters while preserving 100% of core rules, numeric thresholds, code blocks, anchors, and negative constraints; verified with zero-coaching live blind runs across both 2D wallboards and 3D digital twins.
+  将全部 81 份技能与规范文件统一为精炼全英文 Caveman 格式（Markdown 提示词 token 减少 49.1%、0 中文残留、核心规范零丢失），并通过 2D 电网大屏与 3D 物流数字孪生双盲实测零回退验证。
+- **README & Showcase upgrade**: Added the Same-GLB Automated Logistics & Fulfillment Hub 3D Digital Twin Before/After comparison (`assets/before-after-logistics-twin.png`) and updated capability tables across `README.md`, `README.en.md`, and `README.zh-CN.md` (38 templates, 13 adapters, 4 2D themes + 5 3D PBR presets).
+  README 与官网新增智慧物流分拣中心同模 3D 数字孪生 Before/After 实测对比及完整数字孪生能力说明。
+
 ## [2.0.0] - 2026-12-11
 
 ### Added 新增

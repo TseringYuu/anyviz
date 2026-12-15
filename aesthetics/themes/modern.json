@@ -1,8 +1,8 @@
 {
   "name": "Modern",
-  "version": "2.0.0",
-  "description": "现代通用主题。前 4 主色经灰度 ΔL* 与 Viénot 色盲模拟校验，克制明快，适合网页嵌入、交互式可视化与产品内嵌图表。",
-  "use_cases": ["网页嵌入", "交互可视化", "产品图表", "社交媒体", "通用场景"],
+  "version": "2.1.0",
+  "description": "Modern general-purpose theme: top-4 colors verified for grayscale ΔL* & Viénot CVD; clean and restrained for web embeds, interactive visuals, and in-product charts.",
+  "use_cases": ["web embeds", "interactive visuals", "product charts", "social media", "general use"],
 
   "color": {
     "categorical": {

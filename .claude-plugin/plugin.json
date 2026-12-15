@@ -1,7 +1,7 @@
 {
   "name": "anyviz",
-  "description": "Data visualization grammar for AI coding agents — routes deliverables across tables, single charts, journal-grade figures, executive operating reports, and 3D command wallboards with automated Chrome geometry, density, and accessibility verification.",
-  "version": "2.0.0",
+  "description": "Data visualization & 3D digital twin grammar for AI coding agents — routes deliverables across tables, single charts, journal-grade figures, executive operating reports, command wallboards, and zero-collision 3D digital twins with automated Chrome geometry, physics, topology, and accessibility verification.",
+  "version": "2.1.0",
   "author": {
     "name": "TseringYuu"
   },
@@ -19,6 +19,8 @@
     "d3",
     "echarts",
     "threejs",
+    "digital-twin",
+    "cesium",
     "matplotlib",
     "plotly",
     "ggplot2",

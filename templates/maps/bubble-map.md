@@ -1,25 +1,22 @@
-# 气泡地图（Bubble Map）
+# Bubble Map
 
-## 用途
-- 离散地理位置上的数值（如城市销售额、门店客流量）
-- 城市级别或多地点的数据对比
-- 最佳数据点：15-100 个
+## Use
+- Discrete geo values (city sales, store traffic); multi-location comparison; optimal `15-100` points.
 
-## 数据
+## Data
 ```json
 {
   "points": [
-    { "id": "BJ", "name": "北京", "lon": 116.4, "lat": 39.9, "value": 45000, "category": "一线城市" },
-    { "id": "SH", "name": "上海", "lon": 121.5, "lat": 31.2, "value": 52000, "category": "一线城市" },
-    { "id": "CS", "name": "长沙", "lon": 112.9, "lat": 28.2, "value": 8500, "category": "二线城市" }
+    { "id": "BJ", "name": "Beijing", "lon": 116.4, "lat": 39.9, "value": 45000, "category": "Tier 1" },
+    { "id": "SH", "name": "Shanghai", "lon": 121.5, "lat": 31.2, "value": 52000, "category": "Tier 1" },
+    { "id": "CS", "name": "Changsha", "lon": 112.9, "lat": 28.2, "value": 8500, "category": "Tier 2" }
   ],
   "value_range": { "min": 1000, "max": 52000 },
-  "categories": ["一线城市", "二线城市"]
+  "categories": ["Tier 1", "Tier 2"]
 }
 ```
 
-## 参数
-
+## Parameters
 ```json
 {
   "bubble": {
@@ -49,21 +46,12 @@
 }
 ```
 
-## 规则
+## Rules
+- **Size & color**: `sqrt` scale (`area ∝ value`), `r=6.0-40.0px` (NEVER linear radius). Single `#4269d0` (`opacity: 0.7`); multi -> categorical (`#4269d0`, `#3ca951`, `#ff725c`, ..., `opacity: 0.65`).
+- **Basemap & overlap**: `#F0F0F0` bg + `#D0D0D0` `0.8px` borders (low weight). Sort ascending by size, layer smaller bubbles on top so high-value bubbles stay visible.
+- **Labels & a11y**: label top 25% (`threshold_percentile: 0.75`), `10px`, `8px` offset; multi-category MUST include legend + colorblind cue (shape/texture).
 
-- **气泡大小映射**：用平方根缩放（面积 ∝ value），范围 6.0px~40.0px；避免用面积比例造成的视觉膨胀
-- **气泡颜色**：
-   - 单色：#4269d0, opacity 0.7
-   - 多类别：按 categorical 色板 (#4269d0 #3ca951 #ff725c ...)
-- **底图设计**：浅灰 #F0F0F0 背景 + 浅色边界 #D0D0D0（0.8px），不抢夺数据视觉权重
-- **重叠处理**：绘制顺序按气泡大小升序，小气泡在上，确保高值气泡可见
-- **数据标注**：前 25% 高值气泡（百分位 75）旁标注城市名称，字号 10px，距离气泡 8px
-- **颜色无障碍**：多类别时附加图例和色盲提示（配合形状或纹理区分）
-
-## 变体
-
-- **符号地图（Symbol Map）**：气泡改为方形/菱形/三角形等几何符号，适合强调类别而非连续值
-
-- **分级符号地图（Graduated Symbol）**：结合符号类型和大小表示两个分类变量，形成二维编码
-
-- **点密度图（Dot Density Map）**：将数值转换为点群，每个点代表固定数量（如 100 个用户），适合展示空间分布密度
+## Variants
+- **Symbol Map**: geometric symbols (square/diamond/triangle) for categories over continuous values.
+- **Graduated Symbol**: symbol type + size = 2D encoding.
+- **Dot Density**: 1 dot = fixed count (e.g., `100` users) for spatial density.

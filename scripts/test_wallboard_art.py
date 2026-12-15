@@ -40,9 +40,9 @@ class WallboardArt(unittest.TestCase):
             self.mutate(lambda x: x['composition'].update(attention_surfaces=2))
         routing = (ROOT / 'SKILL.md').read_text()
         before_theme, theme_and_later = routing.split('### 2.', 1)
-        for token in ('monitoring-wallboard.md', '常规读法', '系统证据', '反例', '静止帧'):
+        for token in ('monitoring-wallboard.md', 'conventional reading', 'system evidence', 'counterexample', 'reduced-motion'):
             self.assertIn(token, before_theme)
-        theme_row, = (row for row in theme_and_later.splitlines() if row.startswith('| 值守大屏'))
+        theme_row, = (row for row in theme_and_later.splitlines() if row.startswith('| Monitoring wallboard'))
         self.assertIn('`dashboard`', theme_row)
         self.assertNotIn('umbra', theme_row)
         guide = (ROOT / 'guides/monitoring-wallboard.md').read_text()

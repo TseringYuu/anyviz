@@ -1,27 +1,24 @@
-# 矩阵散点图（Scatter Plot Matrix / SPLOM）
+# Scatter Plot Matrix (SPLOM)
 
-## 用途
-- 多个数值变量两两之间的关系探索
-- 发现变量间相关性和聚类结构
-- 对角线展示各变量的单变量分布
-- 最佳变量数：3-8 个；数据点 50-5,000
+## Use
+- Pairwise numeric relationships; correlations & clusters; diagonal = univariate distributions
+- Vars: 3-8; points: 50-5,000
 
-## 数据
+## Data
 ```json
 {
-  "variables": ["销售额", "市场占有率", "客户满意度", "成本"],
+  "variables": ["Revenue", "Market Share", "CSAT", "Cost"],
   "records": [
-    { "销售额": 85000, "市场占有率": 45, "客户满意度": 8.5, "成本": 32000 },
-    { "销售额": 62000, "市场占有率": 32, "客户满意度": 7.2, "成本": 28000 },
-    { "销售额": 95000, "市场占有率": 52, "客户满意度": 9.1, "成本": 38000 }
+    { "Revenue": 85000, "Market Share": 45, "CSAT": 8.5, "Cost": 32000 },
+    { "Revenue": 62000, "Market Share": 32, "CSAT": 7.2, "Cost": 28000 },
+    { "Revenue": 95000, "Market Share": 52, "CSAT": 9.1, "Cost": 38000 }
   ],
-  "categories": ["地区"],
-  "values": ["华东", "华南", "华北"]
+  "categories": ["Region"],
+  "values": ["East", "South", "North"]
 }
 ```
 
-## 参数
-
+## Params
 ```json
 {
   "splom": {
@@ -43,17 +40,14 @@
 }
 ```
 
-## 规则
+## Rules
+- **Diagonal (`[i,i]`)**: var `i` histogram (`bar_width_ratio` 0.6) or KDE (`#4269d0`, opacity 0.8), aligned w/ scatter axes
+- **Off-diagonal**: `categorical` color by group; r 3.5px, opacity 0.65, 1.0px `#FFFFFF` stroke
+- **Symmetry/r**: upper = scatter + trend; lower = correlation heatmap or mirrored scatter; `r` text 9px centered
+- **Trend/highlight**: `|r| > 0.3` -> auto trend (`#ff725c`, 1.2px, dash `[6,3]`, opacity 0.5); light-blue tint on high-r cells
+- **Axes/ticks**: row/col labels 10px at outer edges; cell X/Y ticks 8px on outer borders ONLY
+- **A11y**: color (group) + optional shapes (triangle/circle/square) + hover tooltip (exact coords + `r`)
 
-- **对角线设计**：对角线单元格（[i,i]）显示第 i 个变量的分布，可用直方图（条形宽度比 0.6）或密度曲线（#4269d0, 0.8 opacity），与散点图无缝对齐
-- **非对角线散点**：用 categorical 色板按分类变量着色；点半径 3.5px，opacity 0.65，白描边 1.0px，避免过度绘制
-- **对称填充与相关系数**：上三角放散点图+趋势线，下三角放相关系数热力图或放置同样的散点；相关系数文本 9px，位于单元格中心
-- **趋势线与关联性**：若两变量相关性明显（|r| > 0.3），自动绘制趋势线（#ff725c, 1.2px, dash [6,3], opacity 0.5）；高相关单元格用浅蓝背景突出
-- **坐标轴与刻度**：行列标签字号 10px，位置在矩阵边缘；每个小图的 X/Y 刻度标签 8px，仅在矩阵外侧显示，减少重复
-- **无障碍**：颜色（按分类）+ 形状（可选小形状区分类别如三角/圆/方形）+ 交互提示（悬停显示具体坐标值和相关系数）
-
-## 变体
-
-- **相关系数矩阵（Correlation Heatmap SPLOM）**：用热力图替代下三角，展示所有变量对的 Pearson/Spearman 相关系数，用色深表示强弱关系
-
-- **混合 SPLOM（Mixed SPLOM）**：上三角为散点+趋势线，下三角为相关系数数值或热力图，对角线为分布；提供完整的关联性和分布双重视图
+## Variants
+- **Correlation Heatmap SPLOM**: lower triangle = Pearson/Spearman correlation heatmap encoding strength by shade
+- **Mixed SPLOM**: upper = scatter + trend, lower = r/heatmap, diagonal = distribution

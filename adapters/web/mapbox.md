@@ -1,30 +1,28 @@
-# Mapbox GL JS 适配器
+# Mapbox GL JS Adapter
 
-## 用途
-- 交互 Web 地图、自定义底图、大规模矢量瓦片。
+## Use
+Interactive Web maps, custom basemaps, large vector tiles.
 
-## 映射
+## Mapping
 
-### 底图样式
+### Basemap
 ```javascript
-// 浅色主题（适合数据叠加）
+// Light theme (data overlay)
 map.setStyle('mapbox://styles/mapbox/light-v11');
 
-// 或自定义浅色底图
+// Or custom light basemap
 const customStyle = {
   version: 8,
   sources: { /* ... */ },
   layers: [
-    // 陆地：浅灰 #F5F5F5
-    // 水域：浅蓝 #E8F4FD
-    // 道路：不显示或极浅
+    // Land: #F5F5F5 | Water: #E8F4FD | Roads: hidden or ultra-light
   ]
 };
 ```
 
-### 色板适配
+### Palette
 ```javascript
-// Choropleth: 使用 sequential Blues
+// Choropleth: sequential Blues
 const stops = [
   [minValue, '#F7FBFF'],
   [medianValue, '#6BAED6'],
@@ -41,12 +39,12 @@ map.addLayer({
       ...stops.flat()
     ],
     'fill-opacity': 0.8,
-    'fill-outline-color': '#FFFFFF'  // 边界白色分隔
+    'fill-outline-color': '#FFFFFF'  // white border
   }
 });
 ```
 
-### 气泡地图
+### Bubbles
 ```javascript
 map.addLayer({
   id: 'bubbles',
@@ -66,10 +64,9 @@ map.addLayer({
 });
 ```
 
-### 排版
+### Labels
 ```javascript
-// 地图注记保持轻量，重点在数据
-// 只显示必要的地理名称（大比例尺时）
+// Light labels; focus on data; ONLY essential names at large scale
 map.setLayoutProperty('place-label', 'text-size', [
   'interpolate', ['linear'], ['zoom'],
   0, 10,
@@ -77,9 +74,8 @@ map.setLayoutProperty('place-label', 'text-size', [
 ]);
 ```
 
-## 默认
-
-- 中心按数据范围；`fitBounds`，padding 50px。
-- 默认 Mercator；中国范围 Albers。
-- 仅保留必要缩放控件；支持滚轮与拖拽。
-- 底图/边界优先本地资产；远程失败时保留无瓦片数据层与表格降级。
+## Defaults
+- Fit data bounds via `fitBounds` (padding `50px`).
+- Projection: Mercator default; Albers for China.
+- ONLY essential zoom controls; wheel + drag on.
+- Prefer local basemap/boundaries; remote fail -> tile-free layer + table fallback.

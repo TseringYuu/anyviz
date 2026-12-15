@@ -1,51 +1,35 @@
-# 多图一致性
+# Multi-Chart Consistency
 
-生成前建立共享设计令牌；生成后逐项核验。
+Define shared tokens BEFORE generating; audit AFTER. Defaults: `aesthetics/default.json`.
 
-## 共享令牌
+## Shared Tokens
 
-| 项目 | 规则 |
+| Token | Rule |
 |---|---|
-| 排版 | 同角色同规格：H1 16/600、H2 13/400、H3 11/400、H4/H5 10/400、H6 9/400 |
-| 标题 | 按完整画布居中；同排标题基线一致 |
-| 实体颜色 | 先建 `entity: color` 映射；跨图复用 |
-| 间距 | 同边距、卡片 padding、图间距、标题/图例安全带 |
-| 线点 | 同角色同线宽、dash、点型、透明度 |
-| 数值 | 同单位、小数位、百分比、日期、千分位 |
-| 标注 | 同字体、颜色、引线、高亮与 Tooltip |
-| 交互 | 同延迟、动画、筛选、缩放、高亮、禁用语义 |
+| Type | Role parity: H1 16/600, H2 13/400, H3 11/400, H4/H5 10/400, H6 9/400 |
+| Titles | Canvas-centered; aligned baseline across row |
+| Entity color | Pre-build `entity: color` map; reuse across charts |
+| Spacing | Identical margins, card padding, gaps, aspect logic, title/legend clearance |
+| Marks | Same role -> same stroke width, dash, marker, opacity |
+| Numbers | Identical units, decimals, `%`, dates, thousands separators |
+| Annotations | Same font, color, leaders, highlight & tooltip |
+| Interaction | Same delay, motion, filter, zoom, highlight, disabled feedback |
 
-默认值以 `aesthetics/default.json` 为准。图例间距：标题到图例 ≥16px；图例到绘图区 ≥20px，出版 ≥24px。紧裁切导出后补齐不对称留白。
+Legend clearance: title->legend `>= 16px`; legend->plot `>= 20px` (`>= 24px` publication). Tight-crop exports MUST pad asymmetric whitespace back to optical center.
 
-## 图表语义
+## Chart Semantics
 
-相同数据角色保持相同图表类型。仅当数据角色、单位或分析意图不同且标题/说明能解释时混用；一份报告通常不超过 2–3 种主图类型。
+Same data role -> same chart type. Mix ONLY when role/unit/intent differs AND title/note explains why (`<= 2–3` primary types/report). Allowed: bar revenue + line margin; bar monthly + area cumulative. FORBID switching chart type for decoration.
 
-允许示例：销售额用柱状，利润率用折线；月度值用柱状，累计值用面积。仅为“好看”换图不允许。
+## Interaction
 
-## 交互
+- Tooltip: unified style/format/delay; reachable via hover, focus, OR click.
+- Highlight: single focus policy; unified non-focus opacity.
+- Click/filter/drill: uniform clickable feedback; document linkage. Zoom: parity across same type (state if unsupported).
+- Motion: unified duration; respect `prefers-reduced-motion`.
+- Keyboard/touch: Tab/Enter/arrows; focus `>= 2px`; touch `>= 44×44px`.
 
-- Tooltip：样式、格式、延迟统一；信息可通过 hover、聚焦或点击获取。
-- 高亮：同一焦点策略；非焦点 opacity 统一。
-- 点击/筛选/钻取：所有可点击元素反馈一致；联动规则写明。
-- 缩放：同类图支持能力一致；不支持时明确。
-- 动画：统一时长；尊重 `prefers-reduced-motion`。
-- 键盘与触摸：Tab/Enter/方向键；焦点 ≥2px；触摸目标 ≥44×44px。
+## Conflict Priority & Audit
 
-## 冲突优先级
-
-1. 用户明确要求。
-2. 图表类型硬约束。
-3. 主题。
-4. `aesthetics/default.json`。
-
-## 核验清单
-
-- 字体角色、标题锚点、卡片基线一致。
-- 同实体同色；同角色同线型/点型。
-- 边距、图间距、宽高逻辑、图例安全带一致。
-- 单位、小数、日期、标签、Tooltip 一致。
-- 同数据角色图表类型稳定；混用理由明确。
-- 联动、筛选、缩放、动画、禁用反馈可预测。
-- 静态导出视觉居中。
-- 独立完成 `guides/accessibility.md` 核验。
+Priority: 1. Explicit user requirement -> 2. Chart-type hard constraint -> 3. Theme -> 4. `aesthetics/default.json`.
+Audit: verify all shared tokens, chart-type justification, optical export centering, AND run `guides/accessibility.md` independently.

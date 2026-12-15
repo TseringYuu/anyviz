@@ -1,8 +1,8 @@
 {
   "name": "Academic",
-  "version": "2.0.0",
-  "description": "学术期刊印刷出版图主题（Nature / Science / IEEE 印刷图版标准）。纯白无网页外壳画布、克制哑光色盲安全印刷色叠加强制线型/点型灰度双编码、零标签撞线与不对称多联图版构图。",
-  "use_cases": ["学术论文", "期刊投稿", "科学研究", "学位论文", "印刷出版"],
+  "version": "2.1.0",
+  "description": "Print publication theme (Nature / Science / IEEE figure standard): pure white frameless canvas, muted CVD-safe print inks + mandatory dash/marker grayscale dual encoding, zero label-curve collisions, asymmetric multi-panel plates.",
+  "use_cases": ["academic papers", "journal submissions", "scientific research", "dissertations", "print publication"],
 
   "color": {
     "categorical": {
@@ -20,7 +20,7 @@
       ]
     },
     "publication_color": {
-      "description": "现代顶刊彩色印刷色板（Okabe-Ito 哑光科学色系），前 4 主色经灰度 ΔL* 与 Viénot 色盲验算通过，且必须叠加线型/点型双编码。",
+      "description": "Modern journal color print palette (muted Okabe-Ito scientific inks); top-4 verified for grayscale ΔL* & Viénot CVD, MUST pair with dash/marker dual encoding.",
       "palette": [
         "#1B4965",
         "#2A9D8F",
@@ -90,7 +90,7 @@
   },
 
   "publication": {
-    "document_context": ["学术论文", "高校研究项目", "研究报告", "装订文档"],
+    "document_context": ["academic papers", "university research", "research reports", "bound documents"],
     "title": {
       "inside_chart": true,
       "anchor": "canvas",
@@ -129,12 +129,12 @@
   },
 
   "line_style_differentiation": {
-    "description": "多系列必须叠加线型与点型差异（实线+实心圆 vs 虚线+空心环），确保黑白打印和色弱阅读 100% 可区分。",
+    "description": "Multi-series MUST dual-encode line style & marker shape (solid + filled circle vs dashed + hollow ring) for 100% B&W print and CVD legibility.",
     "series_styles": [
-      { "series_index": 0, "color": "#1B4965", "dasharray": "", "marker": "filled_circle", "label": "实线+实心" },
-      { "series_index": 1, "color": "#2A9D8F", "dasharray": "5,3", "marker": "hollow_circle", "label": "虚线+空心" },
-      { "series_index": 2, "color": "#C8553D", "dasharray": "2,2", "marker": "open_diamond", "label": "点线+空心菱形" },
-      { "series_index": 3, "color": "#64748B", "dasharray": "7,3,2,3", "marker": "filled_square", "label": "点划线+方点" }
+      { "series_index": 0, "color": "#1B4965", "dasharray": "", "marker": "filled_circle", "label": "solid + filled" },
+      { "series_index": 1, "color": "#2A9D8F", "dasharray": "5,3", "marker": "hollow_circle", "label": "dashed + hollow" },
+      { "series_index": 2, "color": "#C8553D", "dasharray": "2,2", "marker": "open_diamond", "label": "dotted + hollow diamond" },
+      { "series_index": 3, "color": "#64748B", "dasharray": "7,3,2,3", "marker": "filled_square", "label": "dash-dot + filled square" }
     ]
   }
 }

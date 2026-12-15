@@ -1,87 +1,47 @@
-# 排版规则
+# Typography Rules
 
-以 `default.json` 为真值。保持角色层级、数字格式、标签可读性与跨平台字体一致。
+Truth: `default.json`. Maintain role hierarchy, numeric formatting, label legibility, and cross-platform font parity.
 
-## 基线
+## Baseline & NL Mapping
 
-| 角色 | 字号/字重 | 用途 |
-|---|---|---|
-| H1 | 16px/600 | 主标题 |
-| H2 | 13px/400 | 副标题 |
-| H3 | 11px/400 | 轴标题 |
-| H4 | 10px/400 | 刻度 |
-| H5 | 10px/400 | 图例 |
-| H6 | 9px/400 | 数据标签、脚注、来源 |
+- Roles (step `1–2px`, line-height `1.3`): **H1** `16px/600` main title; **H2** `13px/400` subtitle; **H3** `11px/400` axis title; **H4** `10px/400` ticks; **H5** `10px/400` legend; **H6** `9px/400` data labels/footnotes/source.
+- Screen: sans-serif; print: serif ok; mono: code & numeric tables ONLY. CJK fallbacks: `PingFang SC`, `Microsoft YaHei`, `Noto Sans CJK SC`.
+- Orientation: horizontal titles, Y-axis title preferred horizontal, horizontal legend; rotate crowded X-axis `30–45°`.
+- NL overrides: Larger/smaller -> all `×1.15`/`×0.85`; Prominent title -> H1 `+2px`/700; Compact -> line-height `×0.85`, spacing `×0.8`; Formal/academic -> serif + all `+1px`; Modern/tech -> sans-serif, `-0.02em`.
 
-- 相邻层级差 1–2px；行高 1.3。
-- 屏幕默认无衬线；印刷可用衬线；等宽字体只用于代码和数值表。
-- 中文回退：`PingFang SC`、`Microsoft YaHei`、`Noto Sans CJK SC`。
-- 标题水平；Y 轴标题优先水平；X 轴标签拥挤时旋转 30–45°；图例水平。
+## Numbers
 
-## 自然语言映射
-
-| 指令 | 调整 |
-|---|---|
-| 字体大/小 | 全层级 ×1.15 / ×0.85 |
-| 标题突出 | H1 +2px；字重 700 |
-| 紧凑 | 行高 ×0.85；间距 ×0.8 |
-| 正式/学术 | serif；全层级 +1px |
-| 现代/科技 | sans-serif；字距 `-0.02em` |
-
-## 数字
-
-表格、仪表盘、轴刻度、数据标签使用等宽数字：
+Tabular figures across tables, KPIs, ticks, data labels:
 
 ```css
-/* CSS 示例 */
+/* CSS example */
 .data-label {
-  font-variant-numeric: tabular-nums;  /* 或 font-feature-settings: "tnum"; */
+  font-variant-numeric: tabular-nums;  /* or font-feature-settings: "tnum"; */
 }
 ```
 
-- `≥1,000` 用逗号千分位。
-- 默认数值/百分比 1 位小数；货币 2 位；计数 0 位；比率按需求 2–3 位。同类全图一致。
-- 大数优先可读缩写，不用科学计数法：中文 `万/亿`；国际 `K/M/B`；保留 1–2 位小数。
-- 单位、日期格式、小数位、分隔符跨图一致。
+- `>= 1,000`: comma separator. Decimals: values/`%` `1`, currency `2`, counts `0`, ratios `2–3` (uniform per metric).
+- Large numbers: readable suffixes (`K/M/B`; Chinese locale `10k`/`100M` units), `1–2` decimals — NO scientific notation. Match units/dates/decimals/separators across charts.
 
-## 标签防重叠
+## Anti-Overlap (Apply in Order; Stop When Resolved)
 
-按序处理，前项有效即停：
-
-1. 旋转 X 轴标签 30°，必要时 45°；不超过 45°。
-2. 抽稀刻度；保留首、中、末与至少 4–5 个主刻度。
-3. 截断并加 `…`；约 15–20 个西文字符或 7–10 个汉字；Tooltip/表格给全称。
-4. 自由标签 <50 个时用碰撞避让与引线；静态打印避免大量引线。
-5. 直接标注 ≤5；5–10 混合；>10 用图例、交互或小倍数。
-
-自由标签避让参考：
+1. Rotate X-axis `30°` (max `45°`, NEVER `> 45°`).
+2. Thin ticks: keep first, middle, last + `>= 4–5` major.
+3. Truncate `…` (~`15–20` Latin / `7–10` CJK); full string accessible in tooltip/table.
+4. `< 50` free labels -> force collision + leaders (avoid heavy leaders in print).
+5. Direct labels `<= 5`; hybrid `5–10`; `> 10` -> legend/interactive/small multiples.
 
 ```javascript
-// D3 示例（伪代码）
+// D3 example (pseudocode)
 d3.forceSimulation(labels)
   .force("collide", d3.forceCollide(labelWidth/2 + padding))
   .force("x", d3.forceX(label.x))
   .force("y", d3.forceY(label.y))
 ```
 
-| 图表 | 优先处理 |
-|---|---|
-| 柱状 | 旋转/抽稀；长标签改横条 |
-| 折线 | 只标终点/异常点 |
-| 散点 | 碰撞避让或只标异常点 |
-| 饼/环 | 外置标签；仍拥挤则换图 |
-| 面积 | 只标关键时点 |
+By chart: Bar -> rotate/thin or horiz bar; Line -> endpoints/anomalies ONLY; Scatter -> collide or anomalies ONLY; Pie/donut -> external labels or switch chart; Area -> key timestamps ONLY.
 
-## 字重与强调
+## Weights & Verify
 
-- 最多 3 种字重：400 辅助、500 支持、600–700 焦点。
-- 强调优先级：字重、颜色、字号、斜体。通常只用 1–2 种手段。
-- KPI 可用 20px/700；标题与重点 600–700；轴、图例、脚注 400–500。
-- 颜色已编码系列时，不再同时放大字号。
-
-## 检查
-
-- 角色规格、字体回退、数字格式一致。
-- 标签无重叠、无裁切；完整文本可访问。
-- 字重 ≤3；屏幕核心标签建议 ≥11px，任何关键标签 ≥9px。
-- 打印后层级、灰度、对比仍清晰。
+- Weights `<= 3`: `400` aux, `500` support, `600–700` focus. Emphasis priority: weight > color > size > italic (combine `1–2` ONLY). KPI `20px/700`; DO NOT enlarge font if color already encodes series.
+- Verify: zero overlap/clipping, full text accessible, screen core labels `>= 11px` recommended, all critical labels `>= 9px`, print hierarchy/grayscale/contrast intact.

@@ -1,22 +1,20 @@
-# 流向地图（Flow Map）
+# Flow Map
 
-## 用途
-- 起点到终点的流动量（如人口迁徙、贸易流向、物流网络）
-- 揭示空间转移/连接模式
-- 最佳流向数：10-100 条
+## Use
+- Origin-destination flow volumes (migration, trade, logistics); optimal `10-100` flows.
 
-## 数据
+## Data
 ```json
 {
   "flows": [
     {
-      "from": { "id": "110000", "name": "北京", "lon": 116.4, "lat": 39.9 },
-      "to": { "id": "310000", "name": "上海", "lon": 121.5, "lat": 31.2 },
+      "from": { "id": "110000", "name": "Beijing", "lon": 116.4, "lat": 39.9 },
+      "to": { "id": "310000", "name": "Shanghai", "lon": 121.5, "lat": 31.2 },
       "value": 2500
     },
     {
-      "from": { "id": "110000", "name": "北京", "lon": 116.4, "lat": 39.9 },
-      "to": { "id": "440100", "name": "广州", "lon": 113.3, "lat": 23.1 },
+      "from": { "id": "110000", "name": "Beijing", "lon": 116.4, "lat": 39.9 },
+      "to": { "id": "440100", "name": "Guangzhou", "lon": 113.3, "lat": 23.1 },
       "value": 1800
     }
   ],
@@ -24,8 +22,7 @@
 }
 ```
 
-## 参数
-
+## Parameters
 ```json
 {
   "flow_line": {
@@ -52,17 +49,10 @@
 }
 ```
 
-## 规则
+## Rules
+- **Lines**: `sqrt` width $width = base + (value / maxValue)^{0.5} \times (max - base)$ (`2.0-12.0px`); `#4269d0` (`opacity: 0.6`, multi-origin -> categorical); quadratic Bezier $height = distance \times 0.15$.
+- **Arrows, labels & filter**: `6.0px` destination arrow ONLY when `width > 3.0px`; label cities `> 1.5 × median` (`10px`); hide flows `< 5%` (`min_percentage: 0.05`) of `total_flow`.
 
-- **线条宽度映射**：用平方根缩放，$width = base + (value / maxValue)^{0.5} \times (max - base)$，范围 2.0px~12.0px
-- **线条颜色**：默认 #4269d0，opacity 0.6；多来源可用 categorical 色板区分
-- **弧线曲率**：二次贝塞尔曲线，高度与距离成正比（$height = distance \times 0.15$）
-- **方向箭头**：宽度 > 3.0px 的流向线上加 6.0px 箭头，指向终点
-- **节点标注**：高流量节点（> 中位数的 1.5 倍）在旁标注城市名称，字号 10px
-- **流量过滤**：隐藏低于总流量 5% 的线路，减少视觉噪音
-
-## 变体
-
-- **弧线地图（Arc Flow Map）**：简化为纯弧线，取消节点圆圈，强调流向轨迹本身
-
-- **迁徙动画图（Animated Flow）**：线条沿着流向方向移动，用动画长度表示流量大小，适合演讲和探索
+## Variants
+- **Arc Flow**: pure arcs without node circles.
+- **Animated Flow**: moving flow strokes/particles; length = volume.

@@ -1,51 +1,46 @@
-# 页面设计回路 / The page design loop
+# Page Design Loop
 
-**用途：** 为一个具体任务设计一张有主次、能使用、值得细看的页面；不是提供“高级皮肤”。经营报表、监控屏、互动解释页、数据展陈均可走这一条路。数值回答、普通表格、单图、论文图稿不要走。精确、可访问、单位与口径不因美术偏好让步。
+**Use**: build purposeful, hierarchical, usable full pages (reports, monitoring wallboards, interactive explainers, data showcases). **Skip**: direct answers, plain tables, single charts, standalone print figures. Accuracy, accessibility, units, and scope NEVER yield to aesthetics.
 
-## 1. 先写一句读者任务
+## 1. Write 1-Sentence Reader Task
 
-在工作笔记里补完：**「[读者] 在 [屏幕/时机/语言]，要通过 [粒度、时间范围、度量及单位] 判断 [一个决定]，而数据不能说明 [边界]。」** 拿不准就用最小可验证事实；不为了选字体而问用户。给「高级」找一个可见的判据：例如操作员能在读记录前指出哪台设备要查，或展览访客能看出两个区间怎样分合。不要把渲染时间冒充真人辨读时间。
+In working notes: `"[Reader] on [screen/moment/language] uses [grain, window, measures + units] to decide [one decision]; data cannot prove [boundary]."` Use smallest verified fact when uncertain; NEVER ask user to pick fonts. Define observable quality criterion (e.g. operator spots fault asset before reading log); NEVER equate render speed with human comprehension.
 
-## 2. 画两条不同的读路，选一条
+## 2. Sketch 2 Distinct Reading Paths, Pick 1
 
-先不选主题。各用一行列出**第一眼 → 第二眼 → 核实/操作**，以及主画面哪一个空间关系在说数据。再解释两者的取舍。至少有一项**结构**不同：锚点、比较轴、信息揭示顺序或阅读动作。只把同一套模块改成黑/白、左右翻转、换字体，不是新构图。可用小草图，无需向用户展示过程。
+Skip themes first. Write 1 line per option (`first glance -> second glance -> verify/act` + which spatial relation carries data), then compare trade-offs. Options MUST differ **structurally** (anchor, comparison axis, reveal order, or action) — NOT light/dark swap, left-right flip, or font swap.
 
-问这些具体问题，不照抄答案：
-- 阅读者是在**找一个对象**，还是在**比较很多对象**？前者可把证据贴到对象旁，后者先试共享基线、对齐的小图或有序表。把某个对象放大，会丢掉哪些比较？
-- 数据最自然的是时间、地理、阈值、次序、网络还是文字证据？选择与任务有关的平面。没有地理关系不要画地图；只有当前快照不要生成漂亮但虚构的历史。
-- 如果拿掉所有边框、色彩和大数字，第一眼是否仍能发现所问关系？如果退化成一组可互换的组件，调整布局，不要加更多装饰。
+Ask directly:
+- Finding **one entity** or comparing **many**? (One -> attach proof to object; many -> shared baseline, aligned small multiples, or ordered table.)
+- Natural plane = time, geo, threshold, order, network, or text? NO map without geo; NO invented history from single snapshot.
+- Strip borders, colors, giant numbers -> does first glance still reveal target relation? If reduced to interchangeable widgets, fix layout—NOT decoration.
 
-选定一案，写「用 A，因为……；不用 B，因为……；删掉……」。若两个案子同样合理，选更少解释即可读懂的一案。一次只建一份成品。
+Pick 1 (`Use A because...; drop B because...; cut...`). Tie -> pick one needing less explanation. Build ONE final artifact.
 
-**仅数据大屏（含值守）：** 在画两案前先执行[证据覆盖检查](monitoring-wallboard.md#evidence-coverage-before-composition)，不从一组默认 KPI 出发。用同一批真实证据比较常规读法与有题材结构的一案，按[大屏的构图取舍](monitoring-wallboard.md#compose-before-styling)核对反例与第一眼判断；两案同样安全清楚时，优先选题材不可互换的一案。大屏新作或改主构图时，先按[焦点对照试验](monitoring-wallboard.md#focal-composition-trial)实拍两种小样，不必完成两套大屏；局部修正只复测受影响的读法。为选中的一案另画[整墙视觉草图](monitoring-wallboard.md#direct-the-whole-wall)，注明焦点、视觉节奏、空间预算、各区表达为何相同或不同、共同的视觉语法及静动关系。执行[大屏 SVG 素材流程](wallboard-svg-materials.md)，先提炼题材，再制作并实装素材，不能只写装饰建议。超宽或拼接屏另按[超宽大屏分支](monitoring-wallboard.md#explicit-ultrawide-or-multi-panel-walls)保留原生画布。
+**Wallboards ONLY**: run [evidence coverage](monitoring-wallboard.md#evidence-coverage-before-composition) before sketching (NO default KPI wall). Compare conventional reading vs subject-structured plan via [compose before styling](monitoring-wallboard.md#compose-before-styling) (counterexamples + first-glance check); tie -> pick non-interchangeable subject structure. New wall / focal change -> run [focal composition trial](monitoring-wallboard.md#focal-composition-trial) on 2 compact prototypes (local edits retest affected read only). Draft [whole-wall sketch](monitoring-wallboard.md#direct-the-whole-wall) + execute [SVG materials pass](wallboard-svg-materials.md) (extract subject -> build & mount real assets). Ultrawide/multi-panel -> [ultrawide branch](monitoring-wallboard.md#explicit-ultrawide-or-multi-panel-walls).
 
-## 3. 把视觉决定接到数据
+## 3. Bind Visual Decisions to Data
 
-- **主图承担判断，不当壁纸。** 说清数据字段 → 视觉通道 → 单位、基线/分母、范围及缺失呈现。强弱、弧长、纹理、面积、方向等若不是度量，不能暗示它们是风险或变化。类别颜色别伪装成数值刻度。直接标注一项关键比较，避免图例往返。
-- **定一种材质与排版语气，留出主次。** 用受众、实际环境或资料形态解释它：为什么此处需要粗细对照、白底墨线、密排、留白、饱和色或实物纹理？字体、字号与数字对齐服务于判断；用于状态或选中的强调必须忠于事实，大屏可以另用不干扰阅读的气氛元素。可以夜色、明亮、多彩或克制，没有默认赢家。相邻数据用相同语义，装饰不得像另一组测量。
-- **尽量互动只解决一件事。** 用户点一个对象时，哪几个字段必须联动？全局或选中分母是否改变？用同一可核对的状态生成图、正文、读屏替代和出口；无交互比假按钮更好。
-- **按呈现条件设计。** 定好目标视口、远读/近读、语言/书写系统、较小显示、减弱动画和脱网要求。区域化同时关注文字内容和实际绘制的字形；HTML、SVG、Canvas、提示、导出都可能使用不同回退。不要默认把某种字体捆给所有语言。
+- **Hero carries judgment, NOT wallpaper**: declare `field -> visual channel -> unit, baseline/denominator, range, missingness`. Non-data intensity/arc/texture/area/direction MUST NOT imply risk or change; categorical colors NEVER mimic quantitative scales; direct-label key comparisons.
+- **One material & typographic voice with hierarchy**: justify from audience/environment/artifact. State/selection accents MUST reflect fact; optional wallboard atmosphere MUST NOT compete with readings. Dark, light, colorful, or restrained all valid; decoration MUST NOT look like extra measurement.
+- **Focused interaction**: every click/filter solves one job; declare linked fields and global-vs-selected denominator; drive charts, prose, alt text, and export from ONE reconciled state. Zero interaction > fake buttons.
+- **Real viewing conditions**: design for target viewport, distance, script/font glyph fallback (HTML/SVG/Canvas/export can diverge), small screens, `prefers-reduced-motion`, offline needs.
 
-## 4. 实拍而不是想象它看起来怎样
+## 4. Render & Inspect Pixels (NEVER Imagine)
 
-做一个最小真实版本。用同一快照在目标视口和一个窄屏/替代阅读环境渲染，保存真实截图；**打开像素看**。若是交互页，再走一条会改变结论的真实操作或失效路径。对照读屏文字、数值与来源。质量高风险的语言用实际字体/字形检查；字符串、`lang` 或 CSS 声明不是实际选字的证据。无浏览器时给能运行的产物，注明「未实拍，视觉未验证」，不要伪造检查结果。
+Build minimal real render; capture at target viewport + narrow/alternate width; **open actual PNGs**. Interactive pages: execute 1 conclusion-changing action or fault path. Verify screen-reader text, values, provenance, and rendered glyphs (CSS font list != proof). No browser -> deliver runnable build marked `unrendered / visually unverified`; NEVER fake pass.
 
-把画面缩到适合缩略阅读的尺寸，再回到原大，各回答一句：
-1. 第一眼落在哪里，能否靠它答出读者的问题？命中的是内容，还是 logo、装饰或巨大的无名数字？
-2. 首要对比/异常在它自己的位置可否读懂？数据刻度、缺失/来源、选择范围有没有被美术遮住？
-3. 调换题材名称后，这页是否仍完全成立？若是，可能缺少属于这组数据的结构；反之，猎奇的造型有没有让人绕路？
-4. 在窄屏、目标语言、过长标签或已知失效状态，哪些文字被截掉、反差不足、部件重叠、动作无反馈？“高级”不能靠小到读不出的字。
+Check thumbnail AND 1:1 full scale:
+1. Where does first glance land? Answers reader task, or hits logo/ornament/unlabeled giant number?
+2. Lead contrast/anomaly legible in place? Scale, missingness, provenance, scope unobstructed?
+3. Swap topic labels -> page still works identically? If yes, lacks domain structure; conversely, does novelty obscure reading?
+4. Narrow width, target language, long labels, fault states -> any clipping, low contrast, overlap, dead controls?
 
-**仅大屏**再做[整墙实拍评审](monitoring-wallboard.md#verify-the-intended-surface)：先看整体轮廓和焦点，再按原尺寸看边角、拼缝（如有）、每个区域的视觉任务与空间使用，最后看动效与静止态是否保持同一个阅读次序。不要只验边界框或截图缩略图。另记跨区图的拆分反例与实渲染中对形状敏感图元的几何结果；整墙截图通过不能替代局部形状验证。
+**Wallboards ONLY**: run [verify intended surface](monitoring-wallboard.md#verify-the-intended-surface) (overview silhouette -> 1:1 edges/seams/zones -> motion vs reduced-motion order -> local mark geometry + split-span counterexample).
 
-## 5. 只修最要命的一处，再看一眼
+## 5. Fix Worst Defect Only, Re-Inspect
 
-按**数据/状态错误 → 入口判断与阅读顺序 → 细部**排序。记录可定位的观察（“390px 下重复图例挤掉读数”，不是“不够高级”）、改法和同条件复验。最多两次视觉修订；若没有阻断项可以不改，但写出实际看见的证据。仍不合格就保留限制，不要写成通过。工程正确性/安全错误不受这个视觉迭代预算限制。
+Priority: **data/state errors -> entry judgment & reading order -> detail polish**. Log concrete observations (`"390px duplicate legend clips readout"`, NOT `"needs polish"`), fix, and re-verify under identical conditions. Max 2 visual passes (engineering/correctness fixes exempt); if clean, stop with pixel evidence; if still failing, report limitation honestly.
 
-通常只需一条选择理由、截图和一次复验；不把流程清单塞进成品。多人接力、可复现实验或任务要求审计时，可参考 `templates/page-design-receipt.json`，运行 `python3 scripts/check_page_design.py RECEIPT --plan-only` 或 `python3 scripts/check_page_design.py RECEIPT`。脚本能校对结构和图片凭据，不能评价品位、证明某一构图优于另一种，或替人判断数据是否诚实。
-
-监控大屏的可选凭据可加 `wallboard` 字段：`reference_concept` 和 `subject_concept` 对应两案 ID；`source_relation` 是主画面利用的系统事实；`lead_mapping` 引用上面某个映射的 `field`；`counterfactual` 分别记 `input_change`、`expected_change`、`expected_invariant`；`resting_readout` 写下停止变化后仍可见的读数和状态。它登记可复验的假设，不充当审美评分或通过证据。
-
-需要机器检查大屏证据覆盖时，另加 `wallboard_coverage`，结构见[大屏构图笔记](../templates/wallboard-instrument.md#optional-machine-readable-coverage)。没有该字段的旧凭据仍可用；新大屏应完成证据覆盖检查，机器凭据不是强制交付物，也不能替代对计算和画面的实查。
-
-需要机器检查大屏视觉计划与实拍状态时，可另加 `wallboard_design`，见[整墙视觉凭据](../templates/wallboard-instrument.md#optional-machine-readable-wall-design)。这是视觉意图、复评观察和未验项的记录，不能替代看图或用数字判定美感。
+Keep receipt concise (do NOT bloat final deliverable with checklist prose). For handoffs/audits, use `templates/page-design-receipt.json` + `python3 scripts/check_page_design.py RECEIPT [--plan-only]` (verifies structure/evidence, NOT taste or data honesty).
+- Wallboard optional receipt fields: `wallboard` (`reference_concept`, `subject_concept`, `source_relation`, `lead_mapping`, `counterfactual.{input_change,expected_change,expected_invariant}`, `resting_readout`); `wallboard_coverage` ([schema](../templates/wallboard-instrument.md#optional-machine-readable-coverage)); `wallboard_design` ([schema](../templates/wallboard-instrument.md#optional-machine-readable-wall-design)).

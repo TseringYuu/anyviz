@@ -17,16 +17,26 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           registry-url: https://registry.npmjs.org
 
       - name: Validate
         run: npm run validate
 
       - name: Publish anyviz
-        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::notice::NPM_TOKEN secret is not configured; skipping automated npmjs.com publish (publish manually via 'npm publish')."
+            exit 0
+          fi
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "anyviz@${VERSION}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "::notice::anyviz@${VERSION} is already published on npmjs.com; skipping."
+            exit 0
+          fi
+          npm publish --access public
 
   publish-github:
     name: Publish to GitHub Packages
@@ -41,7 +51,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           registry-url: https://npm.pkg.github.com
           scope: "@TseringYuu"
 
@@ -49,9 +59,14 @@ jobs:
         run: npm run validate
 
       - name: Publish @TseringYuu/anyviz
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "@TseringYuu/anyviz@${VERSION}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "::notice::@TseringYuu/anyviz@${VERSION} is already published on GitHub Packages; skipping."
+            exit 0
+          fi
           npm pkg set name="@TseringYuu/anyviz"
           npm pkg delete publishConfig.registry
           npm publish --registry=https://npm.pkg.github.com --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

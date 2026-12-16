@@ -121,6 +121,12 @@ sh anyviz/install.sh
 
 ---
 
+## 社区与友链
+
+- [LINUX DO](https://linux.do) — 新一代综合社区，讨论、分享、共建
+
+---
+
 <p align="center">
   <a href="https://anyviz.aiware.store/">官网</a> ·
   <a href="examples/README.md">示例库</a> ·

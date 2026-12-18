@@ -14,4 +14,4 @@ Open the HTML files directly: those three references use only local assets. No i
 
 [Retail](ecommerce-retail/), [Finance](finance-trading/) and [City geography](city-geo/) remain multi-chart reference compositions. These three load pinned ECharts from its CDN and need network access. Geography additionally uses a local map file. None provides live business observations. The anyviz website's 3D city is a website identity, not a data-processing feature.
 
-[Project overview](../README.md) · [Skill instructions](../SKILL.md)
+[Project overview](../README.md) · [Skill instructions](../skills/anyviz/SKILL.md)

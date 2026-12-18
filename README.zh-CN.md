@@ -81,10 +81,10 @@
 
 | 层次 | 能力说明 |
 | :--- | :--- |
-| **交付物分流** | 先判断最小诚实形态：直接回答、精确表格、单图、学术论文图稿、经营报表、监控大屏或 **3D 数字孪生**（[`SKILL.md`](SKILL.md)）。 |
+| **交付物分流** | 先判断最小诚实形态：直接回答、精确表格、单图、学术论文图稿、经营报表、监控大屏或 **3D 数字孪生**（[`skills/anyviz/SKILL.md`](skills/anyviz/SKILL.md)）。 |
 | **可组合美学基建** | **38** 种模板（20 统计图 · 8 关系图 · 3 地图 · 3 三维图 · **4 套 L1–L4 数字孪生尺度模板**）· **4** 套 2D 主题 + **5** 套 3D PBR 光影配方 · **6** 套顶刊规格预设（`Nature` / `Science` / `Cell` / `IEEE` / `Lancet` / `NeurIPS`）· **13** 个渲染适配器（`D3` / `ECharts` / `Mapbox` / `Three.js/R3F` / `CesiumJS` / `Babylon.js` / `UE5` / `Unity` / `Blender` / `Plotly` / `Matplotlib` / `ggplot2`），拒绝模板锁死。 |
 | **3D 数字孪生能力** | 坚持「第一要务仍是数据可视化」的柔和数据融合（地坪弧/月台全跨度进度条/立库玻璃水位幕墙/CAD 素模热力云图）、纯设施 GLB 与动态遥测货物分离、`Box3` 零穿模/零悬空、端到端物理流接口连通（`<= 0.15m`）、雕塑光比 PBR（`>= 2.4:1`）、一指标一空间落点去重、确定性故障级联推演，并内置 **3D 模型能力前置提醒**（3D 能力较弱时平滑降级外部 GLB 挂载或 2.5D 等轴测平面孪生）。 |
-| **自动化 Chrome 门禁** | 通过 [`scripts/wallboard_gate.py`](scripts/wallboard_gate.py)、[`scripts/publication_gate.py`](scripts/publication_gate.py) 与 [`scripts/twin_gate.py`](scripts/twin_gate.py) 离线拦截：3D 穿模/悬空/接口断头/指标重复挂载/白箱 IBL 冲灰、面积视觉重心偏斜、桑基流带遮挡、表格微条错位、无意义装饰序号及 3D 假拖拽。 |
+| **自动化 Chrome 门禁** | 通过 [`wallboard_gate.py`](skills/anyviz/scripts/wallboard_gate.py)、[`publication_gate.py`](skills/anyviz/scripts/publication_gate.py) 与 [`twin_gate.py`](skills/anyviz/scripts/twin_gate.py) 离线拦截：3D 穿模/悬空/接口断头/指标重复挂载/白箱 IBL 冲灰、面积视觉重心偏斜、桑基流带遮挡、表格微条错位、无意义装饰序号及 3D 假拖拽。 |
 | **精炼英文技能与生产纪律** | 全英文 Caveman 高密度压缩技能树（Markdown 提示词 token 精简 ~49%、核心规范零丢失）、离线零外网单文件交付、WCAG AA 对比度与黑白/色盲双编码安全。 |
 
 ---

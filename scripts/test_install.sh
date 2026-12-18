@@ -53,15 +53,15 @@ printf '%s\n' 'anyviz installer verified'
 
 # Network path tests use a local fixture and a copied installer with its digest
 # pinned to that fixture. Production has no URL or checksum override.
-mkdir -p "$TEST_ROOT/payload/anyviz-fixture" "$TEST_ROOT/bin"
-printf 'verified fixture\n' > "$TEST_ROOT/payload/anyviz-fixture/SKILL.md"
+mkdir -p "$TEST_ROOT/payload/anyviz-fixture/skills/anyviz" "$TEST_ROOT/bin"
+printf 'verified fixture\n' > "$TEST_ROOT/payload/anyviz-fixture/skills/anyviz/SKILL.md"
 tar -czf "$TEST_ROOT/fixture.tar.gz" -C "$TEST_ROOT/payload" anyviz-fixture
 if command -v sha256sum >/dev/null 2>&1; then
   DIGEST="$(sha256sum "$TEST_ROOT/fixture.tar.gz" | awk '{print $1}')"
 else
   DIGEST="$(shasum -a 256 "$TEST_ROOT/fixture.tar.gz" | awk '{print $1}')"
 fi
-EXPECTED_PAYLOAD="$TEST_ROOT/payload/anyviz-fixture"
+EXPECTED_PAYLOAD="$TEST_ROOT/payload/anyviz-fixture/skills/anyviz"
 if [ "${1:-}" = "--download-pinned" ]; then
   SOURCE_COMMIT="$(sed -n 's/^SOURCE_COMMIT="\([0-9a-f]*\)"$/\1/p' "$PROJECT_ROOT/install.sh")"
   curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 \
@@ -79,10 +79,20 @@ if [ "${1:-}" = "--download-pinned" ]; then
   [ -n "$TRUSTED" ] && [ "$ACTUAL" = "$TRUSTED" ] || { echo 'Unexpected reference archive digest' >&2; exit 1; }
   EXPECTED_PAYLOAD="$TEST_ROOT/verified-reference"
   mkdir -p "$EXPECTED_PAYLOAD"
-  # Extract only two known members after verification.
+  # Extract only two known members after verification (supports both skills/anyviz/SKILL.md and legacy root SKILL.md).
+  SKILL_MEMBER="anyviz-$SOURCE_COMMIT/skills/anyviz/SKILL.md"
+  if ! tar -tzf "$TEST_ROOT/fixture.tar.gz" "$SKILL_MEMBER" >/dev/null 2>&1; then
+    SKILL_MEMBER="anyviz-$SOURCE_COMMIT/SKILL.md"
+  fi
   tar -xzf "$TEST_ROOT/fixture.tar.gz" -C "$EXPECTED_PAYLOAD" --strip-components=1 \
-    "anyviz-$SOURCE_COMMIT/SKILL.md" "anyviz-$SOURCE_COMMIT/assets/wordmark.svg"
+    "$SKILL_MEMBER" "anyviz-$SOURCE_COMMIT/assets/wordmark.svg"
+  if [ -f "$EXPECTED_PAYLOAD/skills/anyviz/SKILL.md" ]; then
+    EXPECTED_SKILL_MD="$EXPECTED_PAYLOAD/skills/anyviz/SKILL.md"
+  else
+    EXPECTED_SKILL_MD="$EXPECTED_PAYLOAD/SKILL.md"
+  fi
 else
+  EXPECTED_SKILL_MD="$EXPECTED_PAYLOAD/SKILL.md"
   sed "s/^ARCHIVE_SHA256=.*/ARCHIVE_SHA256=\"$DIGEST\"/" "$PROJECT_ROOT/install.sh" > "$TEST_ROOT/install.sh"
 fi
 cat > "$TEST_ROOT/bin/curl" <<'MOCK'
@@ -108,7 +118,7 @@ NETWORK_HOME="$TEST_ROOT/network-home"
 PATH="$TEST_ROOT/bin:$PATH" TEST_ARCHIVE="$TEST_ROOT/fixture.tar.gz" \
   ANYVIZ_HOME="$NETWORK_HOME" ANYVIZ_SOURCE_DIR= ANYVIZ_DETECT_COMMANDS=0 \
   sh "$TEST_ROOT/install.sh" >/dev/null
-cmp "$EXPECTED_PAYLOAD/SKILL.md" "$NETWORK_HOME/.agents/skills/anyviz/SKILL.md"
+cmp "$EXPECTED_SKILL_MD" "$NETWORK_HOME/.agents/skills/anyviz/SKILL.md"
 if [ "${1:-}" = "--download-pinned" ]; then
   cmp "$EXPECTED_PAYLOAD/assets/wordmark.svg" "$NETWORK_HOME/.agents/skills/anyviz/assets/wordmark.svg"
 fi
@@ -121,7 +131,7 @@ if PATH="$TEST_ROOT/bin:$PATH" TEST_ARCHIVE="$TEST_ROOT/tampered.tar.gz" \
 fi
 grep -q 'archive SHA-256 mismatch' "$TEST_ROOT/failure.log"
 grep -q 'preserve on failure' "$NETWORK_HOME/.agents/skills/anyviz/sentinel"
-cmp "$EXPECTED_PAYLOAD/SKILL.md" "$NETWORK_HOME/.agents/skills/anyviz/SKILL.md"
+cmp "$EXPECTED_SKILL_MD" "$NETWORK_HOME/.agents/skills/anyviz/SKILL.md"
 if [ "${1:-}" = "--download-pinned" ]; then
   cmp "$EXPECTED_PAYLOAD/assets/wordmark.svg" "$NETWORK_HOME/.agents/skills/anyviz/assets/wordmark.svg"
 fi

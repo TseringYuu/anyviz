@@ -3,13 +3,18 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import sys
 import tempfile
 import unittest
 import zlib
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SKILL_ROOT = REPO_ROOT / 'skills' / 'anyviz'
+sys.path.insert(0, str(SKILL_ROOT / 'scripts'))
+
 from check_page_design import check
 
-SAMPLE = Path(__file__).resolve().parents[1]/'templates/page-design-receipt.json'
+SAMPLE = SKILL_ROOT / 'templates/page-design-receipt.json'
 
 
 def image(w,h,pixel=0):

@@ -1,10 +1,15 @@
 """Run from any directory: python3 scripts/test_wallboard_art.py."""
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
-from wallboard_art import DEFAULT, ROOT, css_variables, resolve
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SKILL_ROOT = REPO_ROOT / 'skills' / 'anyviz'
+sys.path.insert(0, str(SKILL_ROOT / 'scripts'))
+
+from wallboard_art import DEFAULT, css_variables, resolve
 
 
 class WallboardArt(unittest.TestCase):
@@ -18,7 +23,7 @@ class WallboardArt(unittest.TestCase):
 
     def test_reusable_profile_and_generated_energy_asset(self):
         self.assertEqual(resolve()['name'], 'umbra')
-        energy = ROOT / 'examples/iot-energy'
+        energy = REPO_ROOT / 'examples/iot-energy'
         self.assertEqual((energy / 'wallboard-tokens.css').read_text(), css_variables())
         self.assertLess((energy / 'index.html').read_text().index('wallboard-tokens.css'),
                         (energy / 'index.html').read_text().index('screen.css'))
@@ -38,14 +43,14 @@ class WallboardArt(unittest.TestCase):
     def test_composition_and_routing(self):
         with self.assertRaisesRegex(ValueError, 'attention'):
             self.mutate(lambda x: x['composition'].update(attention_surfaces=2))
-        routing = (ROOT / 'SKILL.md').read_text()
+        routing = (SKILL_ROOT / 'SKILL.md').read_text()
         before_theme, theme_and_later = routing.split('### 2.', 1)
         for token in ('monitoring-wallboard.md', 'conventional reading', 'system evidence', 'counterexample', 'reduced-motion'):
             self.assertIn(token, before_theme)
         theme_row, = (row for row in theme_and_later.splitlines() if row.startswith('| Monitoring wallboard'))
         self.assertIn('`dashboard`', theme_row)
         self.assertNotIn('umbra', theme_row)
-        guide = (ROOT / 'guides/monitoring-wallboard.md').read_text()
+        guide = (SKILL_ROOT / 'guides/monitoring-wallboard.md').read_text()
         self.assertIn('wallboard-instrument.md', guide)
         self.assertIn('source-backed relation', guide)
         self.assertIn('reduced-motion frame', guide)

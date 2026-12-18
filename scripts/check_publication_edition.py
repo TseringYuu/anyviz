@@ -24,7 +24,7 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         root = Path(d); dst = root / 'examples/report-studio'
         shutil.copytree(SOURCE, dst, ignore=shutil.ignore_patterns('operating', '__pycache__'))
-        shutil.copytree(ROOT / 'aesthetics', root / 'aesthetics')
+        shutil.copytree(ROOT / 'skills/anyviz/aesthetics', root / 'skills/anyviz/aesthetics')
         result = run('build.py', dst)
         assert result.returncode == 0, result.stderr
         for name in ['index.html', *(n for n in spec['artifacts_sha256'] if n.endswith('.svg'))]:

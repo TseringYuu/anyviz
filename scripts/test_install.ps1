@@ -8,13 +8,15 @@ $oldSource = $env:ANYVIZ_SOURCE_DIR
 $oldDetect = $env:ANYVIZ_DETECT_COMMANDS
 try {
     $payload = Join-Path $TestRoot 'payload/anyviz-fixture'
-    New-Item -ItemType Directory -Force -Path $payload | Out-Null
-    Set-Content (Join-Path $payload 'SKILL.md') 'verified fixture'
+    $payloadSkill = Join-Path $payload 'skills/anyviz'
+    New-Item -ItemType Directory -Force -Path $payloadSkill | Out-Null
+    Set-Content (Join-Path $payloadSkill 'SKILL.md') 'verified fixture'
     $fixtureArchive = Join-Path $TestRoot 'fixture.zip'
     Compress-Archive -Path $payload -DestinationPath $fixtureArchive
     $digest = (Get-FileHash $fixtureArchive -Algorithm SHA256).Hash
     $installer = Get-Content (Join-Path $ProjectRoot 'install.ps1') -Raw
     $expectedPayload = $payload
+    $expectedSkillMd = Join-Path $payloadSkill 'SKILL.md'
     if ($DownloadPinnedPayload) {
         $commit = [regex]::Match($installer, '(?m)^\$SourceCommit = "([0-9a-f]{40})"').Groups[1].Value
         if (-not $commit) { throw 'Missing production pin' }
@@ -28,6 +30,8 @@ try {
         $reference = Join-Path $TestRoot 'verified-reference'
         Expand-Archive -Path $fixtureArchive -DestinationPath $reference
         $expectedPayload = Join-Path $reference ('anyviz-' + $commit)
+        $nestedSkill = Join-Path $expectedPayload 'skills/anyviz/SKILL.md'
+        $expectedSkillMd = if (Test-Path $nestedSkill) { $nestedSkill } else { Join-Path $expectedPayload 'SKILL.md' }
     }
     else {
         $installer = [regex]::Replace($installer, '(?m)^\$ArchiveSha256 = ".*"\r?$', ('$ArchiveSha256 = "' + $digest + '"'))
@@ -50,10 +54,10 @@ try {
     $env:ANYVIZ_DETECT_COMMANDS = '0'
     & $testInstaller
     $target = Join-Path $env:ANYVIZ_HOME '.agents/skills/anyviz'
-    $expected = (Get-FileHash (Join-Path $expectedPayload 'SKILL.md')).Hash
+    $expected = (Get-FileHash $expectedSkillMd).Hash
     if ($DownloadPinnedPayload) {
         # Normalize text newlines without comparing newer checkout prose to an older pin.
-        $expectedText = (Get-Content (Join-Path $expectedPayload 'SKILL.md') -Raw).Replace("`r`n", "`n")
+        $expectedText = (Get-Content $expectedSkillMd -Raw).Replace("`r`n", "`n")
         $actualText = (Get-Content (Join-Path $target 'SKILL.md') -Raw).Replace("`r`n", "`n")
         if ($actualText -cne $expectedText) { throw 'verified payload differs' }
         $expected = (Get-FileHash (Join-Path $target 'SKILL.md')).Hash

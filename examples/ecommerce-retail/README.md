@@ -35,4 +35,4 @@ A production adaptation needs a validated data source, explicit units and update
 - Verify keyboard focus, hover information, reduced motion, and resize behavior.
 - Validate every displayed number against the source when replacing the sample data.
 
-For document-oriented figures instead of dashboards, start with [Report Studio](../report-studio/) and the [academic publication guide](../../guides/academic-publication.md).
+For document-oriented figures instead of dashboards, start with [Report Studio](../report-studio/) and the [academic publication guide](../../skills/anyviz/guides/academic-publication.md).

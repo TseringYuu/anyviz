@@ -10,6 +10,7 @@ export interface AnyvizTheme {
 
 export interface AnyvizPackage {
   root: string;
+  skillRoot: string;
   version: string;
   skillPath: string;
   resolve: (subpath: string) => string;

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Offline unit tests for scripts/twin_gate.py and Digital Twin repo assets."""
 import json
+import sys
 import unittest
 from pathlib import Path
 
-from twin_gate import compute_pixel_diff_pct, evaluate_twin_metrics
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ROOT = REPO_ROOT / "skills" / "anyviz"
+sys.path.insert(0, str(ROOT / "scripts"))
 
-ROOT = Path(__file__).resolve().parent.parent
+from twin_gate import compute_pixel_diff_pct, evaluate_twin_metrics
 
 
 def passing_metrics():

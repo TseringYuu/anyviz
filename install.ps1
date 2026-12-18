@@ -16,6 +16,17 @@ function Fail([string]$Message) {
     throw "anyviz: $Message"
 }
 
+function Resolve-AnyvizSkillRoot([string]$RootPath) {
+    $nested = Join-Path $RootPath "skills/anyviz"
+    if (Test-Path (Join-Path $nested "SKILL.md")) {
+        return $nested
+    }
+    if (Test-Path (Join-Path $RootPath "SKILL.md")) {
+        return $RootPath
+    }
+    return $null
+}
+
 function Install-AnyvizSkill([string]$AgentName, [string]$Target) {
     $parent = Split-Path -Parent $Target
     $token = [Guid]::NewGuid().ToString("N")
@@ -27,13 +38,17 @@ function Install-AnyvizSkill([string]$AgentName, [string]$Target) {
     New-Item -ItemType Directory -Force -Path $staging | Out-Null
 
     try {
-        Copy-Item (Join-Path $SourceRoot "SKILL.md") (Join-Path $staging "SKILL.md")
+        Copy-Item (Join-Path $SkillRoot "SKILL.md") (Join-Path $staging "SKILL.md")
 
-        foreach ($directory in @("aesthetics", "adapters", "guides", "templates", "scripts", "examples")) {
-            $sourceDirectory = Join-Path $SourceRoot $directory
+        foreach ($directory in @("aesthetics", "adapters", "guides", "templates", "scripts")) {
+            $sourceDirectory = Join-Path $SkillRoot $directory
             if (Test-Path $sourceDirectory) {
                 Copy-Item $sourceDirectory (Join-Path $staging $directory) -Recurse
             }
+        }
+        $examplesDirectory = Join-Path $SourceRoot "examples"
+        if (Test-Path $examplesDirectory) {
+            Copy-Item $examplesDirectory (Join-Path $staging "examples") -Recurse
         }
 
         $assetTarget = Join-Path $staging "assets"
@@ -44,7 +59,10 @@ function Install-AnyvizSkill([string]$AgentName, [string]$Target) {
                 Copy-Item $sourceAsset (Join-Path $assetTarget $asset)
             }
         }
-        $sourceGeo = Join-Path (Join-Path $SourceRoot "assets") "geo"
+        $sourceGeo = Join-Path (Join-Path $SkillRoot "assets") "geo"
+        if (-not (Test-Path $sourceGeo)) {
+            $sourceGeo = Join-Path (Join-Path $SourceRoot "assets") "geo"
+        }
         if (Test-Path $sourceGeo) {
             Copy-Item $sourceGeo (Join-Path $assetTarget "geo") -Recurse
         }
@@ -122,7 +140,8 @@ if (-not $AnyvizUserHome) {
 
 try {
     if ($SourceRoot) {
-        if (-not (Test-Path (Join-Path $SourceRoot "SKILL.md"))) {
+        $SkillRoot = Resolve-AnyvizSkillRoot $SourceRoot
+        if (-not $SkillRoot) {
             Fail "SKILL.md not found in $SourceRoot"
         }
     }
@@ -144,7 +163,8 @@ try {
             Fail "archive extraction failed"
         }
         $SourceRoot = $sourceDirectory.FullName
-        if (-not (Test-Path (Join-Path $SourceRoot "SKILL.md"))) {
+        $SkillRoot = Resolve-AnyvizSkillRoot $SourceRoot
+        if (-not $SkillRoot) {
             Fail "archive extraction failed"
         }
     }

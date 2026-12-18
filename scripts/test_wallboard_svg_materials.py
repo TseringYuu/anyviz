@@ -2,13 +2,17 @@ from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import re
+import sys
 import unittest
 import xml.etree.ElementTree as ET
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / 'skills' / 'anyviz' / 'scripts'))
 
 from check_wallboard_svg_materials import validate_path
 
 
-EXAMPLE = Path(__file__).resolve().parents[1] / 'examples' / 'wallboard-svg-materials'
+EXAMPLE = REPO_ROOT / 'examples' / 'wallboard-svg-materials'
 
 
 class Mounts(HTMLParser):

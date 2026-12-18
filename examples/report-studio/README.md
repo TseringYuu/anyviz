@@ -53,7 +53,7 @@ The exporter uses installed Chrome on macOS, or `google-chrome` on Linux. Set `C
 
 All business data is **synthetic**. This is a deterministic, authored reference implementation following anyviz rules, not a recorded model benchmark, customer case study or proof of one-prompt generation. No baseline or improvement percentage is claimed. The example brief is a reusable prompt, not a fabricated generation transcript.
 
-The generator reads the repository's actual Analytics theme. It follows [academic publication](../../guides/academic-publication.md), [legend layout](../../guides/legend-layout.md) and [chart selection](../../guides/chart-selection.md) guidance. Adaptations include a dark-blue editorial text color, direct labels and paired horizontal bars.
+The generator reads the repository's actual Analytics theme. It follows [academic publication](../../skills/anyviz/guides/academic-publication.md), [legend layout](../../skills/anyviz/guides/legend-layout.md) and [chart selection](../../skills/anyviz/guides/chart-selection.md) guidance. Adaptations include a dark-blue editorial text color, direct labels and paired horizontal bars.
 
 ## Data contract
 

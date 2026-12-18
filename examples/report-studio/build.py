@@ -5,7 +5,10 @@ P=pathlib.Path(__file__).resolve().parent
 from publication_edition import require_edition
 require_edition(P)
 ROOT=P.parent.parent
-THEME=json.loads((ROOT/'aesthetics/themes/analytics.json').read_text())
+_theme_path = ROOT/'skills/anyviz/aesthetics/themes/analytics.json'
+if not _theme_path.exists():
+    _theme_path = ROOT/'aesthetics/themes/analytics.json'
+THEME=json.loads(_theme_path.read_text())
 BLUE=THEME['color']['highlight']['primary']; GREEN=THEME['color']['highlight']['positive']; RED=THEME['color']['highlight']['comparison']
 INK='#19354A'; MUTED='#536574'; GRID='#DFE5EA'
 def read(name):

@@ -32,8 +32,18 @@ trap cleanup EXIT HUP INT TERM
 
 [ -n "$ANYVIZ_USER_HOME" ] || fail 'cannot determine user home directory'
 
+resolve_skill_root() {
+  if [ -f "$1/skills/anyviz/SKILL.md" ]; then
+    printf '%s\n' "$1/skills/anyviz"
+  elif [ -f "$1/SKILL.md" ]; then
+    printf '%s\n' "$1"
+  else
+    return 1
+  fi
+}
+
 if [ -n "$SOURCE_ROOT" ]; then
-  [ -f "$SOURCE_ROOT/SKILL.md" ] || fail "SKILL.md not found in $SOURCE_ROOT"
+  SKILL_ROOT="$(resolve_skill_root "$SOURCE_ROOT")" || fail "SKILL.md not found in $SOURCE_ROOT"
 else
   command -v tar >/dev/null 2>&1 || fail 'tar is required'
   TEMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/anyviz.XXXXXX")" || fail 'cannot create temporary directory'
@@ -60,9 +70,10 @@ else
   [ "$ACTUAL_SHA256" = "$ARCHIVE_SHA256" ] || fail 'archive SHA-256 mismatch; nothing installed'
 
   tar -xzf "$ARCHIVE_PATH" -C "$SOURCE_ROOT" --strip-components=1 || fail 'archive extraction failed'
+  SKILL_ROOT="$(resolve_skill_root "$SOURCE_ROOT")" || fail "verified archive is missing SKILL.md"
 fi
 
-[ -f "$SOURCE_ROOT/SKILL.md" ] || fail "verified archive is missing SKILL.md"
+[ -f "$SKILL_ROOT/SKILL.md" ] || fail "verified archive is missing SKILL.md"
 
 install_skill() {
   AGENT_NAME="$1"
@@ -76,12 +87,15 @@ install_skill() {
   rm -rf "$STAGING" "$BACKUP"
   mkdir -p "$STAGING"
 
-  cp "$SOURCE_ROOT/SKILL.md" "$STAGING/SKILL.md"
-  for DIRECTORY in aesthetics adapters guides templates scripts examples; do
-    if [ -d "$SOURCE_ROOT/$DIRECTORY" ]; then
-      cp -R "$SOURCE_ROOT/$DIRECTORY" "$STAGING/$DIRECTORY"
+  cp "$SKILL_ROOT/SKILL.md" "$STAGING/SKILL.md"
+  for DIRECTORY in aesthetics adapters guides templates scripts; do
+    if [ -d "$SKILL_ROOT/$DIRECTORY" ]; then
+      cp -R "$SKILL_ROOT/$DIRECTORY" "$STAGING/$DIRECTORY"
     fi
   done
+  if [ -d "$SOURCE_ROOT/examples" ]; then
+    cp -R "$SOURCE_ROOT/examples" "$STAGING/examples"
+  fi
 
   mkdir -p "$STAGING/assets"
   for ASSET in banner.svg wordmark.svg; do
@@ -89,7 +103,9 @@ install_skill() {
       cp "$SOURCE_ROOT/assets/$ASSET" "$STAGING/assets/$ASSET"
     fi
   done
-  if [ -d "$SOURCE_ROOT/assets/geo" ]; then
+  if [ -d "$SKILL_ROOT/assets/geo" ]; then
+    cp -R "$SKILL_ROOT/assets/geo" "$STAGING/assets/geo"
+  elif [ -d "$SOURCE_ROOT/assets/geo" ]; then
     cp -R "$SOURCE_ROOT/assets/geo" "$STAGING/assets/geo"
   fi
   printf 'https://github.com/%s\n' "$REPOSITORY" > "$STAGING/.anyviz-source"

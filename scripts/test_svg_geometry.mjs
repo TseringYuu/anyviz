@@ -7,7 +7,7 @@ import {
   inspectCoincidentMarks,
   inspectWallboardHierarchy,
   inspectWallboardDensity,
-} from './check_svg_geometry.mjs';
+} from '../skills/anyviz/scripts/check_svg_geometry.mjs';
 let matrix, visible = true;
 globalThis.document = {querySelectorAll: s => s === '.mark' ? [{
   getScreenCTM: () => matrix, getBoundingClientRect: () => ({width: visible ? 50 : 0, height: 50}),
